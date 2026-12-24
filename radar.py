@@ -26,7 +26,7 @@ TODAY = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5, minutes=30)).d
 UA = "career-radar (+https://github.com/Akash-75-76/career-radar)"
 # Requests per second for each service. A service that says "too many requests" is slowed down further by itself.
 PACE = {"myworkdayjobs.com": 9, "greenhouse.io": 9, "ashbyhq.com": 10, "lever.co": 12, "workable.com": 1, "rippling.com": 8, "smartrecruiters.com": 8,
-        "bamboohr.com": 12, "keka.com": 8, "zohorecruit.in": 8, "zohorecruit.com": 8, "recruitee.com": 8, "breezy.hr": 8, "darwinbox.in": 6}
+        "bamboohr.com": 12, "keka.com": 8, "zohorecruit.in": 8, "zohorecruit.com": 8, "recruitee.com": 8, "breezy.hr": 8}
 trouble = defaultdict(int)   # why pages could not be read, shown at the end of a run
 slot_lock = threading.Lock()
 next_slot = defaultdict(float)
@@ -256,37 +256,8 @@ def bamboohr(s):
     return out
 
 
-def darwinbox(s):
-    base = f"https://{s}.darwinbox.in/ms"
-    d = get(f"{base}/candidateapi/job/alljobs?page=1&limit=200", body={}, tries=1)
-    if s == "atherenergy":
-        print("darwinbox", last.code, json.dumps(d)[:400])
-        for body in ({"page": 1, "limit": 20}, {"filters": {}, "page": 1, "limit": 20}, {"sort": "", "search": "", "filter": {}}):
-            for u in ("/candidateapi/job/alljobs", "/candidateapi/job/alljobs?page=1&limit=20&jobType=all"):
-                print("darwinbox", u, body, json.dumps(get(base + u, body=body, tries=1))[:700], last.code)
-        print("darwinbox get", json.dumps(get(base + "/candidateapi/job/alljobs?page=1&limit=20", tries=1))[:700], last.code)
-    rows = d
-    for key in ("message", "data", "jobs", "job", "data"):
-        if isinstance(rows, dict) and key in rows:
-            rows = rows[key]
-    if not isinstance(rows, list) or not rows:
-        if d:
-            print("darwinbox shape", s, json.dumps(d)[:300])
-        return None
-    if not (rows[0].get("title") or rows[0].get("designation_display_name")):
-        print("darwinbox fields", s, json.dumps(rows[0])[:900])
-    out = []
-    for j in rows:
-        place = j.get("officelocation_show_arr") or j.get("officelocation_arr") or j.get("locations") or j.get("location") or "India"
-        years = re.match(r"\s*(\d+)", str(j.get("experience") or j.get("experience_from") or ""))
-        out.append(job(j.get("title") or j.get("designation_display_name") or j.get("job_title"), place if isinstance(place, str) else json.dumps(place),
-                       f"{base}/candidatev2/main/careers/jobDetails/{j.get('id') or j.get('_id')}", "", j.get("job_description") or "",
-                       need=int(years[1]) if years else None))
-    return out
-
-
 READERS = dict(greenhouse=greenhouse, lever=lever, ashby=ashby, smartrecruiters=smartrecruiters, workable=workable, recruitee=recruitee,
-               breezy=breezy, zoho=zoho, keka=keka, rippling=rippling, bamboohr=bamboohr, darwinbox=darwinbox)
+               breezy=breezy, zoho=zoho, keka=keka, rippling=rippling, bamboohr=bamboohr)
 
 
 def money(r):
