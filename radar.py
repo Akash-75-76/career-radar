@@ -401,7 +401,7 @@ REMOTE = re.compile(r"remote|work from home|anywhere", re.I)
 CITY = re.compile(r"mumbai|chennai|hyderabad|delhi|gurgaon|gurugram|noida|kolkata|ahmedabad|kochi|jaipur|coimbatore|indore|trivandrum|thiruvananthapuram|chandigarh|mohali|nagpur|vadodara", re.I)
 
 INTERN = re.compile(r"\bintern(ship|s)?\b|\bco-?op\b|\bapprentice", re.I)
-ENTRY = re.compile(r"\bfresher|new ?grad|graduate|university|campus|early career|entry[ -]level|junior|\bjr\b|\btrainee|"
+ENTRY = re.compile(r"\bfresher|new ?grad|\bgrads?\b|graduate|university|campus|early career|entry[ -]level|junior|\bjr\b|\btrainee|"
                    r"\bsde[ -]*(1|i)\b|(engineer|developer|programmer)[ ,-]*(1|i)\b|associate[ ,-]+(software|developer|engineer|devops|cloud|full|back|front|sde|member of technical)|"
                    r"software (engineer|developer)[ ,-]*associate|member of technical staff[ ,-]*(1|i)\b", re.I)
 SENIOR = re.compile(r"senior|\bsr\b|\blead\b|principal|\bstaff\b|manager|director|architect|head of|\bvp\b|(engineer|developer|sde)[ ,-]*(2|3|4|ii|iii|iv)\b|experienced|specialist|\bL[2-9]\b", re.I)
@@ -413,7 +413,7 @@ ROLE = re.compile(r"software|developer|\bsde\b|\bswe\b|full[ -]?stack|back[ -]?e
 NOT_ROLE = re.compile(r"data (scien|analy|engineer|entry|annot)|machine learning|\bml\b|\bai\b|artificial|deep learning|research|scientist|analyst(?!.*(software|developer))|sales|marketing|account|"
                       r"finance|\bhr\b|human resource|recruit|talent|legal|customer|support|success|design(er)? intern|graphic|\bux\b|\bui/ux\b|content|copywrit|operations intern|supply|"
                       r"\bqa\b|quality|\btest(er|ing)?\b|sdet|hardware|mechanical|electrical|electronic|civil|silicon|asic|rtl|vlsi|\bsoc\b|physical design|verification|validation|firmware|embedded|"
-                      r"\bphd\b|trader|trading|quant|product manage|program manage|project manage|business|solutions? (engineer|consult)|pre-?sales|android|\bios\b|salesforce|\bsap\b|mainframe|manufactur|audit|\btax\b", re.I)
+                      r"\bphd\b|trader|trading|quant|product manage|program manage|project manage|business|solutions? (engineer|consult)|pre-?sales|android|\bios\b|salesforce|medical|sourcing|compliance|computer vision|ic design|\bsap\b|mainframe|manufactur|audit|\btax\b", re.I)
 FRESH = re.compile(r"\b0 ?(-|–|to) ?[1-3] ?(\+ )?y|fresher|202[67] (batch|grad|pass)|(class|batch) of 2027|graduating in 2027|final[- ]year|recent graduate|new grad|no (prior )?experience", re.I)
 YEARS = re.compile(r"(\d{1,2}) ?(?:\+|(?:-|–|to) ?\d{1,2} ?\+?)? ?(?:years?|yrs?)", re.I)
 ANYWHERE = re.compile(r"worldwide|world[- ]wide|anywhere|global|apac|asia", re.I)
@@ -470,6 +470,8 @@ def maybe(j):
 def judge(j):
     if not maybe(j):
         return None
+    if j["posted"] and j["posted"] < (TODAY - dt.timedelta(days=180)).isoformat():
+        return None                              # still on the page, but forgotten
     if j.get("detail") and not j["text"]:
         d = get(j["detail"]) or {}
         parts = [d.get("content")] + [x.get("text") for x in ((d.get("jobAd") or {}).get("sections") or {}).values() if isinstance(x, dict)]
