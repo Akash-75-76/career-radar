@@ -804,94 +804,16 @@
   "domain": "aexp.com"
  },
  {
-  "name": "Citi",
-  "system": "eightfold",
-  "host": "citi.eightfold.ai",
-  "domain": "citi.com"
- },
- {
   "name": "Netflix",
   "system": "eightfold",
   "host": "explore.jobs.netflix.net",
   "domain": "netflix.com"
  },
  {
-  "name": "Infineon",
-  "system": "eightfold",
-  "host": "infineon.eightfold.ai",
-  "domain": "infineon.com"
- },
- {
-  "name": "Micron",
-  "system": "eightfold",
-  "host": "micron.eightfold.ai",
-  "domain": "micron.com"
- },
- {
-  "name": "Bayer",
-  "system": "eightfold",
-  "host": "bayer.eightfold.ai",
-  "domain": "bayer.com"
- },
- {
-  "name": "Vodafone",
-  "system": "eightfold",
-  "host": "vodafone.eightfold.ai",
-  "domain": "vodafone.com"
- },
- {
-  "name": "EY",
-  "system": "eightfold",
-  "host": "ey.eightfold.ai",
-  "domain": "ey.com"
- },
- {
-  "name": "Starbucks",
-  "system": "eightfold",
-  "host": "starbucks.eightfold.ai",
-  "domain": "starbucks.com"
- },
- {
-  "name": "Eaton",
-  "system": "eightfold",
-  "host": "eaton.eightfold.ai",
-  "domain": "eaton.com"
- },
- {
   "name": "Lam Research",
   "system": "eightfold",
   "host": "careers.lamresearch.com",
   "domain": "lamresearch.com"
- },
- {
-  "name": "Booking Holdings",
-  "system": "eightfold",
-  "host": "bookingholdings.eightfold.ai",
-  "domain": "bookingholdings.com"
- },
- {
-  "name": "Dolby",
-  "system": "eightfold",
-  "host": "dolby.eightfold.ai",
-  "domain": "dolby.com"
- },
- {
-  "name": "HCLTech",
-  "system": "eightfold",
-  "host": "hcltech.eightfold.ai",
-  "domain": "hcltech.com"
- },
- {
-  "name": "Eightfold",
-  "system": "eightfold",
-  "host": "eightfold.eightfold.ai",
-  "domain": "eightfold.ai"
- },
- {
-  "name": "Zebra",
-  "system": "eightfold",
-  "host": "zebra.eightfold.ai",
-  "domain": "zebra.com"
  },
  {
   "name": "JPMorganChase",
@@ -1582,9 +1504,5 @@
  {
   "name": "Atlassian",
   "system": "atlassian"
- },
- {
-  "name": "Uber",
-  "system": "uber"
  }
 ]

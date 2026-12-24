@@ -22,38 +22,63 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 TODAY = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5, minutes=30)).date()
 UA = "career-radar (+https://github.com/Akash-75-76/career-radar)"
-gates = defaultdict(lambda: threading.Semaphore(12))
-gates["apply.workable.com"] = threading.Semaphore(2)
+# Requests per second for each service. A service that says "too many requests" is slowed down further by itself.
+PACE = {"myworkdayjobs.com": 9, "greenhouse.io": 9, "ashbyhq.com": 10, "lever.co": 12, "workable.com": 1, "rippling.com": 8, "smartrecruiters.com": 8,
+        "bamboohr.com": 12, "keka.com": 8, "zohorecruit.in": 8, "zohorecruit.com": 8, "recruitee.com": 8, "breezy.hr": 8, "darwinbox.in": 6}
 trouble = defaultdict(int)   # why pages could not be read, shown at the end of a run
-SHARED = (*(f"wd{n}.myworkdayjobs.com" for n in (1, 2, 3, 5, 10, 12, 103, 108, 501, 503)), "darwinbox.in", "bamboohr.com", "keka.com", "zohorecruit.in", "zohorecruit.com", "recruitee.com", "breezy.hr")
+slot_lock = threading.Lock()
+next_slot = defaultdict(float)
+last = threading.local()
 
 
-def get(url, body=None, tries=2, raw=False, extra=None):
+def wait_turn(service):
+    with slot_lock:
+        now = time.monotonic()
+        at = max(now, next_slot[service])
+        next_slot[service] = at + 1 / PACE.get(service, 5)
+    time.sleep(at - now)
+
+
+def slow_down(service):
+    with slot_lock:
+        PACE[service] = max(PACE.get(service, 5) * 0.93, 0.5)
+        next_slot[service] = max(next_slot[service], time.monotonic() + 6)
+
+
+def get(url, body=None, tries=2, raw=False, cookies=False):
     host = urllib.parse.urlsplit(url).netloc
-    host = next((d for d in SHARED if host.endswith(d)), host)
-    headers = {"User-Agent": UA, "Accept": "text/html" if raw else "application/json", **(extra or {})}
+    service = next((d for d in PACE if host.endswith(d)), host)
+    headers = {"User-Agent": UA, "Accept": "text/html" if raw else "application/json"}
     data = None
     if body is not None:
         data = json.dumps(body).encode()
         headers["Content-Type"] = "application/json"
-    for n in range(tries):
+    opener = urllib.request.build_opener(*([urllib.request.HTTPCookieProcessor()] if cookies else []))
+    left = tries
+    for n in range(6):
+        wait_turn(service)
+        last.code = None
         try:
-            with gates[host]:
-                req = urllib.request.Request(url, data=data, headers=headers)
-                with urllib.request.urlopen(req, timeout=25) as r:
-                    text = r.read().decode("utf-8", "replace")
+            with opener.open(urllib.request.Request(url, data=data, headers=headers), timeout=25) as r:
+                text = r.read().decode("utf-8", "replace")
+            last.code = 200
             return text if raw else json.loads(text)
         except urllib.error.HTTPError as e:
-            trouble[f"{host.split('.', 1)[-1]} {e.code}"] += 1
-            if e.code in (429, 500, 502, 503, 504) and n + 1 < tries:
-                time.sleep(5 * (n + 1) + random.random() * 5)
+            last.code = e.code
+            trouble[f"{service} {e.code}"] += 1
+            if e.code == 429:
+                slow_down(service)
                 continue
-            return None
-        except Exception as e:
-            trouble[f"{host.split('.', 1)[-1]} {type(e).__name__} {str(e)[:60]}"] += 1
-            if n + 1 == tries:
+            left -= 1
+            if e.code < 500 or not left:
                 return None
-            time.sleep(1 + random.random())
+        except Exception as e:
+            last.code = last.code or type(e).__name__
+            trouble[f"{service} {type(e).__name__}"] += 1
+            left -= 1
+            if not left or last.code == 200:
+                return None
+    return None
 
 
 def strip(text):
@@ -217,7 +242,13 @@ def bamboohr(s):
 
 def darwinbox(s):
     base = f"https://{s}.darwinbox.in/ms"
-    d = get(f"{base}/candidateapi/job/alljobs?page=1&limit=200", body={}, tries=1) or get(f"{base}/candidateapi/job/alljobs?page=1&limit=200", tries=1)
+    d = get(f"{base}/candidateapi/job/alljobs?page=1&limit=200", body={}, tries=1)
+    if s == "atherenergy":
+        print("darwinbox", last.code, json.dumps(d)[:400])
+        for body in ({"page": 1, "limit": 20}, {"filters": {}, "page": 1, "limit": 20}, {"sort": "", "search": "", "filter": {}}):
+            for u in ("/candidateapi/job/alljobs", "/candidateapi/job/alljobs?page=1&limit=20&jobType=all"):
+                print("darwinbox", u, body, json.dumps(get(base + u, body=body, tries=1))[:700], last.code)
+        print("darwinbox get", json.dumps(get(base + "/candidateapi/job/alljobs?page=1&limit=20", tries=1))[:700], last.code)
     rows = d
     for key in ("message", "data", "jobs", "job", "data"):
         if isinstance(rows, dict) and key in rows:
@@ -251,7 +282,7 @@ def money(r):
 def workday(c):
     base = f"https://{c['host']}/wday/cxs/{c['host'].split('.')[0]}/{c['site']}"
     seen, ok = {}, False
-    for words in ("intern india", "software engineer intern", "graduate india", "associate software engineer india"):
+    for words in ("intern india", "graduate india", "associate software engineer india"):
         for offset in (0, 20):
             d = get(base + "/jobs", {"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": words})
             if d is None:
@@ -306,7 +337,7 @@ def oracle(c):
     out, ok = {}, False
     for words in ("intern", "software engineer", "graduate"):
         finder = f"findReqs;siteNumber={c['site']},keyword={urllib.parse.quote(words)},location=India,limit=50,sortBy=POSTING_DATES_DESC"
-        d = get(f"https://{c['host']}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder={finder}")
+        d = get(f"https://{c['host']}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder={finder}", cookies=True)
         if not d or not d.get("items"):
             continue
         ok = True
@@ -359,21 +390,11 @@ def atlassian(c):
                 (j.get("portalJobPost") or {}).get("updatedDate"), j.get("overview"), j.get("type") == "Intern") for j in d]
 
 
-def uber(c):
-    d = get("https://www.uber.com/api/loadSearchJobsResults?localeCode=en",
-            {"limit": 200, "page": 0, "params": {"location": [{"country": "IND"}]}}, extra={"x-csrf-token": "x"})
-    rows = ((d or {}).get("data") or {}).get("results")
-    if rows is None:
-        return None
-    return [job(j["title"], "; ".join(f"{p.get('city')}, {p.get('countryName')}" for p in j.get("allLocations") or [j["location"]]),
-                f"https://www.uber.com/global/en/careers/list/{j['id']}/", j.get("creationDate"), j.get("description")) for j in rows]
-
-
-BIG = dict(workday=workday, eightfold=eightfold, oracle=oracle, amazon=amazon, google=google, atlassian=atlassian, uber=uber)
+BIG = dict(workday=workday, eightfold=eightfold, oracle=oracle, amazon=amazon, google=google, atlassian=atlassian)
 
 # ---------- what is worth a look ----------
 
-INDIA = re.compile(r"\bindia\b|bengaluru|bangalore|\bpune\b|mumbai|chennai|hyderabad|delhi|gurgaon|gurugram|noida|kolkata|ahmedabad|kochi|jaipur|\bIND\b|, IN\b", re.I)
+INDIA = re.compile(r"\bindia\b|bengaluru|bangalore|\bpune\b|mumbai|chennai|hyderabad|delhi|gurgaon|gurugram|noida|kolkata|ahmedabad|kochi|jaipur|\bIND\b", re.I)
 PUNE = re.compile(r"\bpune\b", re.I)
 BLR = re.compile(r"bengaluru|bangalore", re.I)
 REMOTE = re.compile(r"remote|work from home|anywhere", re.I)
@@ -388,7 +409,7 @@ PLAIN = re.compile(r"^(software (development )?engineer|software developer|sde|b
                    r"full[- ]?stack (engineer|developer)|devops engineer|cloud engineer|web developer|member of technical staff)\b", re.I)
 ROLE = re.compile(r"software|developer|\bsde\b|\bswe\b|full[ -]?stack|back[ -]?end|front[ -]?end|\bweb\b|devops|cloud|site reliability|\bsre\b|platform engineer|"
                   r"infrastructure|programmer|engineering intern|intern[ ,-]*engineering|member of technical|\bmern\b|react|node|technology (intern|graduate|analyst)|tech(nical)? intern|"
-                  r"^(engineer|engineering|it|technology)?[ -]*(intern(ship)?|graduate|trainee)( program(me)?)?( 2027)?$|engineer(ing)? (intern|trainee|graduate)|intern[ ,(-]+(engineer|r&d)", re.I)
+                  r"^(engineer|engineering|it|technology)?[ -]*(intern(ship)?|graduate|trainee)( program(me)?)?( 2027)?$|product engineer|^intern \(bachelor|engineer(ing)? (intern|trainee|graduate)|intern[ ,(-]+(engineer|r&d)", re.I)
 NOT_ROLE = re.compile(r"data (scien|analy|engineer|entry|annot)|machine learning|\bml\b|\bai\b|artificial|deep learning|research|scientist|analyst(?!.*(software|developer))|sales|marketing|account|"
                       r"finance|\bhr\b|human resource|recruit|talent|legal|customer|support|success|design(er)? intern|graphic|\bux\b|\bui/ux\b|content|copywrit|operations intern|supply|"
                       r"\bqa\b|quality|\btest(er|ing)?\b|sdet|hardware|mechanical|electrical|electronic|civil|silicon|asic|rtl|vlsi|\bsoc\b|physical design|verification|validation|firmware|embedded|"
@@ -401,6 +422,10 @@ OTHER_COUNTRY = re.compile(r"authori[sz]ed to work in (the )?(u\.?s|united state
                            r"(based|located|reside|residing|live) in (the )?(u\.?s\b|united states|uk\b|united kingdom|canada|europe|eu\b|san francisco|new york|bay area)|\b(us|usa|uk|canada|emea)[- ]only|"
                            r"401\(?k|e-verify|within the (us|united states)", re.I)
 OLD = re.compile(r"\b(2024|2025|2026) (?:batch|grad|pass|summer)|summer (2024|2025|2026)|(fall|winter|spring) (2024|2025|2026)\b|(class|batch) of (2024|2025|2026)", re.I)
+
+
+PURE_AI = re.compile(r"\b(ai|ml|artificial|machine learning)\b", re.I)
+SOFTWARE = re.compile(r"software|full[ -]?stack|back[ -]?end|front[ -]?end|\bweb\b", re.I)
 
 
 def title_level(j):
@@ -436,6 +461,8 @@ def area(place):
 def maybe(j):
     """A quick look at title and place only."""
     t = j["title"]
+    if SOFTWARE.search(t):                       # software work with a little AI in it is fine
+        t = PURE_AI.sub("", t)
     return bool(title_level(j) and area(j["place"]) and ROLE.search(t) and not NOT_ROLE.search(t)
                 and not (OLD.search(t) and "2027" not in t))
 
@@ -526,7 +553,7 @@ def discover():
             return None
 
     known = {(c["system"], c["slug"].lower()): c for c in load("companies/found.json", [])}
-    with cf.ThreadPoolExecutor(96) as ex:
+    with cf.ThreadPoolExecutor(150) as ex:
         for r in ex.map(probe, todo):
             if r:
                 known[(r["system"], r["slug"].lower())] = r
@@ -557,23 +584,22 @@ def scan():
     def run(t):
         try:
             jobs = t[2]()
-            return t, None if jobs is None else [(j, judge(j)) for j in jobs]
+            why = getattr(last, "code", None)
+            return t, why if jobs is None else [(j, judge(j)) for j in jobs]
         except Exception as e:
             print("error", t[0], t[1], repr(e))
-            return t, None
+            return t, repr(e)[:60]
 
     random.shuffle(tasks)
-    with cf.ThreadPoolExecutor(64) as ex:
+    with cf.ThreadPoolExecutor(100) as ex:
         for (name, system, _), jobs in ex.map(run, tasks):
-            if jobs is None:
-                unread.append(f"{name} ({system})")
+            if not isinstance(jobs, list):
+                unread.append(f"{name} ({system}, {jobs})")
                 # keep what we knew for a page that could not be read today
                 found.update({u: j for u, j in old.items() if j["page"] == f"{name} ({system})"})
                 continue
             total += len(jobs)
             for j, r in jobs:
-                if not r and INDIA.search(j["place"]) and title_level(j) in ("internship", "fresher"):
-                    print("left out:", name, "|", j["title"][:90], "|", j["place"][:40], "|", "role" if not maybe(j) else "years or pay")
                 if r:
                     seen = old.get(r["url"], {}).get("first_seen") or TODAY.isoformat()
                     found[r["url"]] = dict(company=j.get("company") or name, page=f"{name} ({system})", **r, first_seen=seen)
