@@ -24,7 +24,8 @@ TODAY = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5, minutes=30)).d
 UA = "career-radar (+https://github.com/Akash-75-76/career-radar)"
 gates = defaultdict(lambda: threading.Semaphore(12))
 gates["apply.workable.com"] = threading.Semaphore(2)
-SHARED = ("bamboohr.com", "keka.com", "zohorecruit.in", "zohorecruit.com", "recruitee.com", "breezy.hr")
+trouble = defaultdict(int)   # why pages could not be read, shown at the end of a run
+SHARED = (*(f"wd{n}.myworkdayjobs.com" for n in (1, 2, 3, 5, 10, 12, 103, 108, 501, 503)), "darwinbox.in", "bamboohr.com", "keka.com", "zohorecruit.in", "zohorecruit.com", "recruitee.com", "breezy.hr")
 
 
 def get(url, body=None, tries=2, raw=False, extra=None):
@@ -43,14 +44,16 @@ def get(url, body=None, tries=2, raw=False, extra=None):
                     text = r.read().decode("utf-8", "replace")
             return text if raw else json.loads(text)
         except urllib.error.HTTPError as e:
-            if e.code in (429, 502, 503) and n + 1 < tries:
-                time.sleep(4 * (n + 1))
+            trouble[f"{host.split('.', 1)[-1]} {e.code}"] += 1
+            if e.code in (429, 500, 502, 503, 504) and n + 1 < tries:
+                time.sleep(5 * (n + 1) + random.random() * 5)
                 continue
             return None
-        except Exception:
+        except Exception as e:
+            trouble[f"{host.split('.', 1)[-1]} {type(e).__name__} {str(e)[:60]}"] += 1
             if n + 1 == tries:
                 return None
-            time.sleep(1)
+            time.sleep(1 + random.random())
 
 
 def strip(text):
@@ -311,7 +314,8 @@ def oracle(c):
             places = [j.get("PrimaryLocation") or ""] + [x.get("Name") or "" for x in j.get("secondaryLocations") or []]
             out[j["Id"]] = job(j.get("Title"), "; ".join(places),
                                f"https://{c['host']}/hcmUI/CandidateExperience/en/sites/{c['site']}/job/{j['Id']}",
-                               j.get("PostedDate"), j.get("ShortDescriptionStr"))
+                               j.get("PostedDate"), "", detail=f"https://{c['host']}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true"
+                               f"&finder=ById;Id=%22{j['Id']}%22,siteNumber={c['site']}")
     return list(out.values()) if ok else None
 
 
@@ -379,7 +383,7 @@ INTERN = re.compile(r"\bintern(ship|s)?\b|\bco-?op\b|\bapprentice", re.I)
 ENTRY = re.compile(r"\bfresher|new ?grad|graduate|university|campus|early career|entry[ -]level|junior|\bjr\b|\btrainee|"
                    r"\bsde[ -]*(1|i)\b|(engineer|developer|programmer)[ ,-]*(1|i)\b|associate[ ,-]+(software|developer|engineer|devops|cloud|full|back|front|sde|member of technical)|"
                    r"software (engineer|developer)[ ,-]*associate|member of technical staff[ ,-]*(1|i)\b", re.I)
-SENIOR = re.compile(r"senior|\bsr\b|\blead\b|principal|\bstaff\b|manager|director|architect|head of|\bvp\b|(engineer|developer|sde)[ ,-]*(2|3|4|ii|iii|iv)\b|experienced|specialist", re.I)
+SENIOR = re.compile(r"senior|\bsr\b|\blead\b|principal|\bstaff\b|manager|director|architect|head of|\bvp\b|(engineer|developer|sde)[ ,-]*(2|3|4|ii|iii|iv)\b|experienced|specialist|\bL[2-9]\b", re.I)
 PLAIN = re.compile(r"^(software (development )?engineer|software developer|sde|backend (engineer|developer)|back[- ]end engineer|frontend (engineer|developer)|front[- ]end engineer|"
                    r"full[- ]?stack (engineer|developer)|devops engineer|cloud engineer|web developer|member of technical staff)\b", re.I)
 ROLE = re.compile(r"software|developer|\bsde\b|\bswe\b|full[ -]?stack|back[ -]?end|front[ -]?end|\bweb\b|devops|cloud|site reliability|\bsre\b|platform engineer|"
@@ -443,6 +447,7 @@ def judge(j):
         d = get(j["detail"]) or {}
         parts = [d.get("content")] + [x.get("text") for x in ((d.get("jobAd") or {}).get("sections") or {}).values() if isinstance(x, dict)]
         parts.append(((d.get("result") or {}).get("jobOpening") or {}).get("description"))
+        parts += [v for x in d.get("items") or [] for k, v in x.items() if k.startswith("External") and k.endswith("Str")]
         j["text"] = strip(" ".join(p for p in parts if p))
     level, where, text = title_level(j), area(j["place"]), j["text"]
     years = [int(y) for y in YEARS.findall(text) if int(y) < 20]
@@ -530,6 +535,7 @@ def discover():
     count = defaultdict(int)
     for r in rows:
         count[r["system"]] += 1
+    print("trouble:", sorted(trouble.items(), key=lambda x: -x[1])[:60])
     print(f"tried {len(todo):,} addresses, {len(rows)} career pages with jobs in India or remote worldwide", dict(count))
 
 
@@ -566,14 +572,21 @@ def scan():
                 continue
             total += len(jobs)
             for j, r in jobs:
+                if not r and INDIA.search(j["place"]) and title_level(j) in ("internship", "fresher"):
+                    print("left out:", name, "|", j["title"][:90], "|", j["place"][:40], "|", "role" if not maybe(j) else "years or pay")
                 if r:
                     seen = old.get(r["url"], {}).get("first_seen") or TODAY.isoformat()
                     found[r["url"]] = dict(company=j.get("company") or name, page=f"{name} ({system})", **r, first_seen=seen)
 
+    seen_jobs = {}
+    for u, j in sorted(found.items(), key=lambda x: x[1]["first_seen"]):
+        seen_jobs.setdefault((re.sub(r"[^a-z]", "", j["company"].lower())[:8], j["title"].lower(), j["place"]), (u, j))
+    found = dict(seen_jobs.values())
     order = {"Pune": 0, "Remote": 1, "Remote worldwide": 2, "India": 3, "Bengaluru": 4, "Other city": 5}
     jobs = sorted(found.values(), key=lambda j: (order[j["area"]], j["level"], j["company"].lower(), j["title"]))
     cut = (TODAY - dt.timedelta(days=2)).isoformat()
     new = [j for j in jobs if j["first_seen"] >= cut and (not first_run or not j["posted"] or j["posted"] >= (TODAY - dt.timedelta(days=30)).isoformat())]
+    print("trouble:", sorted(trouble.items(), key=lambda x: -x[1])[:40])
     save("data/open.json", jobs)
     save("data/new.json", new)
     save("data/status.json", dict(date=TODAY.isoformat(), career_pages=len(tasks), read=len(tasks) - len(unread),

@@ -906,12 +906,6 @@
   "site": "LateralHiring"
  },
  {
-  "name": "Goldman Sachs Campus",
-  "system": "oracle",
-  "host": "hdpc.fa.us2.oraclecloud.com",
-  "site": "CampusHiring"
- },
- {
   "name": "Nokia",
   "system": "oracle",
   "host": "fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com",
