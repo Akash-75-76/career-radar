@@ -348,12 +348,6 @@
   "site": "External_Rockwell_Automation"
  },
  {
-  "name": "Honeywell",
-  "system": "workday",
-  "host": "honeywell.wd5.myworkdayjobs.com",
-  "site": "Honeywell"
- },
- {
   "name": "Johnson & Johnson",
   "system": "workday",
   "host": "jj.wd5.myworkdayjobs.com",
@@ -906,18 +900,6 @@
   "site": "CX_1001"
  },
  {
-  "name": "Oracle",
-  "system": "oracle",
-  "host": "eeho.fa.us2.oraclecloud.com",
-  "site": "CX_45001"
- },
- {
-  "name": "Honeywell",
-  "system": "oracle",
-  "host": "ibqbjb.fa.ocs.oraclecloud.com",
-  "site": "CX_1"
- },
- {
   "name": "Goldman Sachs",
   "system": "oracle",
   "host": "hdpc.fa.us2.oraclecloud.com",
@@ -954,12 +936,6 @@
   "site": "CX_2001"
  },
  {
-  "name": "BNY",
-  "system": "oracle",
-  "host": "eofe.fa.us2.oraclecloud.com",
-  "site": "CX_1001"
- },
- {
   "name": "Emerson",
   "system": "oracle",
   "host": "hdjq.fa.us2.oraclecloud.com",
@@ -974,5 +950,647 @@
  {
   "name": "Amazon",
   "system": "amazon"
+ },
+ {
+  "name": "Honeywell",
+  "system": "oracle",
+  "host": "ibqbjb.fa.ocs.oraclecloud.com",
+  "site": "Honeywell"
+ },
+ {
+  "name": "Oracle",
+  "system": "oracle",
+  "host": "eeho.fa.us2.oraclecloud.com",
+  "site": "jobsearch"
+ },
+ {
+  "name": "BNY",
+  "system": "oracle",
+  "host": "eofe.fa.us2.oraclecloud.com",
+  "site": "BNY-Careers"
+ },
+ {
+  "name": "Oracle Recruiting egug",
+  "system": "oracle",
+  "host": "egug.fa.us2.oraclecloud.com",
+  "site": "CX_1"
+ },
+ {
+  "name": "Oracle Recruiting fa-ewgu-saasfaprod1",
+  "system": "oracle",
+  "host": "fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com",
+  "site": "CX_2001"
+ },
+ {
+  "name": "Oracle Recruiting icfcjb",
+  "system": "oracle",
+  "host": "icfcjb.fa.ocs.oraclecloud.com",
+  "site": "Aerospace"
+ },
+ {
+  "name": "Oracle Recruiting ebwg",
+  "system": "oracle",
+  "host": "ebwg.fa.us2.oraclecloud.com",
+  "site": "CX"
+ },
+ {
+  "name": "Oracle Recruiting fa-ewjt-saasfaprod1",
+  "system": "oracle",
+  "host": "fa-ewjt-saasfaprod1.fa.ocs.oraclecloud.com",
+  "site": "CX_2"
+ },
+ {
+  "name": "Oracle Recruiting ebfr",
+  "system": "oracle",
+  "host": "ebfr.fa.us2.oraclecloud.com",
+  "site": "jobs"
+ },
+ {
+  "name": "Oracle Recruiting ebwi",
+  "system": "oracle",
+  "host": "ebwi.fa.us2.oraclecloud.com",
+  "site": "careers-liquidityservices"
+ },
+ {
+  "name": "Oracle Recruiting ebxr",
+  "system": "oracle",
+  "host": "ebxr.fa.us2.oraclecloud.com",
+  "site": "CX_1"
+ },
+ {
+  "name": "Oracle Recruiting eeug",
+  "system": "oracle",
+  "host": "eeug.fa.us6.oraclecloud.com",
+  "site": "CX"
+ },
+ {
+  "name": "Oracle Recruiting efds",
+  "system": "oracle",
+  "host": "efds.fa.em5.oraclecloud.com",
+  "site": "CX_1"
+ },
+ {
+  "name": "Oracle Recruiting ehac",
+  "system": "oracle",
+  "host": "ehac.fa.us6.oraclecloud.com",
+  "site": "CX_1"
+ },
+ {
+  "name": "Oracle Recruiting emit",
+  "system": "oracle",
+  "host": "emit.fa.ca3.oraclecloud.com",
+  "site": "CX_2001"
+ },
+ {
+  "name": "Oracle Recruiting fa-ewmy-saasfaprod1",
+  "system": "oracle",
+  "host": "fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com",
+  "site": "CX_1"
+ },
+ {
+  "name": "Oracle Recruiting hczw",
+  "system": "oracle",
+  "host": "hczw.fa.us2.oraclecloud.com",
+  "site": "CX_1001"
+ },
+ {
+  "name": "Paypal",
+  "system": "eightfold",
+  "host": "paypal.eightfold.ai",
+  "domain": "paypal.com"
+ },
+ {
+  "name": "Nttdata",
+  "system": "eightfold",
+  "host": "nttdata.eightfold.ai",
+  "domain": "nttdata.com"
+ },
+ {
+  "name": "Amdocs",
+  "system": "eightfold",
+  "host": "amdocs.eightfold.ai",
+  "domain": "amdocs.com"
+ },
+ {
+  "name": "Trimble",
+  "system": "eightfold",
+  "host": "trimble.eightfold.ai",
+  "domain": "trimble.com"
+ },
+ {
+  "name": "accelya",
+  "system": "workday",
+  "host": "accelya.wd103.myworkdayjobs.com",
+  "site": "Careers"
+ },
+ {
+  "name": "agilonhealth",
+  "system": "workday",
+  "host": "agilonhealth.wd1.myworkdayjobs.com",
+  "site": "External"
+ },
+ {
+  "name": "alegeus",
+  "system": "workday",
+  "host": "alegeus.wd1.myworkdayjobs.com",
+  "site": "Alegeus_External_Careers"
+ },
+ {
+  "name": "alliance",
+  "system": "workday",
+  "host": "alliance.wd3.myworkdayjobs.com",
+  "site": "nissanjobs"
+ },
+ {
+  "name": "amadeus",
+  "system": "workday",
+  "host": "amadeus.wd502.myworkdayjobs.com",
+  "site": "jobs"
+ },
+ {
+  "name": "arcticwolf",
+  "system": "workday",
+  "host": "arcticwolf.wd1.myworkdayjobs.com",
+  "site": "External"
+ },
+ {
+  "name": "automationanywhere",
+  "system": "workday",
+  "host": "automationanywhere.wd5.myworkdayjobs.com",
+  "site": "AutomationAnywhereJobs"
+ },
+ {
+  "name": "aveva",
+  "system": "workday",
+  "host": "aveva.wd3.myworkdayjobs.com",
+  "site": "AVEVA_careers"
+ },
+ {
+  "name": "browserstack",
+  "system": "workday",
+  "host": "browserstack.wd3.myworkdayjobs.com",
+  "site": "External"
+ },
+ {
+  "name": "cae",
+  "system": "workday",
+  "host": "cae.wd3.myworkdayjobs.com",
+  "site": "career"
+ },
+ {
+  "name": "calix",
+  "system": "workday",
+  "host": "calix.wd1.myworkdayjobs.com",
+  "site": "ExternalInternational"
+ },
+ {
+  "name": "candescent",
+  "system": "workday",
+  "host": "candescent.wd501.myworkdayjobs.com",
+  "site": "Hiring"
+ },
+ {
+  "name": "cba",
+  "system": "workday",
+  "host": "cba.wd3.myworkdayjobs.com",
+  "site": "CommBank_Careers"
+ },
+ {
+  "name": "cdk",
+  "system": "workday",
+  "host": "cdk.wd1.myworkdayjobs.com",
+  "site": "CDK"
+ },
+ {
+  "name": "clearwateranalytics",
+  "system": "workday",
+  "host": "clearwateranalytics.wd1.myworkdayjobs.com",
+  "site": "Clearwater_Analytics_Careers"
+ },
+ {
+  "name": "cloudera",
+  "system": "workday",
+  "host": "cloudera.wd5.myworkdayjobs.com",
+  "site": "External_Career"
+ },
+ {
+  "name": "cmegroup",
+  "system": "workday",
+  "host": "cmegroup.wd1.myworkdayjobs.com",
+  "site": "cme_careers"
+ },
+ {
+  "name": "cohesity",
+  "system": "workday",
+  "host": "cohesity.wd5.myworkdayjobs.com",
+  "site": "Cohesity_Careers"
+ },
+ {
+  "name": "columbiasportswearcompany",
+  "system": "workday",
+  "host": "columbiasportswearcompany.wd5.myworkdayjobs.com",
+  "site": "CSC_Careers"
+ },
+ {
+  "name": "copart",
+  "system": "workday",
+  "host": "copart.wd12.myworkdayjobs.com",
+  "site": "Copart"
+ },
+ {
+  "name": "copeland",
+  "system": "workday",
+  "host": "copeland.wd5.myworkdayjobs.com",
+  "site": "Copeland_External_Careers_Page"
+ },
+ {
+  "name": "csgi",
+  "system": "workday",
+  "host": "csgi.wd5.myworkdayjobs.com",
+  "site": "CSGCareers"
+ },
+ {
+  "name": "dentsuaegis",
+  "system": "workday",
+  "host": "dentsuaegis.wd3.myworkdayjobs.com",
+  "site": "DAN_GLOBAL"
+ },
+ {
+  "name": "dowjones",
+  "system": "workday",
+  "host": "dowjones.wd1.myworkdayjobs.com",
+  "site": "News_Corp_Careers"
+ },
+ {
+  "name": "duckcreek",
+  "system": "workday",
+  "host": "duckcreek.wd1.myworkdayjobs.com",
+  "site": "duckcreekcareers"
+ },
+ {
+  "name": "elevancehealth",
+  "system": "workday",
+  "host": "elevancehealth.wd1.myworkdayjobs.com",
+  "site": "carelonglobal_in"
+ },
+ {
+  "name": "epiqsystems",
+  "system": "workday",
+  "host": "epiqsystems.wd503.myworkdayjobs.com",
+  "site": "Epiq_Careers"
+ },
+ {
+  "name": "factset",
+  "system": "workday",
+  "host": "factset.wd1.myworkdayjobs.com",
+  "site": "FactSetCareers"
+ },
+ {
+  "name": "factset",
+  "system": "workday",
+  "host": "factset.wd108.myworkdayjobs.com",
+  "site": "FactSetCareers"
+ },
+ {
+  "name": "fico",
+  "system": "workday",
+  "host": "fico.wd1.myworkdayjobs.com",
+  "site": "External"
+ },
+ {
+  "name": "firstadvantage",
+  "system": "workday",
+  "host": "firstadvantage.wd5.myworkdayjobs.com",
+  "site": "FirstAdvantage"
+ },
+ {
+  "name": "flexerasoftware",
+  "system": "workday",
+  "host": "flexerasoftware.wd1.myworkdayjobs.com",
+  "site": "FlexeraSoftware"
+ },
+ {
+  "name": "flextronics",
+  "system": "workday",
+  "host": "flextronics.wd1.myworkdayjobs.com",
+  "site": "Careers"
+ },
+ {
+  "name": "fractal",
+  "system": "workday",
+  "host": "fractal.wd1.myworkdayjobs.com",
+  "site": "Careers"
+ },
+ {
+  "name": "gartner",
+  "system": "workday",
+  "host": "gartner.wd5.myworkdayjobs.com",
+  "site": "EXT"
+ },
+ {
+  "name": "gilead",
+  "system": "workday",
+  "host": "gilead.wd1.myworkdayjobs.com",
+  "site": "gileadcareers"
+ },
+ {
+  "name": "gsknch",
+  "system": "workday",
+  "host": "gsknch.wd3.myworkdayjobs.com",
+  "site": "GSKCareers"
+ },
+ {
+  "name": "guardianlife",
+  "system": "workday",
+  "host": "guardianlife.wd5.myworkdayjobs.com",
+  "site": "Guardian-Life-Careers"
+ },
+ {
+  "name": "halma",
+  "system": "workday",
+  "host": "halma.wd3.myworkdayjobs.com",
+  "site": "Halma"
+ },
+ {
+  "name": "itron",
+  "system": "workday",
+  "host": "itron.wd5.myworkdayjobs.com",
+  "site": "Itron"
+ },
+ {
+  "name": "jiostar",
+  "system": "workday",
+  "host": "jiostar.wd102.myworkdayjobs.com",
+  "site": "JioStar"
+ },
+ {
+  "name": "jll",
+  "system": "workday",
+  "host": "jll.wd1.myworkdayjobs.com",
+  "site": "jllcareers"
+ },
+ {
+  "name": "kaleris",
+  "system": "workday",
+  "host": "kaleris.wd501.myworkdayjobs.com",
+  "site": "kaleris_careers"
+ },
+ {
+  "name": "lexmark",
+  "system": "workday",
+  "host": "lexmark.wd1.myworkdayjobs.com",
+  "site": "Lexmark"
+ },
+ {
+  "name": "lnw",
+  "system": "workday",
+  "host": "lnw.wd5.myworkdayjobs.com",
+  "site": "LightWonderExternalCareers"
+ },
+ {
+  "name": "luminegrp",
+  "system": "workday",
+  "host": "luminegrp.wd3.myworkdayjobs.com",
+  "site": "TOMIA"
+ },
+ {
+  "name": "lummustechnology",
+  "system": "workday",
+  "host": "lummustechnology.wd501.myworkdayjobs.com",
+  "site": "LummusTechnology"
+ },
+ {
+  "name": "medtronic",
+  "system": "workday",
+  "host": "medtronic.wd1.myworkdayjobs.com",
+  "site": "MedtronicCareers"
+ },
+ {
+  "name": "michelinhr",
+  "system": "workday",
+  "host": "michelinhr.wd3.myworkdayjobs.com",
+  "site": "Michelin"
+ },
+ {
+  "name": "miqdigital",
+  "system": "workday",
+  "host": "miqdigital.wd3.myworkdayjobs.com",
+  "site": "MiQ_Careers"
+ },
+ {
+  "name": "mksinst",
+  "system": "workday",
+  "host": "mksinst.wd1.myworkdayjobs.com",
+  "site": "MKSCareersEMEA"
+ },
+ {
+  "name": "mrisoftware",
+  "system": "workday",
+  "host": "mrisoftware.wd501.myworkdayjobs.com",
+  "site": "External_CareerSite"
+ },
+ {
+  "name": "ncr",
+  "system": "workday",
+  "host": "ncr.wd1.myworkdayjobs.com",
+  "site": "ext_apac"
+ },
+ {
+  "name": "ntst",
+  "system": "workday",
+  "host": "ntst.wd1.myworkdayjobs.com",
+  "site": "Careers"
+ },
+ {
+  "name": "otis",
+  "system": "workday",
+  "host": "otis.wd5.myworkdayjobs.com",
+  "site": "REC_Ext_Gateway"
+ },
+ {
+  "name": "paloaltonetworks",
+  "system": "workday",
+  "host": "paloaltonetworks.wd5.myworkdayjobs.com",
+  "site": "panwexternalcareers"
+ },
+ {
+  "name": "pitneybowes",
+  "system": "workday",
+  "host": "pitneybowes.wd1.myworkdayjobs.com",
+  "site": "PBCareers"
+ },
+ {
+  "name": "porch",
+  "system": "workday",
+  "host": "porch.wd1.myworkdayjobs.com",
+  "site": "careers"
+ },
+ {
+  "name": "propertyguru",
+  "system": "workday",
+  "host": "propertyguru.wd105.myworkdayjobs.com",
+  "site": "PropertyGuru"
+ },
+ {
+  "name": "puma",
+  "system": "workday",
+  "host": "puma.wd502.myworkdayjobs.com",
+  "site": "Jobs_at_Puma"
+ },
+ {
+  "name": "q2ebanking",
+  "system": "workday",
+  "host": "q2ebanking.wd5.myworkdayjobs.com",
+  "site": "Q2"
+ },
+ {
+  "name": "qualys",
+  "system": "workday",
+  "host": "qualys.wd5.myworkdayjobs.com",
+  "site": "Careers"
+ },
+ {
+  "name": "resmed",
+  "system": "workday",
+  "host": "resmed.wd3.myworkdayjobs.com",
+  "site": "ResMed_External_Careers"
+ },
+ {
+  "name": "rockwellautomation",
+  "system": "workday",
+  "host": "rockwellautomation.wd1.myworkdayjobs.com",
+  "site": "External-Sensia"
+ },
+ {
+  "name": "rxo",
+  "system": "workday",
+  "host": "rxo.wd501.myworkdayjobs.com",
+  "site": "rxojobs"
+ },
+ {
+  "name": "silabs",
+  "system": "workday",
+  "host": "silabs.wd1.myworkdayjobs.com",
+  "site": "SiliconlabsCareers"
+ },
+ {
+  "name": "soti",
+  "system": "workday",
+  "host": "soti.wd3.myworkdayjobs.com",
+  "site": "Careers"
+ },
+ {
+  "name": "stellantis",
+  "system": "workday",
+  "host": "stellantis.wd3.myworkdayjobs.com",
+  "site": "External_Career_Site_ID01"
+ },
+ {
+  "name": "temenos",
+  "system": "workday",
+  "host": "temenos.wd103.myworkdayjobs.com",
+  "site": "Temenoscareers"
+ },
+ {
+  "name": "tnsi",
+  "system": "workday",
+  "host": "tnsi.wd1.myworkdayjobs.com",
+  "site": "Search"
+ },
+ {
+  "name": "travelhrportal",
+  "system": "workday",
+  "host": "travelhrportal.wd1.myworkdayjobs.com",
+  "site": "Jobs"
+ },
+ {
+  "name": "traveloka",
+  "system": "workday",
+  "host": "traveloka.wd3.myworkdayjobs.com",
+  "site": "Traveloka"
+ },
+ {
+  "name": "unisys",
+  "system": "workday",
+  "host": "unisys.wd5.myworkdayjobs.com",
+  "site": "External"
+ },
+ {
+  "name": "valeo",
+  "system": "workday",
+  "host": "valeo.wd3.myworkdayjobs.com",
+  "site": "valeo_jobs"
+ },
+ {
+  "name": "verizon",
+  "system": "workday",
+  "host": "verizon.wd5.myworkdayjobs.com",
+  "site": "verizon-careers"
+ },
+ {
+  "name": "viavisolutions",
+  "system": "workday",
+  "host": "viavisolutions.wd1.myworkdayjobs.com",
+  "site": "careers"
+ },
+ {
+  "name": "visa",
+  "system": "workday",
+  "host": "visa.wd5.myworkdayjobs.com",
+  "site": "Visa"
+ },
+ {
+  "name": "visa",
+  "system": "workday",
+  "host": "visa.wd5.myworkdayjobs.com",
+  "site": "Visa_Early_Careers"
+ },
+ {
+  "name": "visa",
+  "system": "workday",
+  "host": "visa.wd5.myworkdayjobs.com",
+  "site": "Visa_Talent_Portal"
+ },
+ {
+  "name": "walmart",
+  "system": "workday",
+  "host": "walmart.wd504.myworkdayjobs.com",
+  "site": "WalmartExternal"
+ },
+ {
+  "name": "wk",
+  "system": "workday",
+  "host": "wk.wd3.myworkdayjobs.com",
+  "site": "External"
+ },
+ {
+  "name": "zebra",
+  "system": "workday",
+  "host": "zebra.wd501.myworkdayjobs.com",
+  "site": "Zebra_careers"
+ },
+ {
+  "name": "zelis",
+  "system": "workday",
+  "host": "zelis.wd1.myworkdayjobs.com",
+  "site": "ZelisCareers"
+ },
+ {
+  "name": "zendesk",
+  "system": "workday",
+  "host": "zendesk.wd1.myworkdayjobs.com",
+  "site": "zendesk"
+ },
+ {
+  "name": "Google",
+  "system": "google"
+ },
+ {
+  "name": "Atlassian",
+  "system": "atlassian"
+ },
+ {
+  "name": "Uber",
+  "system": "uber"
  }
 ]

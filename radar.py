@@ -8,6 +8,7 @@ import concurrent.futures as cf
 import datetime as dt
 import html
 import json
+import random
 import re
 import sys
 import threading
@@ -21,13 +22,15 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 TODAY = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5, minutes=30)).date()
 UA = "career-radar (+https://github.com/Akash-75-76/career-radar)"
-gates = defaultdict(lambda: threading.Semaphore(8))
+gates = defaultdict(lambda: threading.Semaphore(12))
 gates["apply.workable.com"] = threading.Semaphore(2)
+SHARED = ("bamboohr.com", "keka.com", "zohorecruit.in", "zohorecruit.com", "recruitee.com", "breezy.hr")
 
 
-def get(url, body=None, tries=2, raw=False):
+def get(url, body=None, tries=2, raw=False, extra=None):
     host = urllib.parse.urlsplit(url).netloc
-    headers = {"User-Agent": UA, "Accept": "text/html" if raw else "application/json"}
+    host = next((d for d in SHARED if host.endswith(d)), host)
+    headers = {"User-Agent": UA, "Accept": "text/html" if raw else "application/json", **(extra or {})}
     data = None
     if body is not None:
         data = json.dumps(body).encode()
@@ -54,26 +57,27 @@ def strip(text):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(html.unescape(text or ""))))
 
 
-def job(title, place, url, date="", text="", intern=False):
+def job(title, place, url, date="", text="", intern=False, **more):
+    """more: detail = address of the full job text, pay = pay as shown, need = years asked for"""
     return dict(title=(title or "").strip(), place=place or "", url=url or "", posted=(date or "")[:10],
-                text=strip(text), intern=intern)
+                text=strip(text), intern=intern, **more)
 
 
 # ---------- one reader per hiring system; each returns a list of jobs, or None if the page is missing ----------
 
-def greenhouse(s, full=True):
-    d = get(f"https://boards-api.greenhouse.io/v1/boards/{s}/jobs" + ("?content=true" if full else ""))
+def greenhouse(s):
+    d = get(f"https://boards-api.greenhouse.io/v1/boards/{s}/jobs")
     if not d or "jobs" not in d:
         return None
     out = []
     for j in d["jobs"]:
-        places = [(j.get("location") or {}).get("name") or ""] + [o.get("name") or "" for o in j.get("offices") or []]
-        out.append(job(j["title"], "; ".join(dict.fromkeys(p for p in places if p)), j["absolute_url"],
-                       j.get("first_published") or j.get("updated_at"), j.get("content")))
+        place = (j.get("location") or {}).get("name") or ""
+        out.append(job(j["title"], place, j["absolute_url"], j.get("first_published") or j.get("updated_at"),
+                       company=j.get("company_name"), detail=f"https://boards-api.greenhouse.io/v1/boards/{s}/jobs/{j['id']}"))
     return out
 
 
-def lever(s, full=True):
+def lever(s):
     d = get(f"https://api.lever.co/v0/postings/{s}?mode=json")
     if not isinstance(d, list) or not d:
         return None
@@ -88,12 +92,12 @@ def lever(s, full=True):
         text = (j.get("descriptionPlain") or "") + " ".join(l.get("content", "") for l in j.get("lists") or [])
         day = dt.datetime.fromtimestamp((j.get("createdAt") or 0) / 1000, dt.timezone.utc).date().isoformat()
         out.append(job(j["text"], "; ".join(p for p in places if p), j["hostedUrl"], day, text,
-                       "intern" in (c.get("commitment") or "").lower()))
+                       "intern" in (c.get("commitment") or "").lower(), pay=money(j.get("salaryRange"))))
     return out
 
 
-def ashby(s, full=True):
-    d = get(f"https://api.ashbyhq.com/posting-api/job-board/{s}")
+def ashby(s):
+    d = get(f"https://api.ashbyhq.com/posting-api/job-board/{s}?includeCompensation=true")
     if not d or not d.get("jobs"):
         return None
     out = []
@@ -103,11 +107,12 @@ def ashby(s, full=True):
         if j.get("isRemote"):
             places.append("Remote")
         out.append(job(j["title"], "; ".join(p for p in places if p), j["jobUrl"], j.get("publishedAt"),
-                       j.get("descriptionPlain"), j.get("employmentType") == "Intern"))
+                       j.get("descriptionPlain"), j.get("employmentType") == "Intern",
+                       pay=(j.get("compensation") or {}).get("compensationTierSummary") or ""))
     return out
 
 
-def smartrecruiters(s, full=True):
+def smartrecruiters(s):
     out, offset = [], 0
     while offset < 500:
         d = get(f"https://api.smartrecruiters.com/v1/companies/{s}/postings?country=in&limit=100&offset={offset}")
@@ -118,14 +123,15 @@ def smartrecruiters(s, full=True):
             label = " ".join(str((j.get(k) or {}).get("label", "")) for k in ("typeOfEmployment", "experienceLevel"))
             out.append(job(j["name"], f"{loc.get('city', '')}, India" + ("; Remote" if loc.get("remote") else ""),
                            f"https://jobs.smartrecruiters.com/{s}/{j['id']}", j.get("releasedDate"), "",
-                           "intern" in label.lower()))
+                           "intern" in label.lower(), company=(j.get("company") or {}).get("name"),
+                           detail=f"https://api.smartrecruiters.com/v1/companies/{s}/postings/{j['id']}"))
         offset += 100
         if offset >= d["totalFound"]:
             break
     return out
 
 
-def workable(s, full=True):
+def workable(s):
     d = get(f"https://apply.workable.com/api/v1/widget/accounts/{s}?details=true")
     if not d or not d.get("jobs"):
         return None
@@ -134,7 +140,7 @@ def workable(s, full=True):
             for j in d["jobs"]]
 
 
-def recruitee(s, full=True):
+def recruitee(s):
     d = get(f"https://{s}.recruitee.com/api/offers/")
     if not d or not d.get("offers"):
         return None
@@ -143,7 +149,7 @@ def recruitee(s, full=True):
                 "intern" in (j.get("employment_type_code") or "")) for j in d["offers"]]
 
 
-def breezy(s, full=True):
+def breezy(s):
     d = get(f"https://{s}.breezy.hr/json")
     if not isinstance(d, list) or not d:
         return None
@@ -151,7 +157,7 @@ def breezy(s, full=True):
                 j.get("url"), j.get("published_date"), "", "intern" in str((j.get("type") or {}).get("name")).lower()) for j in d]
 
 
-def zoho(s, full=True):
+def zoho(s):
     """Zoho Recruit pages carry their jobs as JSON inside a hidden input."""
     for tld in ("in", "com"):
         page = get(f"https://{s}.zohorecruit.{tld}/jobs/Careers", raw=True, tries=1)
@@ -169,8 +175,74 @@ def zoho(s, full=True):
     return None
 
 
-READERS = dict(greenhouse=greenhouse, lever=lever, ashby=ashby, smartrecruiters=smartrecruiters,
-               workable=workable, recruitee=recruitee, breezy=breezy, zoho=zoho)
+def keka(s):
+    page = get(f"https://{s}.keka.com/careers/", raw=True, tries=1)
+    m = page and re.search(r"[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}", page)
+    d = m and get(f"https://{s}.keka.com/careers/api/embedjobs/default/active/{m[0]}")
+    if not isinstance(d, list) or not d:
+        return None
+    out = []
+    for j in d:
+        places = [", ".join(filter(None, [p.get("city") or p.get("name"), p.get("countryName")])) for p in j.get("jobLocations") or []]
+        years = re.match(r"\s*(\d+)", j.get("experience") or "")
+        r = j.get("salaryRange") or {}
+        out.append(job(j["title"], "; ".join(places) or "India", f"https://{s}.keka.com/careers/jobdetails/{j['id']}", j.get("publishedOn"),
+                       j.get("description"), pay=j.get("salaryRangeFormat") or "", need=int(years[1]) if years else None,
+                       top=r.get("maximum") if r.get("currency") in (None, "INR") else None))
+    return out
+
+
+def rippling(s):
+    d = get(f"https://api.rippling.com/platform/api/ats/v1/board/{s}/jobs")
+    if not isinstance(d, list) or not d:
+        return None
+    return [job(j.get("name"), (j.get("workLocation") or {}).get("label") or "", j.get("url")) for j in d]
+
+
+def bamboohr(s):
+    d = get(f"https://{s}.bamboohr.com/careers/list", tries=1)
+    if not d or not d.get("result"):
+        return None
+    out = []
+    for j in d["result"]:
+        a, b = j.get("atsLocation") or {}, j.get("location") or {}
+        place = ", ".join(filter(None, [a.get("city") or b.get("city"), a.get("state") or b.get("state"), a.get("country")]))
+        out.append(job(j.get("jobOpeningName"), place + ("; Remote" if j.get("isRemote") else ""), f"https://{s}.bamboohr.com/careers/{j['id']}",
+                       intern="intern" in (j.get("employmentStatusLabel") or "").lower(), detail=f"https://{s}.bamboohr.com/careers/{j['id']}/detail"))
+    return out
+
+
+def darwinbox(s):
+    base = f"https://{s}.darwinbox.in/ms"
+    d = get(f"{base}/candidateapi/job/alljobs?page=1&limit=200", body={}, tries=1) or get(f"{base}/candidateapi/job/alljobs?page=1&limit=200", tries=1)
+    rows = d
+    for key in ("message", "data", "jobs", "job", "data"):
+        if isinstance(rows, dict) and key in rows:
+            rows = rows[key]
+    if not isinstance(rows, list) or not rows:
+        if d:
+            print("darwinbox shape", s, json.dumps(d)[:300])
+        return None
+    if not (rows[0].get("title") or rows[0].get("designation_display_name")):
+        print("darwinbox fields", s, json.dumps(rows[0])[:900])
+    out = []
+    for j in rows:
+        place = j.get("officelocation_show_arr") or j.get("officelocation_arr") or j.get("locations") or j.get("location") or "India"
+        years = re.match(r"\s*(\d+)", str(j.get("experience") or j.get("experience_from") or ""))
+        out.append(job(j.get("title") or j.get("designation_display_name") or j.get("job_title"), place if isinstance(place, str) else json.dumps(place),
+                       f"{base}/candidatev2/main/careers/jobDetails/{j.get('id') or j.get('_id')}", "", j.get("job_description") or "",
+                       need=int(years[1]) if years else None))
+    return out
+
+
+READERS = dict(greenhouse=greenhouse, lever=lever, ashby=ashby, smartrecruiters=smartrecruiters, workable=workable, recruitee=recruitee,
+               breezy=breezy, zoho=zoho, keka=keka, rippling=rippling, bamboohr=bamboohr, darwinbox=darwinbox)
+
+
+def money(r):
+    if not r or not r.get("max"):
+        return ""
+    return f"{r.get('currency', '')} {r.get('min', '')}-{r['max']} {r.get('interval', '')}".strip()
 
 
 def workday(c):
@@ -261,7 +333,39 @@ def amazon(c):
     return out if ok else None
 
 
-BIG = dict(workday=workday, eightfold=eightfold, oracle=oracle, amazon=amazon)
+def google(c):
+    out = {}
+    for city in ("Pune", "Bengaluru", "Hyderabad", "Mumbai", "Gurugram"):
+        for level in ("INTERN_AND_APPRENTICE", "EARLY"):
+            page = get("https://www.google.com/about/careers/applications/jobs/results?" + urllib.parse.urlencode(
+                dict(location=f"{city}, India", target_level=level, q="software", sort_by="date")), raw=True)
+            for num, slug in re.findall(r"jobs/results/(\d{12,})-([a-z0-9-]+)", page or ""):
+                j = out.setdefault(num, job(slug.replace("-", " ").title(), "", f"https://www.google.com/about/careers/applications/jobs/results/{num}-{slug}",
+                                            text="new grad" if level == "EARLY" else ""))
+                if city not in j["place"]:
+                    j["place"] += f"{city}, India; "
+    return list(out.values()) or None
+
+
+def atlassian(c):
+    d = get("https://www.atlassian.com/endpoint/careers/listings")
+    if not isinstance(d, list):
+        return None
+    return [job(j.get("title"), "; ".join(j.get("locations") or []), (j.get("portalJobPost") or {}).get("portalUrl") or j.get("applyUrl"),
+                (j.get("portalJobPost") or {}).get("updatedDate"), j.get("overview"), j.get("type") == "Intern") for j in d]
+
+
+def uber(c):
+    d = get("https://www.uber.com/api/loadSearchJobsResults?localeCode=en",
+            {"limit": 200, "page": 0, "params": {"location": [{"country": "IND"}]}}, extra={"x-csrf-token": "x"})
+    rows = ((d or {}).get("data") or {}).get("results")
+    if rows is None:
+        return None
+    return [job(j["title"], "; ".join(f"{p.get('city')}, {p.get('countryName')}" for p in j.get("allLocations") or [j["location"]]),
+                f"https://www.uber.com/global/en/careers/list/{j['id']}/", j.get("creationDate"), j.get("description")) for j in rows]
+
+
+BIG = dict(workday=workday, eightfold=eightfold, oracle=oracle, amazon=amazon, google=google, atlassian=atlassian, uber=uber)
 
 # ---------- what is worth a look ----------
 
@@ -273,7 +377,7 @@ CITY = re.compile(r"mumbai|chennai|hyderabad|delhi|gurgaon|gurugram|noida|kolkat
 
 INTERN = re.compile(r"\bintern(ship|s)?\b|\bco-?op\b|\bapprentice", re.I)
 ENTRY = re.compile(r"\bfresher|new ?grad|graduate|university|campus|early career|entry[ -]level|junior|\bjr\b|\btrainee|"
-                   r"\bsde[ -]*(1|i)\b|(engineer|developer|programmer)[ ,-]*(1|i)\b|associate (software|developer|engineer|devops|cloud|full|back|front|sde|member of technical)|"
+                   r"\bsde[ -]*(1|i)\b|(engineer|developer|programmer)[ ,-]*(1|i)\b|associate[ ,-]+(software|developer|engineer|devops|cloud|full|back|front|sde|member of technical)|"
                    r"software (engineer|developer)[ ,-]*associate|member of technical staff[ ,-]*(1|i)\b", re.I)
 SENIOR = re.compile(r"senior|\bsr\b|\blead\b|principal|\bstaff\b|manager|director|architect|head of|\bvp\b|(engineer|developer|sde)[ ,-]*(2|3|4|ii|iii|iv)\b|experienced|specialist", re.I)
 PLAIN = re.compile(r"^(software (development )?engineer|software developer|sde|backend (engineer|developer)|back[- ]end engineer|frontend (engineer|developer)|front[- ]end engineer|"
@@ -287,6 +391,11 @@ NOT_ROLE = re.compile(r"data (scien|analy|engineer|entry|annot)|machine learning
                       r"\bphd\b|trader|trading|quant|product manage|program manage|project manage|business|solutions? (engineer|consult)|pre-?sales|android|\bios\b|salesforce|\bsap\b|mainframe|manufactur|audit|\btax\b", re.I)
 FRESH = re.compile(r"\b0 ?(-|–|to) ?[1-3] ?(\+ )?y|fresher|202[67] (batch|grad|pass)|(class|batch) of 2027|graduating in 2027|final[- ]year|recent graduate|new grad|no (prior )?experience", re.I)
 YEARS = re.compile(r"(\d{1,2}) ?(?:\+|(?:-|–|to) ?\d{1,2} ?\+?)? ?(?:years?|yrs?)", re.I)
+ANYWHERE = re.compile(r"worldwide|world[- ]wide|anywhere|global|apac|asia", re.I)
+JUST_REMOTE = re.compile(r"^(fully|100%|remote|hybrid|flexible|distributed|home based|or|first|work|from|home|[\W\d_])+$", re.I)
+OTHER_COUNTRY = re.compile(r"authori[sz]ed to work in (the )?(u\.?s|united states|uk|united kingdom|canada|eu\b)|(u\.?s\.?|canadian) (citizen|person|work authori)|security clearance|"
+                           r"(based|located|reside|residing|live) in (the )?(u\.?s\b|united states|uk\b|united kingdom|canada|europe|eu\b|san francisco|new york|bay area)|\b(us|usa|uk|canada|emea)[- ]only|"
+                           r"401\(?k|e-verify|within the (us|united states)", re.I)
 OLD = re.compile(r"\b(2024|2025|2026) (?:batch|grad|pass|summer)|summer (2024|2025|2026)|(fall|winter|spring) (2024|2025|2026)\b|(class|batch) of (2024|2025|2026)", re.I)
 
 
@@ -315,25 +424,43 @@ def area(place):
         return "Other city"
     if INDIA.search(place):
         return "India"
+    if ANYWHERE.search(place) or (REMOTE.search(place) and JUST_REMOTE.match(place)):
+        return "Remote worldwide"
     return None
 
 
+def maybe(j):
+    """A quick look at title and place only."""
+    t = j["title"]
+    return bool(title_level(j) and area(j["place"]) and ROLE.search(t) and not NOT_ROLE.search(t)
+                and not (OLD.search(t) and "2027" not in t))
+
+
 def judge(j):
-    level = title_level(j)
-    where = area(j["place"])
-    if not level or not where or not ROLE.search(j["title"]) or NOT_ROLE.search(j["title"]):
+    if not maybe(j):
         return None
-    if OLD.search(j["title"]) and "2027" not in j["title"]:
-        return None
-    years = [int(y) for y in YEARS.findall(j["text"]) if int(y) < 20]
-    need = min(years) if years else None
-    fresh = bool(FRESH.search(j["text"]))
+    if j.get("detail") and not j["text"]:
+        d = get(j["detail"]) or {}
+        parts = [d.get("content")] + [x.get("text") for x in ((d.get("jobAd") or {}).get("sections") or {}).values() if isinstance(x, dict)]
+        parts.append(((d.get("result") or {}).get("jobOpening") or {}).get("description"))
+        j["text"] = strip(" ".join(p for p in parts if p))
+    level, where, text = title_level(j), area(j["place"]), j["text"]
+    years = [int(y) for y in YEARS.findall(text) if int(y) < 20]
+    need = j.get("need") if j.get("need") is not None else min(years) if years else None
+    fresh = bool(FRESH.search(text))
     if level == "fresher" and need is not None and need >= 2 and not fresh:
         return None
     if level == "open level" and not (fresh or need == 0):
         return None
-    return dict(title=j["title"], level=level, area=where, place=j["place"][:120], posted=j["posted"],
-                years=need, mentions_2027="2027" in j["title"] + j["text"], url=j["url"])
+    if where == "Remote worldwide" and OTHER_COUNTRY.search(text):
+        return None
+    top = j.get("top")
+    if top and top > 1000:                       # his floor: 25,000 a month for internships, 10 lakh a year for jobs
+        yearly = top * 12 if top < 200000 else top
+        if yearly < (300000 if level == "internship" else 1000000):
+            return None
+    return dict(title=j["title"], level=level, area=where, place=j["place"][:120], posted=j["posted"], pay=j.get("pay") or "",
+                years=need, mentions_2027="2027" in j["title"] + text, url=j["url"])
 
 
 # ---------- commands ----------
@@ -344,6 +471,7 @@ def load(name, default):
 
 
 def save(name, value):
+    (ROOT / name).parent.mkdir(exist_ok=True)
     (ROOT / name).write_text(json.dumps(value, indent=1, ensure_ascii=False) + "\n")
 
 
@@ -355,56 +483,94 @@ def candidates():
     return list(dict.fromkeys(out))
 
 
+LISTS = "https://raw.githubusercontent.com/Feashliaa/job-board-aggregator/main/data/{}_companies.json"
+STARTUPS = "https://raw.githubusercontent.com/yc-oss/api/main/companies/all.json"
+
+
 def discover():
-    known = {(c["system"], c["slug"].lower()): c for c in load("companies/found.json", [])}
+    """Try every company name we have, and keep the career pages that have jobs he could take."""
+    todo = {(system, slug) for slug in candidates() for system in READERS if system not in ("bamboohr",)}
+    for system in ("greenhouse", "lever", "ashby", "bamboohr"):
+        todo |= {(system, slug) for slug in get(LISTS.format(system)) or []}
+    for c in get(STARTUPS) or []:
+        if c.get("isHiring") or (c.get("status") == "Active" and "India" in (c.get("all_locations") or "")):
+            for slug in {c["slug"], re.sub(r"[^a-z0-9]", "", c["name"].lower())}:
+                todo |= {(system, slug) for system in ("ashby", "greenhouse", "lever", "rippling")}
+    for row in get(LISTS.format("workday")) or []:
+        todo.add(("workday", row))
+    for c in load("companies/big.json", []):
+        if c["system"] == "workday":
+            todo.add(("workday", "|".join([*c["host"].split(".")[:2], c["site"]])))
+    todo = list(todo)
+    random.shuffle(todo)
 
     def probe(a):
         system, slug = a
-        jobs = READERS[system](slug, False)
-        n = sum(bool(INDIA.search(j["place"])) for j in jobs or [])
-        return dict(system=system, slug=slug, india_jobs=n) if n else None
+        try:
+            if system == "workday":
+                tenant, shard, site = slug.split("|")
+                d = get(f"https://{tenant}.{shard}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs",
+                        {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": "India"}, tries=1) or {}
+                n = sum(bool(INDIA.search(f"{p.get('locationsText')} {(p.get('externalPath') or '').replace('-', ' ')}")) for p in d.get("jobPostings") or [])
+                return dict(system=system, slug=slug, jobs=n) if n else None
+            jobs = READERS[system](slug) or []
+            n = sum(bool(INDIA.search(j["place"])) or maybe(j) for j in jobs)
+            return dict(system=system, slug=slug, jobs=n) if n else None
+        except Exception as e:
+            print("error", system, slug, repr(e)[:120])
+            return None
 
-    todo = [(s, c) for c in candidates() for s in READERS]
-    with cf.ThreadPoolExecutor(48) as ex:
+    known = {(c["system"], c["slug"].lower()): c for c in load("companies/found.json", [])}
+    with cf.ThreadPoolExecutor(96) as ex:
         for r in ex.map(probe, todo):
             if r:
                 known[(r["system"], r["slug"].lower())] = r
-    rows = sorted(known.values(), key=lambda c: (c["slug"].lower(), c["system"]))
+    rows = sorted(known.values(), key=lambda c: (c["system"], c["slug"].lower()))
     save("companies/found.json", rows)
-    print(f"tried {len(candidates())} names, {len(rows)} career pages with jobs in India")
+    count = defaultdict(int)
+    for r in rows:
+        count[r["system"]] += 1
+    print(f"tried {len(todo):,} addresses, {len(rows)} career pages with jobs in India or remote worldwide", dict(count))
 
 
 def scan():
     small = load("companies/found.json", [])
     big = load("companies/big.json", [])
-    tasks = [(c["slug"], c["system"], lambda c=c: READERS[c["system"]](c["slug"])) for c in small]
-    tasks += [(c["name"], c["system"], lambda c=c: BIG[c["system"]](c)) for c in big]
+    named = {"|".join([*c["host"].split(".")[:2], c["site"]]).lower() for c in big if c["system"] == "workday"}
+    tasks = [(c["name"], c["system"], lambda c=c: BIG[c["system"]](c)) for c in big]
+    for c in small:
+        if c["system"] != "workday":
+            tasks.append((c["slug"], c["system"], lambda c=c: READERS[c["system"]](c["slug"])))
+        elif c["slug"].lower() not in named:
+            tenant, shard, site = c["slug"].split("|")
+            tasks.append((tenant, "workday", lambda t=tenant, w=shard, x=site: workday(dict(host=f"{t}.{w}.myworkdayjobs.com", site=x))))
     old = {j["url"]: j for j in load("data/open.json", [])}
     first_run = not old
     found, unread, total = {}, [], 0
 
     def run(t):
         try:
-            return t, t[2]()
+            jobs = t[2]()
+            return t, None if jobs is None else [(j, judge(j)) for j in jobs]
         except Exception as e:
             print("error", t[0], t[1], repr(e))
             return t, None
 
-    with cf.ThreadPoolExecutor(32) as ex:
+    random.shuffle(tasks)
+    with cf.ThreadPoolExecutor(64) as ex:
         for (name, system, _), jobs in ex.map(run, tasks):
             if jobs is None:
                 unread.append(f"{name} ({system})")
                 # keep what we knew for a page that could not be read today
-                found.update({u: j for u, j in old.items() if j["company"] == name})
+                found.update({u: j for u, j in old.items() if j["page"] == f"{name} ({system})"})
                 continue
             total += len(jobs)
-            for j in jobs:
-                r = judge(j)
+            for j, r in jobs:
                 if r:
                     seen = old.get(r["url"], {}).get("first_seen") or TODAY.isoformat()
-                    found[r["url"]] = dict(company=name, **r, first_seen=seen)
+                    found[r["url"]] = dict(company=j.get("company") or name, page=f"{name} ({system})", **r, first_seen=seen)
 
-    order = {"Pune": 0, "Remote": 1, "India": 2, "Bengaluru": 3, "Other city": 4}
+    order = {"Pune": 0, "Remote": 1, "Remote worldwide": 2, "India": 3, "Bengaluru": 4, "Other city": 5}
     jobs = sorted(found.values(), key=lambda j: (order[j["area"]], j["level"], j["company"].lower(), j["title"]))
     cut = (TODAY - dt.timedelta(days=2)).isoformat()
     new = [j for j in jobs if j["first_seen"] >= cut and (not first_run or not j["posted"] or j["posted"] >= (TODAY - dt.timedelta(days=30)).isoformat())]
