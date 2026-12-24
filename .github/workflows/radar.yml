@@ -3,11 +3,10 @@ name: Read career pages
 on:
   schedule:
     - cron: "37 4 * * *"   # 10:07 AM in India, every day
-    - cron: "11 20 * * 2,6" # Wednesday and Sunday nights (1:41 AM in India): go through the long company list again
   workflow_dispatch:
     inputs:
       discover:
-        description: Look for new career pages first
+        description: Go through the whole company list, not only today's quarter
         type: boolean
         default: false
   push:
@@ -31,7 +30,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Find career pages
-        if: github.event_name == 'push' || github.event.schedule == '11 20 * * 2,6' || inputs.discover
+        env:
+          ALL: ${{ inputs.discover && '1' || '' }}
+          MINUTES: ${{ inputs.discover && '75' || '25' }}
         run: python radar.py discover
       - name: Read career pages
         run: python radar.py scan

@@ -8,6 +8,7 @@ import concurrent.futures as cf
 import datetime as dt
 import html
 import json
+import os
 import random
 import re
 import sys
@@ -16,6 +17,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import zlib
 from collections import defaultdict
 from pathlib import Path
 
@@ -55,7 +57,7 @@ def get(url, body=None, tries=2, raw=False, cookies=False):
         headers["Content-Type"] = "application/json"
     opener = urllib.request.build_opener(*([urllib.request.HTTPCookieProcessor()] if cookies else []))
     left = tries
-    for n in range(6):
+    for n in range(4):
         wait_turn(service)
         last.code = None
         try:
@@ -523,7 +525,7 @@ STARTUPS = "https://raw.githubusercontent.com/yc-oss/api/main/companies/all.json
 
 def discover():
     """Try every company name we have, and keep the career pages that have jobs he could take."""
-    todo = {(system, slug) for slug in candidates() for system in READERS if system not in ("bamboohr",)}
+    todo = {(system, slug) for slug in candidates() for system in READERS if system not in ("bamboohr", "workable")}
     for system in ("greenhouse", "lever", "ashby", "bamboohr"):
         todo |= {(system, slug) for slug in get(LISTS.format(system)) or []}
     for c in get(STARTUPS) or []:
@@ -535,11 +537,19 @@ def discover():
     for c in load("companies/big.json", []):
         if c["system"] == "workday":
             todo.add(("workday", "|".join([*c["host"].split(".")[:2], c["site"]])))
-    todo = list(todo)
+    parts, today = 4, TODAY.toordinal() % 4       # a quarter of the list each day, so everything is tried every 4 days
+    if os.environ.get("ALL"):
+        parts, today = 1, 0
+    todo = [t for t in todo if zlib.crc32("|".join(t).encode()) % parts == today]
     random.shuffle(todo)
+    stop_at = time.monotonic() + 60 * float(os.environ.get("MINUTES", 25))
+    skipped = []
 
     def probe(a):
         system, slug = a
+        if time.monotonic() > stop_at:
+            skipped.append(a)
+            return None
         try:
             if system == "workday":
                 tenant, shard, site = slug.split("|")
@@ -565,7 +575,8 @@ def discover():
     for r in rows:
         count[r["system"]] += 1
     print("trouble:", sorted(trouble.items(), key=lambda x: -x[1])[:60])
-    print(f"tried {len(todo):,} addresses, {len(rows)} career pages with jobs in India or remote worldwide", dict(count))
+    print(f"out of time for {len(skipped):,}")
+    print(f"tried {len(todo) - len(skipped):,} addresses, {len(rows)} career pages with jobs in India or remote worldwide", dict(count))
 
 
 def scan():

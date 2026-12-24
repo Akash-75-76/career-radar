@@ -9,7 +9,7 @@ Companies often post a job on their own career page and nowhere else. This repo 
 3. It keeps internships and fresher roles in software, full stack, backend, frontend, cloud and DevOps, and drops senior, sales, testing and data roles.
 4. Results go to `data/`: `new.json` (first seen in the last 2 days), `open.json` (everything open now) and `status.json` (what was read, and what could not be).
 
-5. Twice a week it goes through a much longer list of companies again and adds every career page that has started hiring in India or remote worldwide.
+5. Each day it also goes through a quarter of a much longer list (over 60,000 addresses) and adds every career page that has started hiring in India or remote worldwide.
 
 **Add a company:** put the short name from its career page address in `companies/candidates.txt`. The next run works out which hiring system it uses.
 
