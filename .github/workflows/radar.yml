@@ -23,7 +23,7 @@ concurrency:
 jobs:
   read:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -32,14 +32,19 @@ jobs:
       - name: Find career pages
         env:
           ALL: ${{ inputs.discover && '1' || '' }}
-          MINUTES: ${{ inputs.discover && '75' || '25' }}
+          MINUTES: ${{ inputs.discover && '75' || '20' }}
         run: python radar.py discover
+      - name: Save the company list
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A companies
+          git diff --cached --quiet || git commit -m "New career pages found on $(TZ=Asia/Kolkata date +%F)"
+          git pull --rebase -q && git push
       - name: Read career pages
         run: python radar.py scan
       - name: Save results
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A companies data README.md
           git diff --cached --quiet || git commit -m "Career pages read on $(TZ=Asia/Kolkata date +%F)"
           git pull --rebase -q && git push

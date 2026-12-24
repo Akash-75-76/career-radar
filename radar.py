@@ -41,10 +41,23 @@ def wait_turn(service):
     time.sleep(at - now)
 
 
+FULL = dict(PACE)
+eased = defaultdict(float)
+
+
 def slow_down(service):
+    """At most once every 8 seconds: pause, then go a little slower, never below a third of the normal pace."""
     with slot_lock:
-        PACE[service] = max(PACE.get(service, 5) * 0.93, 0.5)
-        next_slot[service] = max(next_slot[service], time.monotonic() + 6)
+        now = time.monotonic()
+        if now - eased[service] > 8:
+            eased[service] = now
+            PACE[service] = max(PACE.get(service, 5) * 0.8, FULL.get(service, 5) / 3)
+            next_slot[service] = max(next_slot[service], now + 5)
+
+
+def speed_up(service):
+    with slot_lock:
+        PACE[service] = min(PACE.get(service, 5) * 1.004, FULL.get(service, 5))
 
 
 def get(url, body=None, tries=2, raw=False, cookies=False):
@@ -64,6 +77,7 @@ def get(url, body=None, tries=2, raw=False, cookies=False):
             with opener.open(urllib.request.Request(url, data=data, headers=headers), timeout=25) as r:
                 text = r.read().decode("utf-8", "replace")
             last.code = 200
+            speed_up(service)
             return text if raw else json.loads(text)
         except urllib.error.HTTPError as e:
             last.code = e.code
@@ -565,7 +579,7 @@ def discover():
             return None
 
     known = {(c["system"], c["slug"].lower()): c for c in load("companies/found.json", [])}
-    with cf.ThreadPoolExecutor(150) as ex:
+    with cf.ThreadPoolExecutor(80) as ex:
         for r in ex.map(probe, todo):
             if r:
                 known[(r["system"], r["slug"].lower())] = r
@@ -594,7 +608,11 @@ def scan():
     first_run = not old
     found, unread, total = {}, [], 0
 
+    stop_at = time.monotonic() + 60 * 20
+
     def run(t):
+        if time.monotonic() > stop_at:
+            return t, "out of time"
         try:
             jobs = t[2]()
             why = getattr(last, "code", None)
@@ -604,7 +622,7 @@ def scan():
             return t, repr(e)[:60]
 
     random.shuffle(tasks)
-    with cf.ThreadPoolExecutor(100) as ex:
+    with cf.ThreadPoolExecutor(60) as ex:
         for (name, system, _), jobs in ex.map(run, tasks):
             if not isinstance(jobs, list):
                 unread.append(f"{name} ({system}, {jobs})")
@@ -631,7 +649,7 @@ def scan():
     save("data/status.json", dict(date=TODAY.isoformat(), career_pages=len(tasks), read=len(tasks) - len(unread),
                                   jobs_read=total, matching=len(jobs), new_last_2_days=len(new), not_read=unread))
     readme(jobs, len(tasks), total)
-    print((ROOT / "data/status.json").read_text())
+    print({k: v for k, v in load("data/status.json", {}).items() if k != "not_read"})
 
 
 def readme(jobs, pages, total):
