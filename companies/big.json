@@ -1504,5 +1504,11 @@
  {
   "name": "Atlassian",
   "system": "atlassian"
+ },
+ {
+  "name": "SLB",
+  "system": "eightfold",
+  "host": "apply.slb.com",
+  "domain": "slb.com"
  }
 ]

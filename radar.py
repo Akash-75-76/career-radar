@@ -1,7 +1,7 @@
 """Career Radar: reads company career pages every day and keeps only the
 early-career software and DevOps jobs that are worth a look.
 
-  python radar.py discover   find which hiring system each company in candidates.txt uses
+  python radar.py discover   find which hiring system each company in candidates.txt uses (once a week)
   python radar.py scan       read every known career page and write data/
 """
 import concurrent.futures as cf
@@ -25,7 +25,7 @@ ROOT = Path(__file__).parent
 TODAY = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5, minutes=30)).date()
 UA = "career-radar (+https://github.com/Akash-75-76/career-radar)"
 # Requests per second for each service. A service that says "too many requests" is slowed down further by itself.
-PACE = {"myworkdayjobs.com": 9, "greenhouse.io": 9, "ashbyhq.com": 10, "lever.co": 12, "workable.com": 1, "rippling.com": 8, "smartrecruiters.com": 8,
+PACE = {"myworkdayjobs.com": 5, "greenhouse.io": 9, "ashbyhq.com": 10, "lever.co": 12, "workable.com": 1, "rippling.com": 8, "smartrecruiters.com": 8,
         "bamboohr.com": 12, "keka.com": 8, "zohorecruit.in": 8, "zohorecruit.com": 8, "recruitee.com": 8, "breezy.hr": 8}
 trouble = defaultdict(int)   # why pages could not be read, shown at the end of a run
 slot_lock = threading.Lock()
@@ -266,41 +266,87 @@ def money(r):
     return f"{r.get('currency', '')} {r.get('min', '')}-{r['max']} {r.get('interval', '')}".strip()
 
 
+def india_filter(facets):
+    """Workday lists its own search filters in every answer; find the one for India."""
+    for f in facets or []:
+        name = f.get("facetParameter")
+        for v in f.get("values") or []:
+            if v.get("values"):                  # filters inside filters
+                hit = india_filter([v])
+                if hit:
+                    return hit
+            elif name and re.fullmatch(r"india|ind|in - india|india, republic of", (v.get("descriptor") or "").strip(), re.I) and v.get("id"):
+                return [name, v["id"]]
+    return None
+
+
+FILTERS = {}       # career page -> its India filter, kept from day to day
+CHECKED = {}       # jobs read in full on an earlier day and found unsuitable
+
+
 def workday(c):
     base = f"https://{c['host']}/wday/cxs/{c['host'].split('.')[0]}/{c['site']}"
+    key = f"{c['host'].split('.')[0]}|{c['site']}"
     seen, ok = {}, False
-    for words in ("intern india", "graduate india", "associate software engineer india"):
-        for offset in (0, 20):
-            d = get(base + "/jobs", {"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": words})
-            if d is None:
-                break
-            ok = True
-            for p in d.get("jobPostings") or []:
-                if p.get("externalPath") and p.get("title"):
-                    seen[p["externalPath"]] = p
-            if len(d.get("jobPostings") or []) < 20:
-                break
-    if not ok:
+
+    def page(words="", offset=0, facet=None):
+        nonlocal ok
+        d = get(base + "/jobs", {"appliedFacets": {facet[0]: [facet[1]]} if facet else {}, "limit": 20, "offset": offset, "searchText": words})
+        if d is None:
+            return None
+        ok = True
+        for p in d.get("jobPostings") or []:
+            if p.get("externalPath") and p.get("title"):
+                seen[p["externalPath"]] = p
+        return d
+
+    facet = FILTERS.get(key)
+    first = page(facet=facet)
+    if first is None and facet:                  # the filter has changed
+        FILTERS.pop(key, None)
+        facet, first = None, page()
+    if first is None:
         return None
+    if not facet:
+        facet = india_filter(first.get("facets"))
+        if facet:
+            FILTERS[key] = facet
+            seen.clear()
+            first = page(facet=facet) or {}
+    if facet:                                    # newest first, until the posts are a month old
+        rows, total = first.get("jobPostings") or [], first.get("total") or 0
+        for offset in (20, 40, 60):
+            if len(rows) < 20 or total <= offset or "30+" in (rows[-1].get("postedOn") or ""):
+                break
+            rows = (page(offset=offset, facet=facet) or {}).get("jobPostings") or []
+        if total > len(seen):                    # a long list: ask for the early-career jobs and Pune by name as well
+            for words in ("intern", "graduate", "software engineer Pune"):
+                page(words, facet=facet)
+    else:
+        for words in ("Pune", "intern india", "software engineer india"):
+            page(words)
     out = []
     for path, p in seen.items():
         place = (p.get("locationsText") or "") + " " + path.split("/")[2].replace("-", " ") if path.count("/") > 2 else p.get("locationsText") or ""
-        item = job(p["title"], place, f"https://{c['host']}/{c['site']}{path}")
-        if title_level(item) and not NOT_ROLE.search(item["title"]) and (INDIA.search(place) or "ocations" in place):
+        item = job(p["title"], place + (", India" if facet else ""), f"https://{c['host']}/{c['site']}{path}")
+        old_post = "30+" in (p.get("postedOn") or "")
+        if old_post and title_level(item) == "open level":
+            continue                             # an ordinary job that has been up for over a month
+        if (title_level(item) and ROLE.search(item["title"]) and not NOT_ROLE.search(PURE_AI.sub("", item["title"]) if SOFTWARE.search(item["title"]) else item["title"])
+                and (INDIA.search(item["place"]) or "ocations" in place) and not checked(item["url"])):
             info = (get(base + path) or {}).get("jobPostingInfo") or {}
             if info:
                 places = [info.get("location") or ""] + (info.get("additionalLocations") or [])
                 places.append(((info.get("country") or {}).get("descriptor")) or "")
-                item = job(p["title"], "; ".join(x for x in places if x), info.get("externalUrl") or item["url"],
-                           info.get("startDate"), info.get("jobDescription"))
+                item = job(p["title"], "; ".join(x for x in places if x), item["url"], info.get("startDate"), info.get("jobDescription"))
         out.append(item)
     return out
 
 
 def eightfold(c):
     out, ok = {}, False
-    for words in ("intern", "software engineer intern", "graduate"):
-        q = urllib.parse.urlencode(dict(domain=c["domain"], query=words, location="India", start=0, num=50, sort_by="timestamp"))
+    for words, city in (("software engineer", "Pune, India"), ("intern", "India"), ("graduate", "India")):
+        q = urllib.parse.urlencode(dict(domain=c["domain"], query=words, location=city, start=0, num=50, sort_by="timestamp"))
         d = get(f"https://{c['host']}/api/apply/v2/jobs?{q}")
         rows = (d or {}).get("positions")
         if rows is None:
@@ -322,7 +368,7 @@ def eightfold(c):
 
 def oracle(c):
     out, ok = {}, False
-    for words in ("intern", "software engineer", "graduate"):
+    for words in ("intern", "software engineer", "graduate", "software engineer Pune"):
         finder = f"findReqs;siteNumber={c['site']},keyword={urllib.parse.quote(words)},location=India,limit=50,sortBy=POSTING_DATES_DESC"
         d = get(f"https://{c['host']}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder={finder}", cookies=True)
         if not d or not d.get("items"):
@@ -381,8 +427,8 @@ BIG = dict(workday=workday, eightfold=eightfold, oracle=oracle, amazon=amazon, g
 
 # ---------- what is worth a look ----------
 
-INDIA = re.compile(r"\bindia\b|bengaluru|bangalore|\bpune\b|mumbai|chennai|hyderabad|delhi|gurgaon|gurugram|noida|kolkata|ahmedabad|kochi|jaipur|\bIND\b", re.I)
-PUNE = re.compile(r"\bpune\b", re.I)
+INDIA = re.compile(r"\bindia\b|bengaluru|bangalore|\bpune\b|hinjewadi|hinjawadi|kharadi|magarpatta|pimpri|mumbai|chennai|hyderabad|delhi|gurgaon|gurugram|noida|kolkata|ahmedabad|kochi|jaipur|\bIND\b", re.I)
+PUNE = re.compile(r"\bpune\b|hinjewadi|hinjawadi|kharadi|magarpatta|viman ?nagar|yerwada|pimpri|chinchwad|\bbaner\b|\bbalewadi\b", re.I)
 BLR = re.compile(r"bengaluru|bangalore", re.I)
 REMOTE = re.compile(r"remote|work from home|anywhere", re.I)
 CITY = re.compile(r"mumbai|chennai|hyderabad|delhi|gurgaon|gurugram|noida|kolkata|ahmedabad|kochi|jaipur|coimbatore|indore|trivandrum|thiruvananthapuram|chandigarh|mohali|nagpur|vadodara", re.I)
@@ -454,9 +500,27 @@ def maybe(j):
                 and not (OLD.search(t) and "2027" not in t))
 
 
+RULES = "2"        # change this after changing the filters, so that every job is read again
+
+
+def mark(url):
+    return format(zlib.crc32((RULES + url).encode()), "x")
+
+
+def checked(url):
+    return mark(url) in CHECKED
+
+
 def judge(j):
-    if not maybe(j):
+    if not maybe(j) or checked(j["url"]):
         return None
+    r = judge_fully(j)
+    if r is None and j["text"]:
+        CHECKED[mark(j["url"])] = TODAY.isoformat()
+    return r
+
+
+def judge_fully(j):
     if j["posted"] and j["posted"] < (TODAY - dt.timedelta(days=180)).isoformat():
         return None                              # still on the page, but forgotten
     if j.get("detail") and not j["text"]:
@@ -472,7 +536,9 @@ def judge(j):
     if level == "fresher" and need is not None and need >= 2 and not fresh:
         return None
     if level == "open level" and not (fresh or need == 0):
-        return None
+        # Pune comes first for him: also keep jobs there that ask for 1 year or do not name any number
+        if not (where == "Pune" and (need is None or need <= 1)):
+            return None
     if where == "Remote worldwide" and OTHER_COUNTRY.search(text):
         return None
     top = j.get("top")
@@ -522,10 +588,9 @@ def discover():
     for c in load("companies/big.json", []):
         if c["system"] == "workday":
             todo.add(("workday", "|".join([*c["host"].split(".")[:2], c["site"]])))
-    parts, today = 4, TODAY.toordinal() % 4       # a quarter of the list each day, so everything is tried every 4 days
-    if os.environ.get("ALL"):
-        parts, today = 1, 0
-    todo = [t for t in todo if zlib.crc32("|".join(t).encode()) % parts == today]
+    parts = int(os.environ.get("PARTS", 1))       # with 2 parts, half of the list is tried each week
+    week = TODAY.toordinal() // 7 % parts
+    todo = [t for t in todo if zlib.crc32("|".join(t).encode()) % parts == week]
     random.shuffle(todo)
     stop_at = time.monotonic() + 60 * float(os.environ.get("MINUTES", 25))
     skipped = []
@@ -575,8 +640,12 @@ def scan():
         elif c["slug"].lower() not in named:
             tenant, shard, site = c["slug"].split("|")
             tasks.append((tenant, "workday", lambda t=tenant, w=shard, x=site: workday(dict(host=f"{t}.{w}.myworkdayjobs.com", site=x))))
+    memory = load("companies/memory.json", {})
+    FILTERS.update(memory.get("india_filters", {}))
+    CHECKED.update({k: v for k, v in memory.get("checked", {}).items() if v >= (TODAY - dt.timedelta(days=45)).isoformat()})
     old = {j["url"]: j for j in load("data/open.json", [])}
     first_run = not old
+    begun = time.monotonic()
     found, unread, total = {}, [], 0
 
     stop_at = time.monotonic() + 60 * 20
@@ -593,6 +662,9 @@ def scan():
             return t, repr(e)[:60]
 
     random.shuffle(tasks)
+    in_pune = {j["page"] for j in old.values() if j["area"] == "Pune"} | set(memory.get("pune_pages", []))
+    tasks.sort(key=lambda t: f"{t[0]} ({t[1]})" not in in_pune)      # companies with a Pune office are read first
+    pune_pages = set(memory.get("pune_pages", []))
     with cf.ThreadPoolExecutor(60) as ex:
         for (name, system, _), jobs in ex.map(run, tasks):
             if not isinstance(jobs, list):
@@ -601,6 +673,8 @@ def scan():
                 found.update({u: j for u, j in old.items() if j["page"] == f"{name} ({system})"})
                 continue
             total += len(jobs)
+            if any(PUNE.search(j["place"]) for j, _ in jobs):
+                pune_pages.add(f"{name} ({system})")
             for j, r in jobs:
                 if r:
                     seen = old.get(r["url"], {}).get("first_seen") or TODAY.isoformat()
@@ -618,7 +692,9 @@ def scan():
     save("data/open.json", jobs)
     save("data/new.json", new)
     save("data/status.json", dict(date=TODAY.isoformat(), career_pages=len(tasks), read=len(tasks) - len(unread),
-                                  jobs_read=total, matching=len(jobs), new_last_2_days=len(new), not_read=unread))
+                                  jobs_read=total, matching=len(jobs), new_last_2_days=len(new), pune_matching=sum(j["area"] == "Pune" for j in jobs),
+                                  companies_with_pune_jobs=len(pune_pages), minutes=round((time.monotonic() - begun) / 60, 1), not_read=unread))
+    save("companies/memory.json", dict(india_filters=dict(sorted(FILTERS.items())), pune_pages=sorted(pune_pages), checked=dict(sorted(CHECKED.items()))))
     readme(jobs, len(tasks), total)
     print({k: v for k, v in load("data/status.json", {}).items() if k != "not_read"})
 
