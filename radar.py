@@ -249,7 +249,7 @@ def rippling(s):
     d = get(f"https://api.rippling.com/platform/api/ats/v1/board/{s}/jobs")
     if not isinstance(d, list) or not d:
         return None
-    return [job(j.get("name"), (j.get("workLocation") or {}).get("label") or "", j.get("url")) for j in d]
+    return [job(j.get("name"), (j.get("workLocation") or {}).get("label") or "", j.get("url"), page=j.get("url")) for j in d]
 
 
 def bamboohr(s):
@@ -594,7 +594,7 @@ NOT_ROLE = re.compile(r"data (scien|analy|engineer|entry|annot)|machine learning
                       r"\bqa\b|quality|\btest(er|ing)?\b|sdet|hardware|mechanical|electrical|electronic|civil|silicon|asic|rtl|vlsi|\bsoc\b|physical design|verification|validation|firmware|embedded|"
                       r"\bphd\b|trader|trading|quant|product manage|program manage|project manage|business|solutions? (engineer|consult)|pre-?sales|android|\bios\b|salesforce|medical|sourcing|compliance|computer vision|ic design|\bsap\b|mainframe|manufactur|audit|\btax\b", re.I)
 FRESH = re.compile(r"\b0 ?(-|–|to) ?[1-3] ?(\+ )?y|fresher|202[67] (batch|grad|pass)|(class|batch) of 2027|graduating in 2027|final[- ]year|recent graduate|new grad|no (prior )?experience", re.I)
-YEARS = re.compile(r"(\d{1,2}) ?(?:\+|(?:-|–|to) ?\d{1,2} ?\+?)? ?(?:years?|yrs?)", re.I)
+YEARS = re.compile(r"(\d{1,2})(?:\.\d)? *(?:\+|plus|(?:-|–|—|to|and) *\d{1,2} *\+?)? *(?:\(?plus\)? *)?(?:years?|yrs?)", re.I)
 ANYWHERE = re.compile(r"worldwide|world[- ]wide|anywhere|global|apac|asia", re.I)
 JUST_REMOTE = re.compile(r"^(fully|100%|remote|hybrid|flexible|distributed|home based|or|first|work|from|home|[\W\d_])+$", re.I)
 OTHER_COUNTRY = re.compile(r"authori[sz]ed to work in (the )?(u\.?s|united states|uk|united kingdom|canada|eu\b)|(u\.?s\.?|canadian) (citizen|person|work authori)|security clearance|"
@@ -676,8 +676,19 @@ def judge_fully(j):
         parts += [v for x in d.get("items") or [] for k, v in x.items() if k.startswith("External") and k.endswith("Str")]
         j["text"] = strip(" ".join(p for p in parts if p))
     if j.get("page") and not j["text"]:         # the full job is an ordinary web page
-        body = re.sub(r"<(script|style|nav|footer|header)\b.*?</\1>", " ", get(j["page"], raw=True) or "", flags=re.S | re.I)
-        j["text"] = strip(body)[:20000]
+        page = get(j["page"], raw=True) or ""
+        about = ""
+        for block in re.findall(r"<script[^>]*ld\+json[^>]*>(.*?)</script>", page, re.S | re.I):
+            try:
+                info = json.loads(block, strict=False)
+            except ValueError:
+                continue
+            for x in info if isinstance(info, list) else [info]:
+                if isinstance(x, dict) and x.get("@type") == "JobPosting":
+                    about = f"{x.get('description') or ''} {x.get('qualifications') or ''} {x.get('experienceRequirements') or ''}"
+                    j["posted"] = j["posted"] or str(x.get("datePosted") or "")[:10]
+        body = re.sub(r"<(script|style|nav|footer|header)\b.*?</\1>", " ", page, flags=re.S | re.I)
+        j["text"] = strip(about + " " + body)[:20000]
     level, where, text = title_level(j), area(j["place"]), j["text"]
     years = [int(y) for y in YEARS.findall(text) if int(y) < 20]
     need = j.get("need") if j.get("need") is not None else min(years) if years else None

@@ -9,7 +9,7 @@ on:
     - cron: "7 6 * * *"        # 11:37 AM
   workflow_dispatch:
   push:
-    branches: [main, faster]
+    branches: [main]
     paths: [radar.py, "companies/candidates.txt", "companies/big.json", ".github/workflows/radar.yml"]
 
 permissions:
