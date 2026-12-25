@@ -581,10 +581,10 @@ CITY = re.compile(r"mumbai|chennai|hyderabad|delhi|gurgaon|gurugram|noida|kolkat
 
 INTERN = re.compile(r"\bintern(ship|s)?\b|\bco-?op\b|\bapprentice", re.I)
 ENTRY = re.compile(r"\bfresher|new ?grad|\bgrads?\b|graduate|university|campus|early career|entry[ -]level|junior|\bjr\b|\btrainee|"
-                   r"\bsde[ -]*(1|i)\b|(engineer|developer|programmer)[ ,-]*(1|i)\b|associate[ ,-]+(software|developer|engineer|devops|cloud|full|back|front|sde|member of technical)|"
+                   r"\bsde[ -]*(1|i)\b|(engineer|engr|developer|programmer)[ ,-]*(1|i)\b|associate[ ,-]+(software|developer|engineer|devops|cloud|full|back|front|sde|member of technical)|"
                    r"software (engineer|developer)[ ,-]*associate|member of technical staff[ ,-]*(1|i)\b", re.I)
-SENIOR = re.compile(r"senior|\bsr\b|\blead\b|principal|\bstaff\b|manager|director|architect|head of|\bvp\b|(engineer|developer|sde)[ ,-]*(2|3|4|ii|iii|iv)\b|experienced|specialist|\bL[2-9]\b", re.I)
-PLAIN = re.compile(r"^(software (development )?engineer|software developer|sde|backend (engineer|developer)|back[- ]end engineer|frontend (engineer|developer)|front[- ]end engineer|"
+SENIOR = re.compile(r"senior|\bsr\b|\blead\b|principal|\bstaff\b|manager|director|architect|head of|\bvp\b|(engineer|engr|developer|sde)[ ,-]*(2|3|4|ii|iii|iv)\b|experienced|specialist|\bL[2-9]\b", re.I)
+PLAIN = re.compile(r"^(software (development )?(engineer|engr)|software developer|sde|backend (engineer|developer)|back[- ]end engineer|frontend (engineer|developer)|front[- ]end engineer|"
                    r"full[- ]?stack (engineer|developer)|devops engineer|cloud engineer|web developer|member of technical staff)\b", re.I)
 ROLE = re.compile(r"software|developer|\bsde\b|\bswe\b|full[ -]?stack|back[ -]?end|front[ -]?end|\bweb\b|devops|cloud|site reliability|\bsre\b|platform engineer|"
                   r"infrastructure|programmer|engineering intern|intern[ ,-]*engineering|member of technical|\bmern\b|react|node|technology (intern|graduate|analyst)|tech(nical)? intern|"
