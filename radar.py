@@ -25,7 +25,7 @@ ROOT = Path(__file__).parent
 TODAY = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5, minutes=30)).date()
 UA = "career-radar (+https://github.com/Akash-75-76/career-radar)"
 # Requests per second for each service. A service that says "too many requests" is slowed down further by itself.
-PACE = {"myworkdayjobs.com": 5, "greenhouse.io": 9, "ashbyhq.com": 10, "lever.co": 12, "workable.com": 1, "rippling.com": 8, "smartrecruiters.com": 8,
+PACE = {"myworkdayjobs.com": 1.5, "greenhouse.io": 9, "ashbyhq.com": 10, "lever.co": 12, "workable.com": 1, "rippling.com": 8, "smartrecruiters.com": 8,
         "bamboohr.com": 12, "keka.com": 8, "zohorecruit.in": 8, "zohorecruit.com": 8, "recruitee.com": 8, "breezy.hr": 8}
 trouble = defaultdict(int)   # why pages could not be read, shown at the end of a run
 slot_lock = threading.Lock()
@@ -70,7 +70,7 @@ def get(url, body=None, tries=2, raw=False, cookies=False):
         headers["Content-Type"] = "application/json"
     opener = urllib.request.build_opener(*([urllib.request.HTTPCookieProcessor()] if cookies else []))
     left = tries
-    for n in range(4):
+    for n in range(7):
         wait_turn(service)
         last.code = None
         try:
@@ -82,8 +82,10 @@ def get(url, body=None, tries=2, raw=False, cookies=False):
         except urllib.error.HTTPError as e:
             last.code = e.code
             trouble[f"{service} {e.code}"] += 1
-            if e.code == 429:
+            if e.code == 429:                    # wait as long as the site asks, or a little longer each time
                 slow_down(service)
+                asked = e.headers.get("Retry-After") or ""
+                time.sleep(min(int(asked) if asked.isdigit() else 5 * (n + 1), 60))
                 continue
             left -= 1
             if e.code < 500 or not left:
@@ -383,6 +385,107 @@ def oracle(c):
     return list(out.values()) if ok else None
 
 
+def field(block, *names):
+    for n in names:
+        m = re.search(r'class="[^"]*\b' + n + r'\b[^"]*"[^>]*>(.*?)</(?:span|div|td|h2|h3|p|li)>', block, re.S | re.I)
+        if m and strip(m[1]).strip():
+            return strip(m[1]).strip()
+    return ""
+
+
+def any_date(text):
+    for form in ("%b %d, %Y", "%B %d, %Y", "%d %b %Y", "%d %B %Y", "%d-%b-%Y", "%m/%d/%Y"):
+        try:
+            return dt.datetime.strptime(text.strip(), form).date().isoformat()
+        except ValueError:
+            pass
+    return text[:10] if re.match(r"20\d\d-\d\d-\d\d", text) else ""
+
+
+SEARCHES = (("", "Pune"), ("intern", "India"), ("graduate", "India"), ("software engineer", "India"))
+
+
+def successfactors(c):
+    """SAP career sites: a plain search page."""
+    out, ok = {}, False
+    for words, city in SEARCHES:
+        for start in (0, 25):
+            q = urllib.parse.urlencode(dict(q=words, locationsearch=city, sortColumn="referencedate", sortDirection="desc", startrow=start))
+            page = get(f"https://{c['host']}/search/?{q}", raw=True)
+            if not page or not re.search(r"jobTitle-link|jobs2web|rmkcdn", page, re.I):
+                break
+            ok = True
+            links = list(re.finditer(r'<a\b(?=[^>]*jobTitle-link)[^>]*href="([^"]+)"[^>]*>(.*?)</a>', page, re.S))
+            for n, m in enumerate(links):
+                block = page[m.end():links[n + 1].start() if n + 1 < len(links) else m.end() + 3000]
+                url = urllib.parse.urljoin(f"https://{c['host']}/", html.unescape(m[1]))
+                place = field(block, "jobLocation", "location") or city
+                if city == "Pune" and "pune" not in place.lower() and "pune" in url.lower():
+                    place += ", Pune"
+                out.setdefault(url, job(strip(m[2]), place + ", India", url, any_date(field(block, "jobDate", "date")), page=url))
+            if len(links) < 25:
+                break
+    return list(out.values()) if ok else None
+
+
+def radancy(c):
+    out, ok = {}, False
+    for words in ("Pune", "software engineer Pune", "intern India", "graduate India"):
+        page = get(f"https://{c['host']}/search-jobs/{urllib.parse.quote(words)}", raw=True)
+        if not page or "search-results" not in page:
+            continue
+        ok = True
+        links = list(re.finditer(r'<a\b[^>]*href="((?:/[a-z-]{2,5})?/job/([^/"]+)/([^/"]+)/\d+/\d+)"[^>]*>(.*?)</a>', page, re.S))
+        for n, m in enumerate(links):
+            block = m[4] + page[m.end():min(links[n + 1].start() if n + 1 < len(links) else m.end() + 600, m.end() + 600)]
+            head = re.search(r"<h[23][^>]*>(.*?)</h[23]>", m[4], re.S)
+            url = f"https://{c['host']}{m[1]}"
+            place = field(block, "job-location", "location") or m[2].replace("-", " ")
+            out.setdefault(url, job(strip(head[1] if head else m[4]) or m[3].replace("-", " ").title(), place, url,
+                                    any_date(field(block, "job-date-posted", "job-date", "date")), page=url))
+    return list(out.values()) if ok else None
+
+
+def phenom(c):
+    out, ok = {}, False
+    for words in ("Pune", "software engineer Pune", "intern India", "graduate engineer India"):
+        for start in (0, 10):
+            page = get(f"https://{c['host']}/{c['path']}/search-results?keywords={urllib.parse.quote(words)}&from={start}&s=1", raw=True)
+            at = page.find("phApp.ddo = ") if page else -1
+            if at < 0:
+                break
+            try:
+                data = json.JSONDecoder().raw_decode(page, at + 12)[0]
+            except ValueError:
+                break
+            rows = ((data.get("eagerLoadRefineSearch") or {}).get("data") or {}).get("jobs")
+            if rows is None:
+                break
+            ok = True
+            for j in rows:
+                places = j.get("multi_location") or [j.get("cityStateCountry") or j.get("location") or j.get("city") or ""]
+                url = f"https://{c['host']}/{c['path']}/job/{j.get('jobSeqNo') or j.get('jobId')}/"
+                out.setdefault(url, job(j.get("title"), "; ".join(map(str, places)) + f"; {j.get('country') or ''}", url, j.get("postedDate"), page=url))
+            if len(rows) < 10:
+                break
+    return list(out.values()) if ok else None
+
+
+def jibe(c):
+    out, ok = {}, False
+    for q in (dict(location="Pune, India"), dict(keywords="intern", location="India"), dict(keywords="software engineer", location="India")):
+        d = get(f"https://{c['host']}/api/jobs?" + urllib.parse.urlencode(dict(q, page=1, limit=100, sortBy="posted_date", descending="true")))
+        if not isinstance(d, dict) or "jobs" not in d:
+            continue
+        ok = True
+        for x in d["jobs"]:
+            j = x.get("data") or x
+            place = j.get("full_location") or ", ".join(filter(None, [j.get("city"), j.get("country")]))
+            url = f"https://{c['host']}/jobs/{j.get('slug') or j.get('req_id')}"
+            out.setdefault(url, job(j.get("title"), place, url, j.get("posted_date"), j.get("description")))
+    return list(out.values()) if ok else None
+
+
 def amazon(c):
     out, ok = [], False
     for words in ("intern", "software development engineer", "graduate"):
@@ -423,7 +526,7 @@ def atlassian(c):
                 (j.get("portalJobPost") or {}).get("updatedDate"), j.get("overview"), j.get("type") == "Intern") for j in d]
 
 
-BIG = dict(workday=workday, eightfold=eightfold, oracle=oracle, amazon=amazon, google=google, atlassian=atlassian)
+BIG = dict(workday=workday, eightfold=eightfold, oracle=oracle, successfactors=successfactors, radancy=radancy, phenom=phenom, jibe=jibe, amazon=amazon, google=google, atlassian=atlassian)
 
 # ---------- what is worth a look ----------
 
@@ -529,6 +632,9 @@ def judge_fully(j):
         parts.append(((d.get("result") or {}).get("jobOpening") or {}).get("description"))
         parts += [v for x in d.get("items") or [] for k, v in x.items() if k.startswith("External") and k.endswith("Str")]
         j["text"] = strip(" ".join(p for p in parts if p))
+    if j.get("page") and not j["text"]:         # the full job is an ordinary web page
+        body = re.sub(r"<(script|style|nav|footer|header)\b.*?</\1>", " ", get(j["page"], raw=True) or "", flags=re.S | re.I)
+        j["text"] = strip(body)[:20000]
     level, where, text = title_level(j), area(j["place"]), j["text"]
     years = [int(y) for y in YEARS.findall(text) if int(y) < 20]
     need = j.get("need") if j.get("need") is not None else min(years) if years else None
@@ -648,7 +754,7 @@ def scan():
     begun = time.monotonic()
     found, unread, total = {}, [], 0
 
-    stop_at = time.monotonic() + 60 * 20
+    stop_at = time.monotonic() + 60 * float(os.environ.get("MINUTES", 60))
 
     def run(t):
         if time.monotonic() > stop_at:
@@ -665,20 +771,39 @@ def scan():
     in_pune = {j["page"] for j in old.values() if j["area"] == "Pune"} | set(memory.get("pune_pages", []))
     tasks.sort(key=lambda t: f"{t[0]} ({t[1]})" not in in_pune)      # companies with a Pune office are read first
     pune_pages = set(memory.get("pune_pages", []))
-    with cf.ThreadPoolExecutor(60) as ex:
-        for (name, system, _), jobs in ex.map(run, tasks):
-            if not isinstance(jobs, list):
-                unread.append(f"{name} ({system}, {jobs})")
-                # keep what we knew for a page that could not be read today
-                found.update({u: j for u, j in old.items() if j["page"] == f"{name} ({system})"})
-                continue
-            total += len(jobs)
-            if any(PUNE.search(j["place"]) for j, _ in jobs):
-                pune_pages.add(f"{name} ({system})")
-            for j, r in jobs:
-                if r:
-                    seen = old.get(r["url"], {}).get("first_seen") or TODAY.isoformat()
-                    found[r["url"]] = dict(company=j.get("company") or name, page=f"{name} ({system})", **r, first_seen=seen)
+
+    def read_all(tasks):
+        """Every hiring system has its own queue, so a slow one does not hold up the others."""
+        queues = defaultdict(list)
+        for t in tasks:
+            queues[t[1]].append(t)
+        pools = []
+        try:
+            for system, items in queues.items():
+                pool = cf.ThreadPoolExecutor(4 if system == "workday" else 12)
+                pools.append((pool, [pool.submit(run, t) for t in items]))
+            return [f.result() for _, futures in pools for f in futures]
+        finally:
+            for pool, _ in pools:
+                pool.shutdown()
+
+    results = read_all(tasks)
+    again = [t for t, jobs in results if not isinstance(jobs, list) and jobs not in (403, 404, 422)]
+    print("second try for", len(again))
+    results = [r for r in results if r[0] not in again] + read_all(again)
+    for (name, system, _), jobs in results:
+        if not isinstance(jobs, list):
+            unread.append(f"{name} ({system}, {jobs})")
+            # keep what we knew for a page that could not be read today
+            found.update({u: j for u, j in old.items() if j["page"] == f"{name} ({system})"})
+            continue
+        total += len(jobs)
+        if any(PUNE.search(j["place"]) for j, _ in jobs):
+            pune_pages.add(f"{name} ({system})")
+        for j, r in jobs:
+            if r:
+                seen = old.get(r["url"], {}).get("first_seen") or TODAY.isoformat()
+                found[r["url"]] = dict(company=j.get("company") or name, page=f"{name} ({system})", **r, first_seen=seen)
 
     seen_jobs = {}
     for u, j in sorted(found.items(), key=lambda x: x[1]["first_seen"]):
