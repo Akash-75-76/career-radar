@@ -1,5 +1,23 @@
 {
  "india_filters": {
+  "3m|Search": [
+   "Location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "abbott|abbottcareers": [
+   "Location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "accelya|Careers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "accenture|AccentureCareers": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -16,6 +34,12 @@
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
+  "ag|Airbus": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "alation|externalsite": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -24,15 +48,23 @@
    "Location_Country",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
+  "alliance|nissanjobs": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "allstate|allstate_careers": [
+   "Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "alsglobal|external": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
   "alteryx|alteryxcareers": [
-   "locationCountry",
-   "c4f78be1a8f14da0ab49ce1162348a5e"
-  ],
-  "amadeus|jobs": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
@@ -43,6 +75,12 @@
   "amgen|agency": [
    "LocationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
+  ],
+  "amlrightsource|amlrightsource": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "analogdevices|External": [
    "locationCountry",
@@ -60,13 +98,27 @@
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
-  "autodesk|Ext": [
+  "automationanywhere|AutomationAnywhereJobs": [
    "locationCountry",
-   "c4f78be1a8f14da0ab49ce1162348a5e"
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "averis|rge": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
+  ],
+  "aveva|AVEVA_careers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "aveva|etap_careers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "axis|external_career_site": [
    "locationCountry",
@@ -78,15 +130,39 @@
   ],
   "bacardi|jobs_bacardi": [
    "locationCountry",
-   "c4f78be1a8f14da0ab49ce1162348a5e"
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "bayer|Bayer_External_Career_Site": [
+   "country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "bb|qnx": [
+   "Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "blackbaud|ExternalCareers": [
    "locationCountry",
-   "c4f78be1a8f14da0ab49ce1162348a5e"
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "boeing|EXTERNAL_CAREERS": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "bpinternational|bpcareers": [
    "locationCountry",
-   "c4f78be1a8f14da0ab49ce1162348a5e"
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "broadridge|Careers": [
    "Location_Country",
@@ -96,17 +172,31 @@
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
+  "cadence|External_Careers": [
+   "Location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "cae|career": [
    "Location_Country",
    "c4f78be1a8f14da0ab49ce1162348a5e"
+  ],
+  "calyx|perceptive": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "cat|CaterpillarCareers": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
-  "cba|CommBank_Careers": [
-   "locationCountry",
-   "c4f78be1a8f14da0ab49ce1162348a5e"
+  "centific|centific_global": [
+   "Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "cgm|cgm": [
    "locationCountry",
@@ -130,11 +220,15 @@
   ],
   "cnx|external_global": [
    "locationCountry",
-   "c4f78be1a8f14da0ab49ce1162348a5e"
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
-  "cohesity|Cohesity_Careers": [
+  "coke|coca-cola-careers": [
    "locationCountry",
-   "c4f78be1a8f14da0ab49ce1162348a5e"
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "columbiasportswearcompany|CSC_Careers": [
    "locationCountry",
@@ -144,6 +238,18 @@
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
+  "cotality|global": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "cree|ext": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "crowdstrike|crowdstrikecareers": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -152,9 +258,21 @@
    "Location_Country",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
+  "db|DBWebsite": [
+   "Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "demegroup|careers_external": [
    "locations",
    "e1125a5dc250018c26c044abe5015439"
+  ],
+  "dentsuaegis|DAN_GLOBAL": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "diageo|Diageo_Careers": [
    "Location_Country",
@@ -163,6 +281,12 @@
   "donaldson|donaldsoncareers": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
+  ],
+  "dxctechnology|DXCJobs": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "dynata|careers": [
    "locationCountry",
@@ -176,13 +300,45 @@
    "Location_Country",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
+  "equifax|External": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "exos|exoscareers": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
+  "fedex|fxe-meisa-external": [
+   "Location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "ffive|f5jobs": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "fil|001": [
    "locationCountry",
-   "c4f78be1a8f14da0ab49ce1162348a5e"
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "firstadvantage|FirstAdvantage": [
+   "Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "flexerasoftware|FlexeraSoftware": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "flextronics|Careers": [
    "Location_Country",
@@ -192,17 +348,47 @@
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
+  "forcepoint|engineering-external-careers1": [
+   "Location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "forcepoint|external-careers": [
+   "Location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "forrester|careers": [
    "locations",
    "4f4b8003da151001eb6c5c87a61f0000"
+  ],
+  "fronius|job_board": [
+   "Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "gartner|EXT": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
+  "genesys|Genesys": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "giorgiglobal|canpack": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
+  ],
+  "gn|gn-careers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "gn|resoundcareers": [
    "locationCountry",
@@ -212,21 +398,51 @@
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
+  "guidewire|external": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "haier|ge_appliances": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "halma|Halma": [
    "locationCountry",
-   "c4f78be1a8f14da0ab49ce1162348a5e"
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "hitachi|hitachi": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
+  "hp|ExternalCareerSite": [
+   "Location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "huron|huroncareers": [
    "locationCountry",
-   "c4f78be1a8f14da0ab49ce1162348a5e"
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "husqvarnagroup|external_career_site": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "itron|Itron": [
    "locationCountry",
-   "c4f78be1a8f14da0ab49ce1162348a5e"
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "jas|jascareers": [
    "locationCountry",
@@ -235,6 +451,12 @@
   "jll|jllcareers": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
+  ],
+  "keppel|keppelcareers": [
+   "Location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "kimberlyclark|equest": [
    "Location_Country",
@@ -252,9 +474,27 @@
    "Location_Country",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
+  "lnw|LightWonderExternalCareers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "logitech|logitech": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
+  ],
+  "lseg|Careers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "magna|Magna": [
+   "Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "marvell|MarvellCareers": [
    "Country",
@@ -266,7 +506,15 @@
   ],
   "mdlz|external": [
    "locationCountry",
-   "c4f78be1a8f14da0ab49ce1162348a5e"
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "medline|Medline": [
+   "Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "medtronic|MedtronicCareers": [
    "locationCountry",
@@ -276,13 +524,39 @@
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
+  "michelinhr|Michelin": [
+   "Location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "mksinst|MKSCareersEMEA": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "monolithicpower|mps_careers": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
+  "motorolasolutions|Careers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "mrisoftware|External_CareerSite": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "nab|nab_careers": [
    "locationCountry",
-   "c4f78be1a8f14da0ab49ce1162348a5e"
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "nasdaq|Global_External_Site": [
    "Location_Country",
@@ -292,6 +566,12 @@
    "Location_Country",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
+  "nexperia|careers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "nordsonhcm|nordsoncareers": [
    "Location_Country",
    "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -300,21 +580,43 @@
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
+  "ntrs|northerntrust": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "nvidia|NVIDIAExternalCareerSite": [
    "locationHierarchy1",
    "2fcb99c455831013ea52b82135ba3266"
   ],
   "onehealthineers|ijmhrms": [
    "locationCountry",
-   "c4f78be1a8f14da0ab49ce1162348a5e"
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "onehealthineers|shsjb": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "optiv|optiv_careers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "oshkoshcorporation|oshkosh": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
-  "ouryahoo|careers": [
+  "pentair|pentair_careers": [
    "Location_Country",
-   "c4f78be1a8f14da0ab49ce1162348a5e"
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "pfizer|PfizerCareers": [
    "Location_Country",
@@ -331,6 +633,18 @@
   "piramalpharma|piramal_external_careers": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
+  ],
+  "pitneybowes|PBCareers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "plugpower|plug_power_inc": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "porch|careers": [
    "locationCountry",
@@ -352,6 +666,18 @@
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
+  "resmed|ResMed_External_Careers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "revvity|external": [
+   "Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "roberthalf|protivitiindia": [
    "Location_Country",
    "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -360,17 +686,71 @@
    "locations",
    "54c59631019f01c479dfb787a377c235"
   ],
+  "rockwellautomation|External_Rockwell_Automation": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "royalihc|external_career": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "russell|russellinvestments": [
+   "Location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "ryan|ryancareers": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
+  ],
+  "sabre|SabreJobs": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "salesforce|External_Career_Site": [
    "CF_-_REC_-_LRV_-_Job_Posting_Anchor_-_Country_from_Job_Posting_Location_Extended",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
+  "sandvik|sandvik-jobs": [
+   "Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "sanofi|SanofiCareers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "schreiberfoods|schreiber_careers": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
+  ],
+  "sec|Samsung_Careers": [
+   "Location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "shell|ShellCareers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "silabs|SiliconlabsCareers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "simcorp|simcorp_jobs": [
    "locationCountry",
@@ -378,11 +758,25 @@
   ],
   "slihrms|linxon": [
    "Location_Country",
-   "c4f78be1a8f14da0ab49ce1162348a5e"
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "solenis|solenis": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "spgi|SPGI_Careers": [
    "Location_Country",
    "c4f78be1a8f14da0ab49ce1162348a5e"
+  ],
+  "spgi|spgi_internal": [
+   "Location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "sprinklr|careers": [
    "locationCountry",
@@ -391,6 +785,12 @@
   "sulzer|sulzerjobs": [
    "locationcountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
+  ],
+  "synechron|SynechronCareers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "synechron|synechroncareers": [
    "locationCountry",
@@ -404,6 +804,12 @@
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
+  "target|targetcareers": [
+   "Location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "taskus|careers": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -414,11 +820,15 @@
   ],
   "thales|careers": [
    "locationCountry",
-   "c4f78be1a8f14da0ab49ce1162348a5e"
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "theaccessgroup|access_group_external_careers": [
    "locationCountry",
-   "c4f78be1a8f14da0ab49ce1162348a5e"
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "thehartford|careers_external": [
    "locationCountry",
@@ -431,6 +841,12 @@
   "tnsi|Search": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
+  ],
+  "trafigura|trafiguracareersite": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "transunion|TransUnion": [
    "locationCountry",
@@ -446,27 +862,53 @@
   ],
   "trumpf|trumpf_apprenticeships": [
    "locationCountry",
-   "c4f78be1a8f14da0ab49ce1162348a5e"
-  ],
-  "trumpf|trumpf_graduates_and_professionals": [
-   "locationCountry",
-   "c4f78be1a8f14da0ab49ce1162348a5e"
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "trumpf|trumpf_students": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
+  "unilever|Unilever_Experienced_Professionals": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "unisys|External": [
    "locationCountry",
-   "c4f78be1a8f14da0ab49ce1162348a5e"
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "valeo|valeo_jobs": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "valmont|valmontcareers": [
    "locationCountry",
-   "c4f78be1a8f14da0ab49ce1162348a5e"
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "vanderlande|careers": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
+  ],
+  "veradigm|VR": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "visa|Visa": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "visa|Visa_Early_Careers": [
    "locationCountry",
@@ -474,7 +916,9 @@
   ],
   "vwr|avantorjobs": [
    "locationCountry",
-   "c4f78be1a8f14da0ab49ce1162348a5e"
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "walmart|WalmartExternal": [
    "locationCountry",
@@ -486,7 +930,9 @@
   ],
   "weg|careers": [
    "locationCountry",
-   "c4f78be1a8f14da0ab49ce1162348a5e"
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "weir|weir_external_careers": [
    "Country",
@@ -496,9 +942,17 @@
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
+  "wiley|wiley_careers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "wk|External": [
    "locationCountry",
-   "c4f78be1a8f14da0ab49ce1162348a5e"
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "workday|Workday": [
    "Location_Country",
@@ -508,14 +962,103 @@
    "Country",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
+  "worldwide|external": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "xpel|xpel_careers": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
+  ],
+  "zendesk|zendesk": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "zoom|Zoom": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ]
+ },
+ "no_india": {
+  "aep|aepcareersite": "2026-12-25",
+  "agilonhealth|External": "2026-12-25",
+  "agoc|external": "2026-12-25",
+  "alcoa|careers": "2026-12-25",
+  "aoins|autoowners": "2026-12-25",
+  "asml|asmlext1": "2026-12-25",
+  "avalara|Avalara_Careers": "2026-12-25",
+  "bah|bah_jobs": "2026-12-25",
+  "booster|booster_careers": "2026-12-25",
+  "calibercollision|caliber": "2026-12-25",
+  "cbh|cherrybekaert": "2026-12-25",
+  "christmanco|careers": "2026-12-25",
+  "coreandmain|coreandmain": "2026-12-25",
+  "etsy|Etsy_Careers": "2026-12-25",
+  "evs|evsengineeringcareers": "2026-12-25",
+  "gohealthuc|external": "2026-12-25",
+  "greystar|external": "2026-12-25",
+  "guardianlife|Guardian-Life-Careers": "2026-12-25",
+  "hansoninc|hps_student_careers": "2026-12-25",
+  "heinz|kraftheinz_careers_bc": "2026-12-25",
+  "hntb|hntb_university_careers": "2026-12-25",
+  "hospicecom|volunteer": "2026-12-25",
+  "huhtamaki|directsexternal": "2026-12-25",
+  "huntington|hnbcareers": "2026-12-25",
+  "iheartmedia|ihm_parttime_site": "2026-12-25",
+  "inari|inari_careers": "2026-12-25",
+  "intownsuites|intown_careers": "2026-12-25",
+  "jdgroupnam|hspretail": "2026-12-25",
+  "keybank|external_career_site": "2026-12-25",
+  "lnw|grovergamingexternalcareersite": "2026-12-25",
+  "lyten|lyten_external_career_site": "2026-12-25",
+  "marinabaysands|external": "2026-12-25",
+  "maryfreebed|mfb": "2026-12-25",
+  "mastercard|Campus": "2026-12-25",
+  "medimpact|medimpact": "2026-12-25",
+  "mypath|mypathcareers": "2026-12-25",
+  "nextlinkinternet|telecom-jobs": "2026-12-25",
+  "nordstrom|nordstrom_careers": "2026-12-25",
+  "owensminor|omcareers": "2026-12-25",
+  "pacelabs|careers": "2026-12-25",
+  "packsize|packsize_careers": "2026-12-25",
+  "pattersoncompanies|pdco": "2026-12-25",
+  "pgatoursuperstore|pgat_ss": "2026-12-25",
+  "portillos|portillos_external_career_site": "2026-12-25",
+  "pultegroup|pgi": "2026-12-25",
+  "radiosystemscorporation|psbcareers": "2026-12-25",
+  "rxo|rxojobs": "2026-12-25",
+  "salesforce|Futureforce_Internships": "2026-12-25",
+  "sasser|sasser": "2026-12-25",
+  "scripps|scripps_careers": "2026-12-25",
+  "signetjewelers|banter": "2026-12-25",
+  "skyzone|skyzone": "2026-12-25",
+  "solvenergy|solv_external_career": "2026-12-25",
+  "sonyglobal|SonyGlobalCareers": "2026-12-25",
+  "standoutforgood|standoutforgood": "2026-12-25",
+  "teamselecthh|tshc": "2026-12-25",
+  "tempurpedic|tempur-sealy-careers": "2026-12-25",
+  "thgrp|envita": "2026-12-25",
+  "thgrp|heritageconstructionmaterials": "2026-12-25",
+  "thgrp|theheritagegroup": "2026-12-25",
+  "topbuild|truteam_external": "2026-12-25",
+  "toppan|toppan-packaging": "2026-12-25",
+  "townepark|ext": "2026-12-25",
+  "ufpi|ufpi": "2026-12-25",
+  "usuro|urologyindiana_career": "2026-12-25",
+  "warnerbros|global": "2026-12-25",
+  "workday|Workday_Early_Career": "2026-12-25",
+  "worldacceptance|world_finance": "2026-12-25"
  },
  "pune_pages": [
   "66degrees (greenhouse)",
   "6sense (greenhouse)",
+  "ACI Worldwide (oracle)",
   "Accenture (workday)",
   "Allstate (workday)",
   "Amazon (amazon)",
@@ -527,20 +1070,26 @@
   "Bajaj Auto (successfactors)",
   "Barclays (radancy)",
   "Barclays (workday)",
+  "Bentley Systems (workday)",
   "BoschGroup (smartrecruiters)",
   "Boston Scientific (successfactors)",
+  "Broadcom (workday)",
   "CRIF (successfactors)",
+  "Cadence (workday)",
   "Capgemini (successfactors)",
   "Citi (radancy)",
   "Citi (workday)",
   "Collabera2 (smartrecruiters)",
   "Concentrix (workday)",
   "CrowdStrike (workday)",
+  "DXC (workday)",
   "Danfoss (successfactors)",
+  "Deutsche Bank (workday)",
   "EXL (oracle)",
   "EY (successfactors)",
   "Eaton (eightfold)",
   "Emerson (oracle)",
+  "Equifax (workday)",
   "Ericsson (eightfold)",
   "Eurofins (smartrecruiters)",
   "Expleo (oracle)",
@@ -553,13 +1102,16 @@
   "HMGroup (smartrecruiters)",
   "HSBC (eightfold)",
   "Halliburton (successfactors)",
+  "Hitachi (workday)",
   "Honeywell (oracle)",
   "KPMG (oracle)",
   "Knorr-Bremse (successfactors)",
   "Maersk (workday)",
+  "Magna (workday)",
   "NVIDIA (eightfold)",
   "NVIDIA (workday)",
   "NielsenIQ (smartrecruiters)",
+  "Northern Trust (workday)",
   "Oracle (oracle)",
   "Oracle Recruiting ebfr (oracle)",
   "Oracle Recruiting ebwg (oracle)",
@@ -568,20 +1120,24 @@
   "PTC (workday)",
   "Philips (workday)",
   "PwC (successfactors)",
+  "PwC (workday)",
   "QADInc (smartrecruiters)",
   "Qualcomm (eightfold)",
   "Red Hat (workday)",
   "Roche (phenom)",
+  "Rockwell Automation (workday)",
   "SLB (eightfold)",
   "Siemens Healthineers (phenom)",
   "Snowflake (phenom)",
   "Standard Chartered (successfactors)",
+  "Synechron (workday)",
   "Synopsys (radancy)",
   "Tata Motors (successfactors)",
   "Tetra Pak (successfactors)",
   "TransUnion (workday)",
   "Ubisoft2 (smartrecruiters)",
   "UnitedHealth Group / Optum (radancy)",
+  "Veradigm (workday)",
   "Vertiv (oracle)",
   "Vodafone (eightfold)",
   "WNSGlobalServices144 (smartrecruiters)",
@@ -593,6 +1149,7 @@
   "ZF (successfactors)",
   "Zensar (oracle)",
   "aaxiscommerce (bamboohr)",
+  "accelya (workday)",
   "addepar1 (greenhouse)",
   "aeratechnology (lever)",
   "aggreko (workday)",
@@ -643,9 +1200,11 @@
   "experian (smartrecruiters)",
   "fedex (workday)",
   "fictiv (greenhouse)",
+  "fis (workday)",
   "floqast (lever)",
   "formaaiinc (greenhouse)",
   "fractal (workday)",
+  "fronius (workday)",
   "gea (workday)",
   "ginesysone (keka)",
   "giorgiglobal (workday)",
@@ -665,11 +1224,13 @@
   "ion (lever)",
   "ivalua (greenhouse)",
   "jadeglobal (workday)",
+  "jbtm (workday)",
   "jll (workday)",
   "kaseya (greenhouse)",
   "kimberlyclark (workday)",
   "kineticgreen (keka)",
   "litmus (ashby)",
+  "lnw (workday)",
   "logicmonitor (greenhouse)",
   "loop (keka)",
   "loophealth (smartrecruiters)",
@@ -677,9 +1238,12 @@
   "lyric (ashby)",
   "madhive (ashby)",
   "madisonlogicinc (greenhouse)",
+  "masco (workday)",
+  "mastercard (workday)",
   "maxima-consulting (ashby)",
   "mediabrands (greenhouse)",
   "meesho (lever)",
+  "michelinhr (workday)",
   "mihup (keka)",
   "mindtickle (lever)",
   "mindtickle (smartrecruiters)",
@@ -708,12 +1272,14 @@
   "pfm (greenhouse)",
   "picoquantitativetrading (greenhouse)",
   "pitneybowes (workday)",
+  "plugpower (workday)",
   "pointwild (greenhouse)",
   "powerfinancialwellness (bamboohr)",
   "precisionmedicinegroup (greenhouse)",
   "promobi (keka)",
   "pubmatic (greenhouse)",
   "puma (workday)",
+  "pwc (workday)",
   "qloron (keka)",
   "qualys (workday)",
   "rednucleus (bamboohr)",
@@ -724,6 +1290,7 @@
   "riveron (ashby)",
   "rubrik (greenhouse)",
   "rws (lever)",
+  "sandvik (workday)",
   "sarvatra (keka)",
   "schreiberfoods (workday)",
   "scryai (keka)",
@@ -734,6 +1301,7 @@
   "siteminder (ashby)",
   "smart-working-solutions (lever)",
   "snowflake (ashby)",
+  "solenis (workday)",
   "solvd (ashby)",
   "sonatus (greenhouse)",
   "sonicwall (greenhouse)",
@@ -753,23 +1321,28 @@
   "togetherai (greenhouse)",
   "tomtom (lever)",
   "tracelinkinc (greenhouse)",
+  "travelhrportal (workday)",
   "triplelift (greenhouse)",
   "trumpf (workday)",
   "tvarit (keka)",
   "udchalo (keka)",
   "ultraviolette (zoho)",
   "unboxrobotics (keka)",
+  "valeo (workday)",
   "vanderlande (workday)",
   "veeamsoftware (greenhouse)",
   "verantos (greenhouse)",
   "verto (ashby)",
+  "viavisolutions (workday)",
   "vwr (workday)",
   "weekdayworks (lever)",
+  "wiley (workday)",
   "wk (workday)",
   "wppmedia (greenhouse)",
   "xpel (workday)",
   "zebra (workday)",
   "zeeco (lever)",
+  "zendesk (workday)",
   "zeni (bamboohr)",
   "zentrades (keka)",
   "zinnia (greenhouse)",
@@ -800,6 +1373,7 @@
   "1b6e30bc": "2026-12-25",
   "1c256f52": "2026-12-25",
   "1de54c0f": "2026-12-25",
+  "1dffeecc": "2026-12-25",
   "1f42b4a9": "2026-12-25",
   "1f825efd": "2026-12-25",
   "1ffed702": "2026-12-25",
@@ -811,6 +1385,7 @@
   "22d03c1d": "2026-12-25",
   "24026ad2": "2026-12-25",
   "2431a107": "2026-12-25",
+  "24c6c4bd": "2026-12-25",
   "24f54e13": "2026-12-25",
   "24f91cd1": "2026-12-25",
   "2505cd4d": "2026-12-25",
@@ -819,8 +1394,10 @@
   "28d8970b": "2026-12-25",
   "29a94f52": "2026-12-25",
   "29aa1064": "2026-12-25",
+  "2ab5ade5": "2026-12-25",
   "2c3c8a6e": "2026-12-25",
   "2d8b7a80": "2026-12-25",
+  "2de31bbb": "2026-12-25",
   "2e71eb27": "2026-12-25",
   "2eb2ff9c": "2026-12-25",
   "2f1bc412": "2026-12-25",
@@ -828,6 +1405,7 @@
   "307a4d63": "2026-12-25",
   "30e4978a": "2026-12-25",
   "30f283c1": "2026-12-25",
+  "3157f389": "2026-12-25",
   "3165e8e8": "2026-12-25",
   "31b87242": "2026-12-25",
   "31ff19d2": "2026-12-25",
@@ -871,6 +1449,7 @@
   "48daea9e": "2026-12-25",
   "49389eb4": "2026-12-25",
   "496e51ee": "2026-12-25",
+  "4a485e43": "2026-12-25",
   "4cf3aa45": "2026-12-25",
   "4d1a55a2": "2026-12-25",
   "4e8a13c3": "2026-12-25",
@@ -893,6 +1472,7 @@
   "593e76e6": "2026-12-25",
   "5a289b1f": "2026-12-25",
   "5a367a1b": "2026-12-25",
+  "5aa4a4d7": "2026-12-25",
   "5b8b84d9": "2026-12-25",
   "5cd35e41": "2026-12-25",
   "5d4ecdd9": "2026-12-25",
@@ -915,8 +1495,10 @@
   "6c64a74c": "2026-12-25",
   "6cb6f01": "2026-12-25",
   "6db3375d": "2026-12-25",
+  "6eeb4014": "2026-12-25",
   "6f0b1e14": "2026-12-25",
   "6f25b72c": "2026-12-25",
+  "6f92a033": "2026-12-25",
   "7021fe08": "2026-12-25",
   "70e99b08": "2026-12-25",
   "7257ce30": "2026-12-25",
@@ -929,6 +1511,7 @@
   "77876e5d": "2026-12-25",
   "778c7e81": "2026-12-25",
   "78994eac": "2026-12-25",
+  "78ccfed4": "2026-12-25",
   "78fde960": "2026-12-25",
   "793c2aa2": "2026-12-25",
   "7982ffe4": "2026-12-25",
@@ -940,10 +1523,12 @@
   "7d1db225": "2026-12-25",
   "7e579cef": "2026-12-25",
   "7e8a0d2f": "2026-12-25",
+  "7fe4252": "2026-12-25",
   "809ba3d3": "2026-12-25",
   "80d9d507": "2026-12-25",
   "82ef35c1": "2026-12-25",
   "8374516b": "2026-12-25",
+  "837f2b2": "2026-12-25",
   "83986e2c": "2026-12-25",
   "8454add7": "2026-12-25",
   "84c0bf08": "2026-12-25",
@@ -961,10 +1546,12 @@
   "8ec5729b": "2026-12-25",
   "8f02de92": "2026-12-25",
   "8f31d5b4": "2026-12-25",
+  "90ce8cd0": "2026-12-25",
   "91fc7007": "2026-12-25",
   "939042d6": "2026-12-25",
   "945efce8": "2026-12-25",
   "94e689cb": "2026-12-25",
+  "953e6f14": "2026-12-25",
   "95743dfe": "2026-12-25",
   "962d8acd": "2026-12-25",
   "967bdd30": "2026-12-25",
@@ -1014,6 +1601,7 @@
   "b5628214": "2026-12-25",
   "b61a5153": "2026-12-25",
   "b61e0f19": "2026-12-25",
+  "b63a5448": "2026-12-25",
   "b649a8bd": "2026-12-25",
   "b6512ec5": "2026-12-25",
   "b66c070a": "2026-12-25",
@@ -1033,6 +1621,7 @@
   "c52a659f": "2026-12-25",
   "c5ab6b89": "2026-12-25",
   "c5e43d46": "2026-12-25",
+  "c5eb1ef9": "2026-12-25",
   "c66cc3b0": "2026-12-25",
   "c6d746bd": "2026-12-25",
   "c6d8124d": "2026-12-25",
@@ -1053,9 +1642,11 @@
   "d068330d": "2026-12-25",
   "d0fffbb8": "2026-12-25",
   "d1407d46": "2026-12-25",
+  "d6fdddad": "2026-12-25",
   "d72ff7f1": "2026-12-25",
   "d7a70783": "2026-12-25",
   "d7e07744": "2026-12-25",
+  "d7e62737": "2026-12-25",
   "d7e64dbe": "2026-12-25",
   "dba9fddb": "2026-12-25",
   "dc512884": "2026-12-25",
@@ -1067,6 +1658,7 @@
   "df936bfc": "2026-12-25",
   "dfb8d389": "2026-12-25",
   "e181a302": "2026-12-25",
+  "e18eb24d": "2026-12-25",
   "e2fd4988": "2026-12-25",
   "e370c355": "2026-12-25",
   "e42fd1f1": "2026-12-25",
@@ -1083,6 +1675,7 @@
   "eb5e9f8a": "2026-12-25",
   "ec4ebc4f": "2026-12-25",
   "ec9ab42c": "2026-12-25",
+  "ed1186b2": "2026-12-25",
   "edc9e4b": "2026-12-25",
   "ee07bf12": "2026-12-25",
   "eeee44de": "2026-12-25",
@@ -1095,6 +1688,7 @@
   "f1f1c50d": "2026-12-25",
   "f2a1d51e": "2026-12-25",
   "f3ecf101": "2026-12-25",
+  "f45182f": "2026-12-25",
   "f45e226e": "2026-12-25",
   "f554385e": "2026-12-25",
   "f590cfe7": "2026-12-25",
