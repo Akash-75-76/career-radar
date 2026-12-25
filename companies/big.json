@@ -264,12 +264,6 @@
   "site": "Americas"
  },
  {
-  "name": "MSCI",
-  "system": "workday",
-  "host": "msci.wd5.myworkdayjobs.com",
-  "site": "External"
- },
- {
   "name": "Thomson Reuters",
   "system": "workday",
   "host": "thomsonreuters.wd5.myworkdayjobs.com",
@@ -468,12 +462,6 @@
   "site": "search"
  },
  {
-  "name": "Travelport",
-  "system": "workday",
-  "host": "travelport.wd1.myworkdayjobs.com",
-  "site": "TravelportCareers"
- },
- {
   "name": "Sabre",
   "system": "workday",
   "host": "sabre.wd1.myworkdayjobs.com",
@@ -540,12 +528,6 @@
   "site": "Search"
  },
  {
-  "name": "Lam Research",
-  "system": "workday",
-  "host": "lamresearch.wd1.myworkdayjobs.com",
-  "site": "LAMCAREERS"
- },
- {
   "name": "Applied Materials",
   "system": "workday",
   "host": "amat.wd1.myworkdayjobs.com",
@@ -604,12 +586,6 @@
   "system": "workday",
   "host": "blackbaud.wd1.myworkdayjobs.com",
   "site": "ExternalCareers"
- },
- {
-  "name": "Verisk",
-  "system": "workday",
-  "host": "verisk.wd5.myworkdayjobs.com",
-  "site": "Verisk"
  },
  {
   "name": "Ameriprise",
@@ -690,28 +666,10 @@
   "site": "careers"
  },
  {
-  "name": "Icertis",
-  "system": "workday",
-  "host": "icertis.wd1.myworkdayjobs.com",
-  "site": "Icertis"
- },
- {
-  "name": "UKG",
-  "system": "workday",
-  "host": "ukg.wd5.myworkdayjobs.com",
-  "site": "UKGCareers"
- },
- {
   "name": "ADP",
   "system": "workday",
   "host": "adp.wd5.myworkdayjobs.com",
   "site": "ADP"
- },
- {
-  "name": "Alight",
-  "system": "workday",
-  "host": "alight.wd1.myworkdayjobs.com",
-  "site": "careers"
  },
  {
   "name": "Yahoo",
@@ -766,12 +724,6 @@
   "system": "workday",
   "host": "dxctechnology.wd1.myworkdayjobs.com",
   "site": "DXCJobs"
- },
- {
-  "name": "Concentrix",
-  "system": "workday",
-  "host": "concentrix.wd1.myworkdayjobs.com",
-  "site": "External_Careers"
  },
  {
   "name": "Zebra",
@@ -910,7 +862,7 @@
   "site": "CX"
  },
  {
-  "name": "Oracle Recruiting fa-ewjt-saasfaprod1",
+  "name": "EXL",
   "system": "oracle",
   "host": "fa-ewjt-saasfaprod1.fa.ocs.oraclecloud.com",
   "site": "CX_2"
@@ -958,7 +910,7 @@
   "site": "CX_2001"
  },
  {
-  "name": "Oracle Recruiting fa-ewmy-saasfaprod1",
+  "name": "Verisk",
   "system": "oracle",
   "host": "fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com",
   "site": "CX_1"
@@ -974,12 +926,6 @@
   "system": "eightfold",
   "host": "paypal.eightfold.ai",
   "domain": "paypal.com"
- },
- {
-  "name": "Nttdata",
-  "system": "eightfold",
-  "host": "nttdata.eightfold.ai",
-  "domain": "nttdata.com"
  },
  {
   "name": "Amdocs",
@@ -1510,5 +1456,486 @@
   "system": "eightfold",
   "host": "apply.slb.com",
   "domain": "slb.com"
+ },
+ {
+  "name": "Citi",
+  "host": "jobs.citi.com",
+  "system": "radancy"
+ },
+ {
+  "name": "Barclays",
+  "host": "search.jobs.barclays",
+  "system": "radancy"
+ },
+ {
+  "name": "Fiserv",
+  "host": "careers.fiserv.com",
+  "system": "phenom",
+  "path": "us/en"
+ },
+ {
+  "name": "Mastercard",
+  "host": "careers.mastercard.com",
+  "system": "phenom",
+  "path": "us/en"
+ },
+ {
+  "name": "Thales",
+  "host": "careers.thalesgroup.com",
+  "system": "phenom",
+  "path": "global/en"
+ },
+ {
+  "name": "Cisco",
+  "host": "careers.cisco.com",
+  "system": "phenom",
+  "path": "global/en"
+ },
+ {
+  "name": "Siemens Healthineers",
+  "host": "careers.siemens-healthineers.com",
+  "system": "phenom",
+  "path": "global/en"
+ },
+ {
+  "name": "Allianz",
+  "host": "careers.allianz.com",
+  "system": "phenom",
+  "path": "global/en"
+ },
+ {
+  "name": "Vodafone",
+  "host": "jobs.vodafone.com",
+  "system": "eightfold",
+  "domain": "vodafone.com"
+ },
+ {
+  "name": "Marsh McLennan",
+  "host": "careers.marsh.com",
+  "system": "phenom",
+  "path": "global/en"
+ },
+ {
+  "name": "Quest Global",
+  "host": "careers.quest-global.com",
+  "system": "phenom",
+  "path": "global/en"
+ },
+ {
+  "name": "Wipro",
+  "host": "careers.wipro.com",
+  "system": "successfactors"
+ },
+ {
+  "name": "ZF",
+  "host": "jobs.zf.com",
+  "system": "successfactors"
+ },
+ {
+  "name": "EY",
+  "host": "careers.ey.com",
+  "system": "successfactors"
+ },
+ {
+  "name": "Volvo Group",
+  "host": "jobs.volvogroup.com",
+  "system": "radancy"
+ },
+ {
+  "name": "ABB",
+  "host": "careers.abb",
+  "system": "phenom",
+  "path": "global/en"
+ },
+ {
+  "name": "Danfoss",
+  "host": "jobs.danfoss.com",
+  "system": "successfactors",
+  "locale": "en_GB"
+ },
+ {
+  "name": "Schaeffler",
+  "host": "jobs.schaeffler.com",
+  "system": "radancy"
+ },
+ {
+  "name": "Capgemini",
+  "host": "careers.capgemini.com",
+  "system": "successfactors"
+ },
+ {
+  "name": "Worldline",
+  "host": "jobs.worldline.com",
+  "system": "successfactors"
+ },
+ {
+  "name": "FIS",
+  "host": "careers.fisglobal.com",
+  "system": "phenom",
+  "path": "us/en"
+ },
+ {
+  "name": "Synopsys",
+  "host": "careers.synopsys.com",
+  "system": "radancy"
+ },
+ {
+  "name": "Trane Technologies",
+  "host": "careers.tranetechnologies.com",
+  "system": "phenom",
+  "path": "global/en"
+ },
+ {
+  "name": "Tetra Pak",
+  "host": "jobs.tetrapak.com",
+  "system": "successfactors",
+  "locale": "en_GB"
+ },
+ {
+  "name": "Roche",
+  "host": "careers.roche.com",
+  "system": "phenom",
+  "path": "global/en"
+ },
+ {
+  "name": "CRIF",
+  "host": "careers.crif.com",
+  "system": "successfactors"
+ },
+ {
+  "name": "HSBC",
+  "host": "portal.careers.hsbc.com",
+  "system": "eightfold",
+  "domain": "hsbc.com"
+ },
+ {
+  "name": "Avaya",
+  "host": "careers.avaya.com",
+  "system": "successfactors"
+ },
+ {
+  "name": "Atos",
+  "host": "jobs.atos.net",
+  "system": "successfactors"
+ },
+ {
+  "name": "Forvia (Faurecia)",
+  "host": "careers.faurecia.com",
+  "system": "successfactors",
+  "locale": "en_GB"
+ },
+ {
+  "name": "Knorr-Bremse",
+  "host": "careers.knorr-bremse.com",
+  "system": "successfactors"
+ },
+ {
+  "name": "Philips",
+  "host": "careers.philips.com",
+  "system": "phenom",
+  "path": "global/en"
+ },
+ {
+  "name": "NTT DATA",
+  "host": "careers.nttdata.com",
+  "system": "phenom",
+  "path": "global/en"
+ },
+ {
+  "name": "PwC",
+  "host": "careers.pwc.com",
+  "system": "successfactors"
+ },
+ {
+  "name": "Ericsson",
+  "host": "jobs.ericsson.com",
+  "system": "eightfold",
+  "domain": "ericsson.com"
+ },
+ {
+  "name": "Boston Scientific",
+  "host": "jobs.bostonscientific.com",
+  "system": "successfactors"
+ },
+ {
+  "name": "DHL",
+  "host": "careers.dhl.com",
+  "system": "phenom",
+  "path": "global/en"
+ },
+ {
+  "name": "ExxonMobil",
+  "host": "jobs.exxonmobil.com",
+  "system": "successfactors"
+ },
+ {
+  "name": "Vestas",
+  "host": "careers.vestas.com",
+  "system": "successfactors",
+  "locale": "en_GB"
+ },
+ {
+  "name": "Snowflake",
+  "host": "careers.snowflake.com",
+  "system": "phenom",
+  "path": "us/en"
+ },
+ {
+  "name": "Infineon",
+  "host": "jobs.infineon.com",
+  "system": "eightfold",
+  "domain": "infineon.com"
+ },
+ {
+  "name": "Arm",
+  "host": "careers.arm.com",
+  "system": "radancy"
+ },
+ {
+  "name": "HPE",
+  "host": "careers.hpe.com",
+  "system": "phenom",
+  "path": "us/en"
+ },
+ {
+  "name": "Moodys",
+  "host": "careers.moodys.com",
+  "system": "radancy"
+ },
+ {
+  "name": "State Street",
+  "host": "careers.statestreet.com",
+  "system": "phenom",
+  "path": "global/en"
+ },
+ {
+  "name": "Standard Chartered",
+  "host": "jobs.standardchartered.com",
+  "system": "successfactors",
+  "locale": "en_GB"
+ },
+ {
+  "name": "UnitedHealth Group / Optum",
+  "host": "careers.unitedhealthgroup.com",
+  "system": "radancy"
+ },
+ {
+  "name": "Tata Motors",
+  "host": "careers.tatamotors.com",
+  "system": "successfactors"
+ },
+ {
+  "name": "Bajaj Auto",
+  "host": "careers.bajajauto.com",
+  "system": "successfactors"
+ },
+ {
+  "name": "Halliburton",
+  "host": "jobs.halliburton.com",
+  "system": "successfactors"
+ },
+ {
+  "name": "Baker Hughes",
+  "host": "careers.bakerhughes.com",
+  "system": "phenom",
+  "path": "global/en"
+ },
+ {
+  "name": "NetApp",
+  "host": "careers.netapp.com",
+  "system": "radancy"
+ },
+ {
+  "name": "Xoriant",
+  "host": "careers.xoriant.com",
+  "system": "phenom",
+  "path": "in/en"
+ },
+ {
+  "name": "HCLTech",
+  "host": "careers.hcltech.com",
+  "system": "successfactors"
+ },
+ {
+  "name": "Concentrix",
+  "system": "workday",
+  "host": "cnx.wd1.myworkdayjobs.com",
+  "site": "external_global"
+ },
+ {
+  "name": "Johnson Controls",
+  "system": "workday",
+  "host": "jci.wd5.myworkdayjobs.com",
+  "site": "JCI"
+ },
+ {
+  "name": "Bentley Systems",
+  "system": "workday",
+  "host": "bentleysystems.wd5.myworkdayjobs.com",
+  "site": "bentley"
+ },
+ {
+  "name": "Genpact",
+  "system": "workday",
+  "host": "genpact.wd108.myworkdayjobs.com",
+  "site": "External_Careers"
+ },
+ {
+  "name": "Synechron",
+  "system": "workday",
+  "host": "synechron.wd1.myworkdayjobs.com",
+  "site": "SynechronCareers"
+ },
+ {
+  "name": "Jade Global",
+  "system": "workday",
+  "host": "jadeglobal.wd5.myworkdayjobs.com",
+  "site": "Jade_Careers"
+ },
+ {
+  "name": "Forcepoint",
+  "system": "workday",
+  "host": "forcepoint.wd1.myworkdayjobs.com",
+  "site": "external-careers"
+ },
+ {
+  "name": "Forcepoint Engineering",
+  "system": "workday",
+  "host": "forcepoint.wd1.myworkdayjobs.com",
+  "site": "engineering-external-careers1"
+ },
+ {
+  "name": "Uniphore",
+  "system": "workday",
+  "host": "uniphore.wd503.myworkdayjobs.com",
+  "site": "Uniphore"
+ },
+ {
+  "name": "Veradigm",
+  "system": "workday",
+  "host": "veradigm.wd12.myworkdayjobs.com",
+  "site": "VR"
+ },
+ {
+  "name": "Bayer",
+  "system": "workday",
+  "host": "bayer.wd103.myworkdayjobs.com",
+  "site": "Bayer_External_Career_Site"
+ },
+ {
+  "name": "Travelport",
+  "system": "oracle",
+  "host": "ejzg.fa.us6.oraclecloud.com",
+  "site": "CX_1"
+ },
+ {
+  "name": "Icertis",
+  "system": "oracle",
+  "host": "iaaviz.fa.ocs.oraclecloud.com",
+  "site": "Jobs-at-Icertis"
+ },
+ {
+  "name": "Expleo",
+  "system": "oracle",
+  "host": "iacfgs.fa.ocs.oraclecloud.com",
+  "site": "Expleo"
+ },
+ {
+  "name": "Zensar",
+  "system": "oracle",
+  "host": "fa-etvl-saasfaprod1.fa.ocs.oraclecloud.com",
+  "site": "CX_1"
+ },
+ {
+  "name": "KPMG",
+  "system": "oracle",
+  "host": "ejgk.fa.em2.oraclecloud.com",
+  "site": "CX_3"
+ },
+ {
+  "name": "KPMG Global Services",
+  "system": "oracle",
+  "host": "ejgk.fa.em2.oraclecloud.com",
+  "site": "CX_3001"
+ },
+ {
+  "name": "UKG",
+  "system": "eightfold",
+  "host": "careers.ukg.com",
+  "domain": "ukg.com"
+ },
+ {
+  "name": "Eaton",
+  "system": "eightfold",
+  "host": "eaton.eightfold.ai",
+  "domain": "eaton.com"
+ },
+ {
+  "name": "John Deere",
+  "system": "eightfold",
+  "host": "careers.deere.com",
+  "domain": "johndeere.com"
+ },
+ {
+  "name": "Dolby",
+  "system": "eightfold",
+  "host": "dolby.eightfold.ai",
+  "domain": "dolby.com"
+ },
+ {
+  "name": "NetApp",
+  "system": "eightfold",
+  "host": "netapp.eightfold.ai",
+  "domain": "netapp.com"
+ },
+ {
+  "name": "Micron",
+  "system": "eightfold",
+  "host": "careers.micron.com",
+  "domain": "micron.com"
+ },
+ {
+  "name": "Applied Materials",
+  "system": "eightfold",
+  "host": "careers.appliedmaterials.com",
+  "domain": "appliedmaterials.com"
+ },
+ {
+  "name": "NVIDIA",
+  "system": "eightfold",
+  "host": "nvidia.eightfold.ai",
+  "domain": "nvidia.com"
+ },
+ {
+  "name": "Ford",
+  "system": "radancy",
+  "host": "careers.ford.com"
+ },
+ {
+  "name": "Intuit",
+  "system": "radancy",
+  "host": "jobs.intuit.com"
+ },
+ {
+  "name": "BlackRock",
+  "system": "radancy",
+  "host": "careers.blackrock.com"
+ },
+ {
+  "name": "Honeywell",
+  "system": "phenom",
+  "host": "careers.honeywell.com",
+  "path": "global/en"
+ },
+ {
+  "name": "Mondelez",
+  "system": "phenom",
+  "host": "careers.mondelezinternational.com",
+  "path": "global/en"
+ },
+ {
+  "name": "MSCI",
+  "system": "jibe",
+  "host": "careers.msci.com"
  }
 ]

@@ -1,13 +1,15 @@
 name: Read career pages
 
 on:
-  schedule:                    # India time: 5:47 AM, with two later tries because GitHub sometimes skips or delays a run
-    - cron: "17 0 * * *"
+  schedule:                    # India time. GitHub sometimes skips or delays a start, so there are several; only the first one each day does the work
+    - cron: "17 0 * * *"       # 5:47 AM
+    - cron: "47 1 * * *"       # 7:17 AM
     - cron: "13 3 * * *"       # 8:43 AM
-    - cron: "43 5 * * *"       # 11:13 AM
+    - cron: "41 4 * * *"       # 10:11 AM
+    - cron: "7 6 * * *"        # 11:37 AM
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, faster]
     paths: [radar.py, "companies/candidates.txt", "companies/big.json", ".github/workflows/radar.yml"]
 
 permissions:
@@ -20,9 +22,11 @@ concurrency:
 jobs:
   read:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 170
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}      # the newest copy, also when this start had to wait
       - name: Has today been read already?
         id: today
         run: |

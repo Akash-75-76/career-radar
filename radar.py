@@ -125,6 +125,8 @@ def greenhouse(s):
 
 def lever(s):
     d = get(f"https://api.lever.co/v0/postings/{s}?mode=json")
+    if not isinstance(d, list) or not d:         # companies in Europe use a second address
+        d = get(f"https://api.eu.lever.co/v0/postings/{s}?mode=json", tries=1)
     if not isinstance(d, list) or not d:
         return None
     out = []
@@ -393,8 +395,8 @@ def field(block, *names):
     return ""
 
 
-def any_date(text):
-    for form in ("%b %d, %Y", "%B %d, %Y", "%d %b %Y", "%d %B %Y", "%d-%b-%Y", "%m/%d/%Y"):
+def any_date(text, day_first=False):
+    for form in (*(("%d/%m/%Y", "%d/%m/%y") if day_first else ()), "%b %d, %Y", "%B %d, %Y", "%d %b %Y", "%d %B %Y", "%d-%b-%Y", "%m/%d/%Y", "%m/%d/%y"):
         try:
             return dt.datetime.strptime(text.strip(), form).date().isoformat()
         except ValueError:
@@ -438,7 +440,7 @@ def successfactors(c):
             place = j.get("jobLocationShort") or j.get("sfstd_jobLocation_obj") or city
             place = "; ".join(strip(str(p)) for p in place) if isinstance(place, list) else strip(str(place))
             url = f"https://{c['host']}/job/{j.get('urlTitle') or j.get('unifiedUrlTitle') or 'job'}/{j.get('id')}-{c.get('locale', 'en_US')}"
-            out.setdefault(url, job(j.get("unifiedStandardTitle"), f"{place}, India", url, any_date(str(j.get("unifiedStandardStart") or "")), page=url))
+            out.setdefault(url, job(j.get("unifiedStandardTitle"), f"{place}, India", url, any_date(str(j.get("unifiedStandardStart") or ""), c.get("locale") == "en_GB"), page=url))
     return list(out.values()) if ok else None
 
 
@@ -768,7 +770,7 @@ def scan():
     begun = time.monotonic()
     found, unread, total = {}, [], 0
 
-    stop_at = time.monotonic() + 60 * float(os.environ.get("MINUTES", 60))
+    stop_at = time.monotonic() + 60 * float(os.environ.get("MINUTES", 100))
 
     def run(t):
         if time.monotonic() > stop_at:
