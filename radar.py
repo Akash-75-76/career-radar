@@ -25,7 +25,7 @@ ROOT = Path(__file__).parent
 TODAY = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5, minutes=30)).date()
 UA = "career-radar (+https://github.com/Akash-75-76/career-radar)"
 # Requests per second for each service. A service that says "too many requests" is slowed down further by itself.
-PACE = {"myworkdayjobs.com": 1.5, "greenhouse.io": 9, "ashbyhq.com": 10, "lever.co": 12, "workable.com": 1, "rippling.com": 8, "smartrecruiters.com": 8,
+PACE = {"wd1.myworkdayjobs.com": 1, "wd3.myworkdayjobs.com": 1, "wd5.myworkdayjobs.com": 1, "myworkdayjobs.com": 1.5, "greenhouse.io": 9, "ashbyhq.com": 10, "lever.co": 12, "workable.com": 1, "rippling.com": 8, "smartrecruiters.com": 8,
         "bamboohr.com": 12, "keka.com": 8, "zohorecruit.in": 8, "zohorecruit.com": 8, "recruitee.com": 8, "breezy.hr": 8}
 trouble = defaultdict(int)   # why pages could not be read, shown at the end of a run
 slot_lock = threading.Lock()
@@ -70,7 +70,11 @@ def get(url, body=None, tries=2, raw=False, cookies=False):
         headers["Content-Type"] = "application/json"
     opener = urllib.request.build_opener(*([urllib.request.HTTPCookieProcessor()] if cookies else []))
     left = tries
-    for n in range(7):
+    if service == "myworkdayjobs.com":           # every Workday server has its own limit
+        service = host.split(".", 1)[1]
+        PACE.setdefault(service, 1.5)
+    busy = "myworkdayjobs" in service             # its big servers turn away most requests, however slowly they come
+    for n in range(14 if busy else 7):
         wait_turn(service)
         last.code = None
         try:
@@ -83,9 +87,10 @@ def get(url, body=None, tries=2, raw=False, cookies=False):
             last.code = e.code
             trouble[f"{service} {e.code}"] += 1
             if e.code == 429:                    # wait as long as the site asks, or a little longer each time
-                slow_down(service)
+                if not busy:
+                    slow_down(service)
                 asked = e.headers.get("Retry-After") or ""
-                time.sleep(min(int(asked) if asked.isdigit() else 5 * (n + 1), 60))
+                time.sleep(min(int(asked) if asked.isdigit() else random.uniform(4, 9) if busy else 5 * (n + 1), 60))
                 continue
             left -= 1
             if e.code < 500 or not left:
@@ -271,20 +276,34 @@ def money(r):
 
 
 def india_filter(facets):
-    """Workday lists its own search filters in every answer; find the one for India."""
-    for f in facets or []:
-        name = f.get("facetParameter")
+    """Workday lists its own search filters in every answer; find the one for India.
+    Returns [filter, [values]], or [] when the places are listed and none is in India, or None when places are not listed."""
+    places, listed, region = defaultdict(list), False, False
+    todo = list(facets or [])
+    while todo:
+        f = todo.pop()
+        name = f.get("facetParameter") or ""
         for v in f.get("values") or []:
-            if v.get("values"):                  # filters inside filters
-                hit = india_filter([v])
-                if hit:
-                    return hit
-            elif name and re.fullmatch(r"india|ind|in - india|india, republic of", (v.get("descriptor") or "").strip(), re.I) and v.get("id"):
-                return [name, v["id"]]
-    return None
+            if v.get("facetParameter") or v.get("values"):       # filters inside filters
+                todo.append(v)
+                continue
+            if not re.search(r"countr|location", name, re.I) or not v.get("id"):
+                continue
+            listed = True
+            text = (v.get("descriptor") or "").strip()
+            if re.fullmatch(r"india|ind|in - india|india, republic of", text, re.I):
+                return [name, [v["id"]]]
+            if re.search(r"asia|apac|global|worldwide", text, re.I):
+                region = True
+            if (INDIA.search(text) or CITY.search(text)) and not re.search(r"remote(?!.*ind)|indiana", text, re.I):
+                places[name].append(v["id"])
+    if places:
+        return max(([n, v] for n, v in places.items()), key=lambda x: len(x[1]))
+    return [] if listed and not region else None
 
 
 FILTERS = {}       # career page -> its India filter, kept from day to day
+NO_INDIA = {}      # career page -> the day it was seen without any job in India; looked at again a week later
 CHECKED = {}       # jobs read in full on an earlier day and found unsuitable
 
 
@@ -295,7 +314,7 @@ def workday(c):
 
     def page(words="", offset=0, facet=None):
         nonlocal ok
-        d = get(base + "/jobs", {"appliedFacets": {facet[0]: [facet[1]]} if facet else {}, "limit": 20, "offset": offset, "searchText": words})
+        d = get(base + "/jobs", {"appliedFacets": {facet[0]: facet[1] if isinstance(facet[1], list) else [facet[1]]} if facet else {}, "limit": 20, "offset": offset, "searchText": words})
         if d is None:
             return None
         ok = True
@@ -304,6 +323,8 @@ def workday(c):
                 seen[p["externalPath"]] = p
         return d
 
+    if NO_INDIA.get(key, "") > (TODAY - dt.timedelta(days=5 + zlib.crc32(key.encode()) % 4)).isoformat():
+        return []
     facet = FILTERS.get(key)
     first = page(facet=facet)
     if first is None and facet:                  # the filter has changed
@@ -313,17 +334,23 @@ def workday(c):
         return None
     if not facet:
         facet = india_filter(first.get("facets"))
+        if facet == []:
+            NO_INDIA[key] = TODAY.isoformat()
+            return []
         if facet:
-            FILTERS[key] = facet
+            if facet[0].lower().find("countr") >= 0:      # lists of cities change, so only a country is kept for tomorrow
+                FILTERS[key] = facet
             seen.clear()
-            first = page(facet=facet) or {}
+            first = page(facet=facet)
+            if first is None:
+                return None
     if facet:                                    # newest first, until the posts are a month old
         rows, total = first.get("jobPostings") or [], first.get("total") or 0
         for offset in (20, 40, 60):
             if len(rows) < 20 or total <= offset or "30+" in (rows[-1].get("postedOn") or ""):
                 break
             rows = (page(offset=offset, facet=facet) or {}).get("jobPostings") or []
-        if total > len(seen):                    # a long list: ask for the early-career jobs and Pune by name as well
+        if total > len(seen) and "30+" not in (rows[-1].get("postedOn") or "" if rows else ""):      # a long list: ask for the early-career jobs and Pune by name as well
             for words in ("intern", "graduate", "software engineer Pune"):
                 page(words, facet=facet)
     else:
@@ -756,14 +783,17 @@ def scan():
     big = load("companies/big.json", [])
     named = {"|".join([*c["host"].split(".")[:2], c["site"]]).lower() for c in big if c["system"] == "workday"}
     tasks = [(c["name"], c["system"], lambda c=c: BIG[c["system"]](c)) for c in big]
+    server = {id(t): c["host"].split(".")[1] for t, c in zip(tasks, big) if c["system"] == "workday"}
     for c in small:
         if c["system"] != "workday":
             tasks.append((c["slug"], c["system"], lambda c=c: READERS[c["system"]](c["slug"])))
         elif c["slug"].lower() not in named:
             tenant, shard, site = c["slug"].split("|")
             tasks.append((tenant, "workday", lambda t=tenant, w=shard, x=site: workday(dict(host=f"{t}.{w}.myworkdayjobs.com", site=x))))
+            server[id(tasks[-1])] = shard
     memory = load("companies/memory.json", {})
     FILTERS.update(memory.get("india_filters", {}))
+    NO_INDIA.update(memory.get("no_india", {}))
     CHECKED.update({k: v for k, v in memory.get("checked", {}).items() if v >= (TODAY - dt.timedelta(days=45)).isoformat()})
     old = {j["url"]: j for j in load("data/open.json", [])}
     first_run = not old
@@ -792,11 +822,11 @@ def scan():
         """Every hiring system has its own queue, so a slow one does not hold up the others."""
         queues = defaultdict(list)
         for t in tasks:
-            queues[t[1]].append(t)
+            queues[t[1], server.get(id(t))].append(t)
         pools = []
         try:
-            for system, items in queues.items():
-                pool = cf.ThreadPoolExecutor(4 if system == "workday" else 12)
+            for (system, _), items in queues.items():
+                pool = cf.ThreadPoolExecutor(6 if system == "workday" else 12)
                 pools.append((pool, [pool.submit(run, t) for t in items]))
             return [f.result() for _, futures in pools for f in futures]
         finally:
@@ -835,7 +865,7 @@ def scan():
     save("data/status.json", dict(date=TODAY.isoformat(), career_pages=len(tasks), read=len(tasks) - len(unread),
                                   jobs_read=total, matching=len(jobs), new_last_2_days=len(new), pune_matching=sum(j["area"] == "Pune" for j in jobs),
                                   companies_with_pune_jobs=len(pune_pages), minutes=round((time.monotonic() - begun) / 60, 1), not_read=unread))
-    save("companies/memory.json", dict(india_filters=dict(sorted(FILTERS.items())), pune_pages=sorted(pune_pages), checked=dict(sorted(CHECKED.items()))))
+    save("companies/memory.json", dict(india_filters=dict(sorted(FILTERS.items())), no_india=dict(sorted(NO_INDIA.items())), pune_pages=sorted(pune_pages), checked=dict(sorted(CHECKED.items()))))
     readme(jobs, len(tasks), total)
     print({k: v for k, v in load("data/status.json", {}).items() if k != "not_read"})
 

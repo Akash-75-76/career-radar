@@ -1,11 +1,5 @@
 [
  {
-  "name": "NVIDIA",
-  "system": "workday",
-  "host": "nvidia.wd5.myworkdayjobs.com",
-  "site": "NVIDIAExternalCareerSite"
- },
- {
   "name": "Adobe",
   "system": "workday",
   "host": "adobe.wd5.myworkdayjobs.com",
@@ -30,22 +24,10 @@
   "site": "Futureforce_Internships"
  },
  {
-  "name": "Mastercard",
-  "system": "workday",
-  "host": "mastercard.wd1.myworkdayjobs.com",
-  "site": "CorporateCareers"
- },
- {
   "name": "Mastercard Campus",
   "system": "workday",
   "host": "mastercard.wd1.myworkdayjobs.com",
   "site": "Campus"
- },
- {
-  "name": "PayPal",
-  "system": "workday",
-  "host": "paypal.wd1.myworkdayjobs.com",
-  "site": "jobs"
  },
  {
   "name": "Workday",
@@ -90,18 +72,6 @@
   "site": "ExternalCareerSite"
  },
  {
-  "name": "HPE",
-  "system": "workday",
-  "host": "hpe.wd5.myworkdayjobs.com",
-  "site": "Jobsathpe"
- },
- {
-  "name": "HPE WFMathpe",
-  "system": "workday",
-  "host": "hpe.wd5.myworkdayjobs.com",
-  "site": "WFMathpe"
- },
- {
   "name": "Red Hat",
   "system": "workday",
   "host": "redhat.wd5.myworkdayjobs.com",
@@ -112,18 +82,6 @@
   "system": "workday",
   "host": "cadence.wd1.myworkdayjobs.com",
   "site": "External_Careers"
- },
- {
-  "name": "Micron",
-  "system": "workday",
-  "host": "micron.wd1.myworkdayjobs.com",
-  "site": "External"
- },
- {
-  "name": "NXP",
-  "system": "workday",
-  "host": "nxp.wd3.myworkdayjobs.com",
-  "site": "careers"
  },
  {
   "name": "Analog Devices",
@@ -156,40 +114,10 @@
   "site": "targetcareers"
  },
  {
-  "name": "Walmart",
-  "system": "workday",
-  "host": "walmart.wd5.myworkdayjobs.com",
-  "site": "WalmartExternal"
- },
- {
   "name": "Wells Fargo",
   "system": "workday",
   "host": "wf.wd1.myworkdayjobs.com",
   "site": "WellsFargoJobs"
- },
- {
-  "name": "Citi",
-  "system": "workday",
-  "host": "citi.wd5.myworkdayjobs.com",
-  "site": "2"
- },
- {
-  "name": "BlackRock",
-  "system": "workday",
-  "host": "blackrock.wd1.myworkdayjobs.com",
-  "site": "BlackRock_Professional"
- },
- {
-  "name": "BlackRock Campus",
-  "system": "workday",
-  "host": "blackrock.wd1.myworkdayjobs.com",
-  "site": "BlackRock_Campus"
- },
- {
-  "name": "Barclays",
-  "system": "workday",
-  "host": "barclays.wd3.myworkdayjobs.com",
-  "site": "External_Career_Site_Barclays"
  },
  {
   "name": "Fidelity",
@@ -222,18 +150,6 @@
   "site": "US_External_Career_Site"
  },
  {
-  "name": "FIS",
-  "system": "workday",
-  "host": "fis.wd5.myworkdayjobs.com",
-  "site": "SearchJobs"
- },
- {
-  "name": "Fiserv",
-  "system": "workday",
-  "host": "fiserv.wd5.myworkdayjobs.com",
-  "site": "EXT"
- },
- {
   "name": "TransUnion",
   "system": "workday",
   "host": "transunion.wd5.myworkdayjobs.com",
@@ -252,12 +168,6 @@
   "site": "SPGI_Careers"
  },
  {
-  "name": "Moodys",
-  "system": "workday",
-  "host": "moodys.wd5.myworkdayjobs.com",
-  "site": "moodys_careers"
- },
- {
   "name": "Morningstar",
   "system": "workday",
   "host": "morningstar.wd5.myworkdayjobs.com",
@@ -274,12 +184,6 @@
   "system": "workday",
   "host": "lseg.wd3.myworkdayjobs.com",
   "site": "Careers"
- },
- {
-  "name": "State Street",
-  "system": "workday",
-  "host": "statestreet.wd1.myworkdayjobs.com",
-  "site": "Global"
  },
  {
   "name": "Northern Trust",
@@ -306,12 +210,6 @@
   "site": "Maersk_Careers"
  },
  {
-  "name": "Philips",
-  "system": "workday",
-  "host": "philips.wd3.myworkdayjobs.com",
-  "site": "jobs-and-careers"
- },
- {
   "name": "Shell",
   "system": "workday",
   "host": "shell.wd3.myworkdayjobs.com",
@@ -328,12 +226,6 @@
   "system": "workday",
   "host": "ptc.wd1.myworkdayjobs.com",
   "site": "PTC"
- },
- {
-  "name": "Trimble",
-  "system": "workday",
-  "host": "trimble.wd1.myworkdayjobs.com",
-  "site": "TrimbleCareers"
  },
  {
   "name": "Rockwell Automation",
@@ -504,12 +396,6 @@
   "site": "Careers"
  },
  {
-  "name": "Cisco",
-  "system": "workday",
-  "host": "cisco.wd5.myworkdayjobs.com",
-  "site": "Cisco_Careers"
- },
- {
   "name": "Ciena",
   "system": "workday",
   "host": "ciena.wd5.myworkdayjobs.com",
@@ -528,12 +414,6 @@
   "site": "Search"
  },
  {
-  "name": "Applied Materials",
-  "system": "workday",
-  "host": "amat.wd1.myworkdayjobs.com",
-  "site": "External"
- },
- {
   "name": "Hitachi Vantara",
   "system": "workday",
   "host": "hitachivantara.wd5.myworkdayjobs.com",
@@ -544,12 +424,6 @@
   "system": "workday",
   "host": "hitachi.wd1.myworkdayjobs.com",
   "site": "hitachi"
- },
- {
-  "name": "NetApp",
-  "system": "workday",
-  "host": "netapp.wd1.myworkdayjobs.com",
-  "site": "careers"
  },
  {
   "name": "Pure Storage",
@@ -618,12 +492,6 @@
   "site": "Search"
  },
  {
-  "name": "Alstom",
-  "system": "workday",
-  "host": "alstom.wd3.myworkdayjobs.com",
-  "site": "Careers"
- },
- {
   "name": "Airbus",
   "system": "workday",
   "host": "ag.wd3.myworkdayjobs.com",
@@ -690,12 +558,6 @@
   "site": "Zillow_Group_External"
  },
  {
-  "name": "Chewy",
-  "system": "workday",
-  "host": "chewy.wd5.myworkdayjobs.com",
-  "site": "Chewy"
- },
- {
   "name": "Lowes",
   "system": "workday",
   "host": "lowes.wd5.myworkdayjobs.com",
@@ -750,12 +612,6 @@
   "domain": "morganstanley.com"
  },
  {
-  "name": "American Express",
-  "system": "eightfold",
-  "host": "aexp.eightfold.ai",
-  "domain": "aexp.com"
- },
- {
   "name": "Netflix",
   "system": "eightfold",
   "host": "explore.jobs.netflix.net",
@@ -766,12 +622,6 @@
   "system": "eightfold",
   "host": "careers.lamresearch.com",
   "domain": "lamresearch.com"
- },
- {
-  "name": "JPMorganChase",
-  "system": "oracle",
-  "host": "jpmc.fa.oraclecloud.com",
-  "site": "CX_1001"
  },
  {
   "name": "Goldman Sachs",
@@ -1104,12 +954,6 @@
  {
   "name": "factset",
   "system": "workday",
-  "host": "factset.wd1.myworkdayjobs.com",
-  "site": "FactSetCareers"
- },
- {
-  "name": "factset",
-  "system": "workday",
   "host": "factset.wd108.myworkdayjobs.com",
   "site": "FactSetCareers"
  },
@@ -1262,12 +1106,6 @@
   "system": "workday",
   "host": "ntst.wd1.myworkdayjobs.com",
   "site": "Careers"
- },
- {
-  "name": "otis",
-  "system": "workday",
-  "host": "otis.wd5.myworkdayjobs.com",
-  "site": "REC_Ext_Gateway"
  },
  {
   "name": "paloaltonetworks",
@@ -1859,12 +1697,6 @@
   "site": "CX_3001"
  },
  {
-  "name": "UKG",
-  "system": "eightfold",
-  "host": "careers.ukg.com",
-  "domain": "ukg.com"
- },
- {
   "name": "Eaton",
   "system": "eightfold",
   "host": "eaton.eightfold.ai",
@@ -1907,11 +1739,6 @@
   "domain": "nvidia.com"
  },
  {
-  "name": "Ford",
-  "system": "radancy",
-  "host": "careers.ford.com"
- },
- {
   "name": "Intuit",
   "system": "radancy",
   "host": "jobs.intuit.com"
@@ -1920,22 +1747,5 @@
   "name": "BlackRock",
   "system": "radancy",
   "host": "careers.blackrock.com"
- },
- {
-  "name": "Honeywell",
-  "system": "phenom",
-  "host": "careers.honeywell.com",
-  "path": "global/en"
- },
- {
-  "name": "Mondelez",
-  "system": "phenom",
-  "host": "careers.mondelezinternational.com",
-  "path": "global/en"
- },
- {
-  "name": "MSCI",
-  "system": "jibe",
-  "host": "careers.msci.com"
  }
 ]
