@@ -14,20 +14,6 @@
   "first_seen": "2026-12-24"
  },
  {
-  "company": "synechron",
-  "page": "synechron (workday)",
-  "title": "Jr. Java Full Stack Developer",
-  "level": "fresher",
-  "area": "Pune",
-  "place": "Pune - Kharadi (EON-II) Pune   Kharadi EON II",
-  "posted": "",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://synechron.wd1.myworkdayjobs.com/synechroncareers/job/Pune---Kharadi-EON-II/Jr-Java-Full-Stack-Developer_JR1046598-1",
-  "first_seen": "2026-12-24"
- },
- {
   "company": "TraceLink, Inc",
   "page": "tracelinkinc (greenhouse)",
   "title": "Cloud Engineer I",
@@ -42,18 +28,102 @@
   "first_seen": "2026-12-24"
  },
  {
-  "company": "Red Hat",
-  "page": "Red Hat (workday)",
-  "title": "Apprentice - Associate Software Engineer",
-  "level": "internship",
+  "company": "Capco",
+  "page": "capco (greenhouse)",
+  "title": "Full Stack Engineer",
+  "level": "open level",
   "area": "Pune",
-  "place": "Pune - Tower 6; India",
-  "posted": "2026-12-15",
+  "place": "India - Pune",
+  "posted": "2026-12-01",
   "pay": "",
   "years": null,
   "mentions_2027": false,
-  "url": "https://redhat.wd5.myworkdayjobs.com/Jobs/job/Pune---Tower-6/Apprentice---Associate-Software-Engineer_R-061139",
-  "first_seen": "2026-12-24"
+  "url": "https://job-boards.greenhouse.io/capco/jobs/8432528",
+  "first_seen": "2026-12-25"
+ },
+ {
+  "company": "ion",
+  "page": "ion (lever)",
+  "title": "Software Developer, 2027 Leadership Development Program, ION Group, India",
+  "level": "open level",
+  "area": "Pune",
+  "place": "Noida; Mumbai; Pune; Hyderabad; Gurugram; India",
+  "posted": "2026-09-30",
+  "pay": "",
+  "years": null,
+  "mentions_2027": true,
+  "url": "https://jobs.lever.co/ion/6f66cbb4-c882-4234-b84e-68baea56e1ea",
+  "first_seen": "2026-12-25"
+ },
+ {
+  "company": "momentivesoftware",
+  "page": "momentivesoftware (rippling)",
+  "title": "Software Engineer",
+  "level": "open level",
+  "area": "Pune",
+  "place": "Pune, India",
+  "posted": "",
+  "pay": "",
+  "years": null,
+  "mentions_2027": false,
+  "url": "https://ats.rippling.com/momentivesoftware/jobs/d291a4db-6ca2-4742-a668-4e59e33bc216",
+  "first_seen": "2026-12-25"
+ },
+ {
+  "company": "Oracle Recruiting ebwg",
+  "page": "Oracle Recruiting ebwg (oracle)",
+  "title": "DevOps Engineer",
+  "level": "open level",
+  "area": "Pune",
+  "place": "Pune, Maharashtra, India; Bangalore, Karnataka, India",
+  "posted": "2026-09-23",
+  "pay": "",
+  "years": 1,
+  "mentions_2027": false,
+  "url": "https://ebwg.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/19877",
+  "first_seen": "2026-12-25"
+ },
+ {
+  "company": "qualys",
+  "page": "qualys (workday)",
+  "title": "Software Engineer",
+  "level": "open level",
+  "area": "Pune",
+  "place": "Pune Pune",
+  "posted": "",
+  "pay": "",
+  "years": null,
+  "mentions_2027": false,
+  "url": "https://qualys.wd5.myworkdayjobs.com/Careers/job/Pune/Software-Engineer_R0005497",
+  "first_seen": "2026-12-25"
+ },
+ {
+  "company": "Rubrik Job Board",
+  "page": "rubrik (greenhouse)",
+  "title": "Software Engineer - IAM",
+  "level": "open level",
+  "area": "Pune",
+  "place": "Pune",
+  "posted": "2026-08-31",
+  "pay": "",
+  "years": null,
+  "mentions_2027": false,
+  "url": "https://www.rubrik.com/company/careers/departments/job.7956918?gh_jid=7956918",
+  "first_seen": "2026-12-25"
+ },
+ {
+  "company": "csgi",
+  "page": "csgi (workday)",
+  "title": "Software Development Engineer I-2",
+  "level": "fresher",
+  "area": "Remote",
+  "place": "India Remote India Remote",
+  "posted": "",
+  "pay": "",
+  "years": null,
+  "mentions_2027": false,
+  "url": "https://csgi.wd5.myworkdayjobs.com/CSGCareers/job/India-Remote/Software-Development-Engineer-I-2_32212",
+  "first_seen": "2026-12-25"
  },
  {
   "company": "secfix",
@@ -68,6 +138,20 @@
   "mentions_2027": false,
   "url": "https://jobs.ashbyhq.com/secfix/583140f4-b26c-47b4-a9be-c7a88dc3c0f5",
   "first_seen": "2026-12-24"
+ },
+ {
+  "company": "luminegrp",
+  "page": "luminegrp (workday)",
+  "title": "Software Engineer Intern",
+  "level": "internship",
+  "area": "Remote",
+  "place": "Remote, Bengaluru, India Remote Bengaluru India",
+  "posted": "",
+  "pay": "",
+  "years": null,
+  "mentions_2027": false,
+  "url": "https://luminegrp.wd3.myworkdayjobs.com/TOMIA/job/Remote-Bengaluru-India/Software-Engineer-Intern_JR108244",
+  "first_seen": "2026-12-25"
  },
  {
   "company": "weekdayworks",
@@ -210,6 +294,20 @@
   "first_seen": "2026-12-24"
  },
  {
+  "company": "cmegroup",
+  "page": "cmegroup (workday)",
+  "title": "Google Workspace Developer I",
+  "level": "fresher",
+  "area": "Bengaluru",
+  "place": "Bangalore - Bagmane Tridib Bangalore   Bagmane Tridib",
+  "posted": "",
+  "pay": "",
+  "years": null,
+  "mentions_2027": false,
+  "url": "https://cmegroup.wd1.myworkdayjobs.com/cme_careers/job/Bangalore---Bagmane-Tridib/Software-Engineer-I_34367-1",
+  "first_seen": "2026-12-25"
+ },
+ {
   "company": "Goldman Sachs",
   "page": "Goldman Sachs (oracle)",
   "title": "Asset & Wealth Management-AM Mosaic Technology-Bengaluru-Associate-Software Engineering",
@@ -322,6 +420,20 @@
   "first_seen": "2026-12-24"
  },
  {
+  "company": "Marvell University",
+  "page": "Marvell University (workday)",
+  "title": "Software Engineer Intern - Master's Degree",
+  "level": "internship",
+  "area": "Bengaluru",
+  "place": "Bangalore Bangalore, India",
+  "posted": "",
+  "pay": "",
+  "years": null,
+  "mentions_2027": false,
+  "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers2/job/Bangalore/Software-Engineer-Intern---Master-s-Degree_2603868",
+  "first_seen": "2026-12-25"
+ },
+ {
   "company": "Rubrik Job Board",
   "page": "rubrik (greenhouse)",
   "title": "Software Engineer (CPD) - Winter Intern",
@@ -355,13 +467,13 @@
   "title": "Intern",
   "level": "internship",
   "area": "Bengaluru",
-  "place": "Shell Technology Centre - Bangalore; India",
-  "posted": "2026-12-21",
+  "place": "Shell Technology Centre - Bangalore Shell Technology Centre   Bangalore",
+  "posted": "",
   "pay": "",
   "years": null,
   "mentions_2027": false,
-  "url": "https://shell.wd3.myworkdayjobs.com/Proactive/job/Shell-Technology-Centre---Bangalore/Intern_R216858",
-  "first_seen": "2026-12-24"
+  "url": "https://shell.wd3.myworkdayjobs.com/proactive/job/Shell-Technology-Centre---Bangalore/Intern_R216858",
+  "first_seen": "2026-12-25"
  },
  {
   "company": "zebra",
@@ -392,20 +504,6 @@
   "first_seen": "2026-12-24"
  },
  {
-  "company": "gravitixtechsolutions",
-  "page": "gravitixtechsolutions (zoho)",
-  "title": "Software Development Engineer - Fresher",
-  "level": "fresher",
-  "area": "Other city",
-  "place": "Hyderabad, India",
-  "posted": "2026-06-27",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://gravitixtechsolutions.zohorecruit.in/jobs/Careers/189023000008654422",
-  "first_seen": "2026-12-24"
- },
- {
   "company": "mykaarma",
   "page": "mykaarma (rippling)",
   "title": "Software Developer I",
@@ -420,6 +518,48 @@
   "first_seen": "2026-12-24"
  },
  {
+  "company": "Thomson Reuters",
+  "page": "Thomson Reuters (workday)",
+  "title": "Software Engineer I",
+  "level": "fresher",
+  "area": "Other city",
+  "place": " India Hyderabad Telangana, India",
+  "posted": "",
+  "pay": "",
+  "years": null,
+  "mentions_2027": false,
+  "url": "https://thomsonreuters.wd5.myworkdayjobs.com/External_Career_Site/job/India-Hyderabad-Telangana/Software-Engineer-I_JREQ204719",
+  "first_seen": "2026-12-25"
+ },
+ {
+  "company": "kaleris",
+  "page": "kaleris (workday)",
+  "title": "CloudOps Intern",
+  "level": "internship",
+  "area": "Other city",
+  "place": "Chennai; India",
+  "posted": "2026-09-21",
+  "pay": "",
+  "years": null,
+  "mentions_2027": false,
+  "url": "https://kaleris.wd501.myworkdayjobs.com/kaleris_careers/job/Chennai/CloudOps-Intern_R-100650",
+  "first_seen": "2026-12-25"
+ },
+ {
+  "company": "kaleris",
+  "page": "kaleris (workday)",
+  "title": "Engineering Intern – Transport Analytics",
+  "level": "internship",
+  "area": "Other city",
+  "place": "Chennai; India",
+  "posted": "2026-09-28",
+  "pay": "",
+  "years": null,
+  "mentions_2027": false,
+  "url": "https://kaleris.wd501.myworkdayjobs.com/kaleris_careers/job/Chennai/Engineering-Intern---Transport-Analytics_R-100656",
+  "first_seen": "2026-12-25"
+ },
+ {
   "company": "lji",
   "page": "lji (bamboohr)",
   "title": "Product Engineer (2027 Grads.)",
@@ -432,6 +572,20 @@
   "mentions_2027": true,
   "url": "https://lji.bamboohr.com/careers/183",
   "first_seen": "2026-12-24"
+ },
+ {
+  "company": "lummustechnology",
+  "page": "lummustechnology (workday)",
+  "title": "Technical Internship",
+  "level": "internship",
+  "area": "Other city",
+  "place": "Gurgaon - India; India",
+  "posted": "2026-11-20",
+  "pay": "",
+  "years": null,
+  "mentions_2027": false,
+  "url": "https://lummustechnology.wd501.myworkdayjobs.com/LummusTechnology/job/Gurgaon---India/Technical-Internship_JR100313",
+  "first_seen": "2026-12-25"
  },
  {
   "company": "CRUX",
