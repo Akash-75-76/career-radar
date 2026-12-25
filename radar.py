@@ -425,6 +425,20 @@ def successfactors(c):
                 out.setdefault(url, job(strip(m[2]), place + ", India", url, any_date(field(block, "jobDate", "date")), page=url))
             if len(links) < 25:
                 break
+    if out:
+        return list(out.values())
+    for words, city in SEARCHES:                # newer SAP sites load the list separately
+        d = get(f"https://{c['host']}/services/recruiting/v1/jobs", dict(locale=c.get("locale", "en_US"), pageNumber=0, sortBy="date", keywords=words, location=city,
+                facetFilters={}, brand="", skills=[], categoryId=0, alertId="", rcmCandidateId=""))
+        if not isinstance(d, dict) or "jobSearchResult" not in d:
+            continue
+        ok = True
+        for x in d["jobSearchResult"] or []:
+            j = x.get("response") or x
+            place = j.get("jobLocationShort") or j.get("sfstd_jobLocation_obj") or city
+            place = "; ".join(strip(str(p)) for p in place) if isinstance(place, list) else strip(str(place))
+            url = f"https://{c['host']}/job/{j.get('urlTitle') or j.get('unifiedUrlTitle') or 'job'}/{j.get('id')}-{c.get('locale', 'en_US')}"
+            out.setdefault(url, job(j.get("unifiedStandardTitle"), f"{place}, India", url, any_date(str(j.get("unifiedStandardStart") or "")), page=url))
     return list(out.values()) if ok else None
 
 

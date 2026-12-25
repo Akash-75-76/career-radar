@@ -1,31 +1,28 @@
-"""Try a list of career sites and say which hiring system each one uses. Temporary test."""
-import concurrent.futures as cf, json, re, urllib.parse, sys
+"""Look at company career pages and print which hiring system they link to. Temporary test."""
+import concurrent.futures as cf, re, json, sys
 import radar as r
-r.SEARCHES = (("", "Pune"),)
-HOSTS = open("probe.txt").read().split()
-def one(h):
-    res = []
+PAT = re.compile(r"""https?:\\?/\\?/([a-z0-9.-]+\.(?:myworkdayjobs\.com|myworkdaysite\.com)[a-zA-Z0-9_/.-]*|[a-z0-9.-]+\.oraclecloud\.com/hcmUI/CandidateExperience[a-zA-Z0-9_/-]*|[a-z0-9.-]+\.(?:icims\.com|eightfold\.ai|avature\.net|darwinbox\.in|darwinbox\.com|keka\.com|zohorecruit\.(?:com|in)|ripplehire\.com|turbohire\.co|bamboohr\.com|recruitee\.com|workable\.com|freshteam\.com|jobvite\.com|taleo\.net|successfactors\.(?:com|eu)|peoplestrong\.com|jobs2web\.com)|(?:jobs|careers)\.smartrecruiters\.com/[A-Za-z0-9_-]+|(?:job-)?boards\.(?:eu\.)?greenhouse\.io/[a-z0-9_-]+|jobs\.(?:eu\.)?lever\.co/[a-z0-9_-]+|jobs\.ashbyhq\.com/[A-Za-z0-9_.-]+|apply\.workable\.com/[a-z0-9_-]+)""")
+WORDS = ["phenompeople", "tbcdn.talentbrew", "jobs2web", "jibeapply", "vscdn.net", "rmkcdn", "attrax", "ttcportals", "clinch"]
+def one(u):
+    if not u.startswith("http"): u = "https://" + u
     try:
-        p = r.get(f"https://{h}/search/?q=&locationsearch=Pune&sortColumn=referencedate&sortDirection=desc", raw=True, tries=1); code = r.last.code
-        if p and "jobTitle-link" in p: res.append(("successfactors", p.lower().count("jobtitle-link"), p.lower().count("pune")))
-        elif p and "jobs2web" in p: res.append(("successfactors", 0, p.lower().count("pune")))
-        p = r.get(f"https://{h}/search-jobs/Pune", raw=True, tries=1)
-        if p and "search-results" in p and "/job/" in p: res.append(("radancy", len(set(re.findall(r'/job/[^/"]+/[^/"]+/\d+/\d+', p))), p.lower().count("/job/pune")))
-        d = r.get(f"https://{h}/api/jobs?location=Pune%2C%20India&page=1&limit=20", tries=1)
-        if isinstance(d, dict) and "jobs" in d: res.append(("jibe", d.get("totalCount") or len(d["jobs"]), 0))
-        for path in ("global/en", "in/en", "us/en"):
-            p = r.get(f"https://{h}/{path}/search-results?keywords=Pune", raw=True, tries=1)
-            if p and "eagerLoadRefineSearch" in p:
-                m = re.search(r'"eagerLoadRefineSearch":\{"status":\d+,"hits":(\d+),"totalHits":(\d+)', p)
-                res.append((f"phenom {path}", int(m[2]) if m else -1, p.lower().count("pune"))); break
-        dom = ".".join(h.split(".")[-2:]) if not h.endswith(".co.in") else ".".join(h.split(".")[-3:])
-        for u in (f"https://{h}/api/apply/v2/jobs?domain={dom}&query=&location=Pune&num=10", f"https://{h}/api/pcsx/search?domain={dom}&query=&location=Pune&num=10"):
-            d = r.get(u, tries=1)
-            n = isinstance(d, dict) and (d.get("count") or (d.get("data") or {}).get("count"))
-            if n: res.append((f"eightfold {dom}", n, 0)); break
-        return h, res, code
-    except Exception as e:
-        return h, res, repr(e)[:80]
-with cf.ThreadPoolExecutor(40) as ex:
-    for h, res, code in ex.map(one, HOSTS):
-        print("PROBE", h, res or f"nothing ({code})", flush=True)
+        p = r.get(u, raw=True, tries=1)
+        code = r.last.code
+        if not p: return u, code
+        found = {}
+        for m in PAT.findall(p.replace("\\/", "/")): found[m[:110]] = found.get(m[:110], 0) + 1
+        return u, sorted(found, key=lambda k: -found[k])[:5], [w for w in WORDS if w in p], len(p)
+    except Exception as e: return u, repr(e)[:80]
+def unify(h):
+    out = []
+    for loc in ("en_US", "en_GB"):
+        c = dict(host=h, locale=loc)
+        d = r.get(f"https://{h}/services/recruiting/v1/jobs", dict(locale=loc, pageNumber=0, sortBy="date", keywords="", location="Pune", facetFilters={}, brand="", skills=[], categoryId=0, alertId="", rcmCandidateId=""), tries=1)
+        out.append((loc, r.last.code, json.dumps(d)[:600] if d else None))
+    return h, out
+S = open("probe.txt").read().split("\n")
+urls = [x for l in S if not l.startswith("SF ") for x in l.split()]
+sf = [x for l in S if l.startswith("SF ") for x in l[3:].split()]
+with cf.ThreadPoolExecutor(30) as ex:
+    for x in ex.map(unify, sf): print("PROBE SF", *x, flush=True)
+    for x in ex.map(one, urls): print("PROBE", *x, flush=True)
