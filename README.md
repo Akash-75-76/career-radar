@@ -20,59 +20,100 @@ Companies often post a job on their own career page and nowhere else. This repo 
 ## Open now
 
 <!-- jobs -->
-2026-12-26: 1660 career pages, 103,774 jobs read, 51 worth a look.
+2026-12-26: 1660 career pages, 99,796 jobs read, 92 worth a look.
 
-| Company | Role | Place | Posted |
-|---|---|---|---|
-| copeland | [Engineer I Software Development](https://copeland.wd5.myworkdayjobs.com/Copeland_External_Careers_Page/job/Pune-India/Engineer-I-Software-Development_JR110063) | Pune | 2026-11-04 |
-| Honeywell | [Software Engr I](https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Honeywell/job/164541) | Pune | 2026-12-24 |
-| Kaseya Careers | [Software Engineer I](https://www.kaseya.com/careers/jobs/id/6144274004/?gh_jid=6144274004) | Pune | 2026-08-14 |
-| TraceLink, Inc | [Cloud Engineer I](https://www.tracelink.com/about/culture-and-careers/jobs?gh_jid=5286608007) | Pune | 2026-12-11 |
-| Eaton | [Apprentice. IT. Infrastructure Admin Program](https://eaton.eightfold.ai/careers/job/687239705382) | Pune | 2026-12-03 |
-| Red Hat | [Apprentice - Associate Software Engineer](https://redhat.wd5.myworkdayjobs.com/jobs/job/Pune---Tower-6/Apprentice---Associate-Software-Engineer_R-061139) | Pune | 2026-12-15 |
-| ACI Worldwide | [DevOps Engineer](https://ebwg.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/19877) | Pune | 2026-09-23 |
-| Barclays | [Full Stack Engineer](https://search.jobs.barclays/job/pune/full-stack-engineer/13015/99719469536) | Pune | 2026-12-21 |
-| Barclays | [Software Engineer](https://search.jobs.barclays/job/pune/software-engineer/13015/98706404816) | Pune | 2026-12-23 |
-| Barclays | [Software Engineer - AI](https://search.jobs.barclays/job/pune/software-engineer-ai/13015/104715844528) | Pune | 2026-12-23 |
-| Barclays | [Software Engineer – AI](https://search.jobs.barclays/job/pune/software-engineer-ai/13015/103987288368) | Pune | 2026-12-22 |
-| Capco | [Full Stack Engineer](https://job-boards.greenhouse.io/capco/jobs/8432528) | Pune | 2026-12-01 |
-| Genpact | [Full stack Engineer 4A](https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-1st-floor-Nyati-tech-park-Pune/Full-stack-Engineer-4A_JR10041816) | Pune | 2026-12-18 |
-| ion | [Software Developer, 2027 Leadership Development Program, ION Group, India](https://jobs.lever.co/ion/6f66cbb4-c882-4234-b84e-68baea56e1ea) | Pune | 2026-09-30 |
-| momentivesoftware | [Software Engineer](https://ats.rippling.com/momentivesoftware/jobs/d291a4db-6ca2-4742-a668-4e59e33bc216) | Pune | not shown |
-| qualys | [Software Engineer](https://qualys.wd5.myworkdayjobs.com/Careers/job/Pune/Software-Engineer_R0005497) | Pune | 2026-12-24 |
-| Rubrik Job Board | [Software Engineer - IAM](https://www.rubrik.com/company/careers/departments/job.7956918?gh_jid=7956918) | Pune | 2026-08-31 |
-| secfix | [Backend Engineer – GTM Engineering (Fresh grad, India)](https://jobs.ashbyhq.com/secfix/583140f4-b26c-47b4-a9be-c7a88dc3c0f5) | Remote | 2026-11-06 |
-| luminegrp | [Software Engineer Intern](https://luminegrp.wd3.myworkdayjobs.com/TOMIA/job/Remote-Bengaluru-India/Software-Engineer-Intern_JR108244) | Remote | 2026-12-01 |
-| weekdayworks | [Software Engineer Intern](https://jobs.lever.co/weekdayworks/a86efff4-1c2e-43fc-8ecb-dc8f873db2f1) | Remote | 2026-08-19 |
-| Canonical | [Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu](https://job-boards.greenhouse.io/canonical/jobs/8456286) | Remote worldwide | 2026-12-18 |
-| OpenSesame | [Software Engineering Internship - Summer 2027](https://boards.greenhouse.io/opensesame/jobs/8418272?gh_jid=8418272) | Remote worldwide | 2026-11-25 |
-| Canonical | [Software Engineer - Secure Container Images](https://job-boards.greenhouse.io/canonical/jobs/8130859) | Remote worldwide | 2026-08-14 |
-| brandstory | [Junior Associate - Web Developer](https://brandstory.keka.com/careers/jobdetails/88871) | India | 2026-09-17 |
-| Halliburton | [Associate Software Engineer](https://jobs.halliburton.com/job/Bengaluru-Associate-Software-Engineer-KA-560103/1399651300/) | India | not shown |
-| pentair | [Graduate Engineer Trainee](https://pentair.wd5.myworkdayjobs.com/pentair_careers/job/Goa/Graduate-Engineer-Trainee_R24400) | India | 2026-11-10 |
-| truemeds | [Frontend SDE 1](https://truemeds.keka.com/careers/jobdetails/86316) | India | 2026-08-27 |
-| Microsoft | [Software Engineer Apprenticeship](https://apply.careers.microsoft.com/careers/job/1970393557022190) | India | 2026-11-23 |
-| mnrtechnologies | [Fullstack + AI Intern](https://mnrtechnologies.zohorecruit.in/jobs/Careers/189745000001430002) | India | 2026-12-04 |
-| Halliburton | [Backend Developer (K3S/K8S/Docker)](https://jobs.halliburton.com/job/Bengaluru-Backend-Developer-%28K3SK8SDocker%29-KA-560103/1397971800/) | India | not shown |
-| aiprise | [Software Engineer I (Bangalore, India)](https://jobs.ashbyhq.com/aiprise/3763c791-a387-4078-9ca4-00cbfbf9b1a6) | Bengaluru | 2026-08-24 |
-| aiprise | [Software Engineer I, Frontend (Bangalore, India)](https://jobs.ashbyhq.com/aiprise/4994f7fc-b974-420f-9823-32d6c493f5c2) | Bengaluru | 2026-11-11 |
-| Bayer | [Junior OT Infrastructure & Tools Engineer](https://bayer.wd103.myworkdayjobs.com/Bayer_External_Career_Site/job/Bangalore-India/Junior-OT-Infrastructure---Tools-Engineer_JR10003058) | Bengaluru | 2026-12-07 |
-| GE HealthCare | [Graduate Engineer Trainee](https://gehc.wd5.myworkdayjobs.com/GEHC_ExternalSite/job/Bengaluru/Graduate-Engineer-Trainee_R4050740-1) | Bengaluru | 2026-12-18 |
-| GE HealthCare | [Graduate Engineer Trainee](https://gehc.wd5.myworkdayjobs.com/GEHC_ExternalSite/job/IND19-01-Bengaluru-EPIP-122-Phase-II/Graduate-Engineer-Trainee_R4050762-1) | Bengaluru | 2026-12-16 |
-| GE HealthCare | [Graduate Engineer Trainee](https://gehc.wd5.myworkdayjobs.com/GEHC_ExternalSite/job/Bengaluru/Graduate-Engineer-Trainee_R4050957-1) | Bengaluru | not shown |
-| Goldman Sachs | [Asset & Wealth Management-AM Mosaic Technology-Bengaluru-Associate-Software Engineering](https://hdpc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LateralHiring/job/186504) | Bengaluru | 2026-10-30 |
-| Goldman Sachs | [GBM - Private Dept-Bengaluru-Associate-Software Engineering](https://hdpc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LateralHiring/job/191245) | Bengaluru | 2026-12-22 |
-| Goldman Sachs | [The Core Engineering - Associate-Software Engineering](https://hdpc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LateralHiring/job/179357) | Bengaluru | 2026-12-16 |
-| Goldman Sachs | [Wealth Management-Bengaluru-Associate-Software Engineering](https://hdpc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LateralHiring/job/189478) | Bengaluru | 2026-12-08 |
-| hevodata | [Associate SDE](https://jobs.lever.co/hevodata/4eccaf98-ba19-42ea-b040-e0976d4dadfe) | Bengaluru | 2026-11-18 |
-| hevodata | [SDE I](https://jobs.lever.co/hevodata/6cbbe304-e065-4711-bf3e-756795d2bc2a) | Bengaluru | 2026-07-27 |
-| Magna | [Junior Power Platform Developer](https://magna.wd3.myworkdayjobs.com/Magna/job/Bangalore-IN/Junior-Power-Platform-Developer_R00247574) | Bengaluru | 2026-12-11 |
-| Enterpret | [[Backend, Onsite] Software Engineering Intern](https://job-boards.greenhouse.io/enterpret/jobs/7847134003) | Bengaluru | 2026-08-10 |
-| Honeywell | [Intern (Bachelor's)](https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Honeywell/job/163545) | Bengaluru | 2026-12-17 |
-| Marvell University | [Software Engineer Intern - Master's Degree](https://marvell.wd1.myworkdayjobs.com/MarvellCareers2/job/Bangalore/Software-Engineer-Intern---Master-s-Degree_2603868) | Bengaluru | 2026-12-18 |
-| Rubrik Job Board | [Software Engineer (CPD) - Winter Intern](https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537) | Bengaluru | 2026-09-06 |
-| SambaNova | [Cloud Platform Engineer Intern (India)](https://sambanova.ai/sambanova-available-positions/?gh_jid=6271382004) | Bengaluru | 2026-12-04 |
-| shell | [Intern](https://shell.wd3.myworkdayjobs.com/proactive/job/Shell-Technology-Centre---Bangalore/Intern_R216858) | Bengaluru | 2026-12-21 |
-| thales | [Software Intern](https://thales.wd3.myworkdayjobs.com/careers/job/Bangalore/Software-Intern_R0347867) | Bengaluru | 2026-11-10 |
-| zebra | [Intern](https://zebra.wd501.myworkdayjobs.com/Zebra_careers/job/Bengaluru-India/Intern_JR104436) | Bengaluru | 2026-12-24 |
+| Company | Role | Place | Posted | 2027 batch |
+|---|---|---|---|---|
+| ion | [Software Developer, 2027 Leadership Development Program, ION Group, India](https://jobs.lever.co/ion/6f66cbb4-c882-4234-b84e-68baea56e1ea) | Pune | 2026-09-30 | named |
+| ACI Worldwide | [Assoc Software Engineer](https://ebwg.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20224) | Pune | 2026-12-07 |  |
+| copeland | [Engineer I Software Development](https://copeland.wd5.myworkdayjobs.com/Copeland_External_Careers_Page/job/Pune-India/Engineer-I-Software-Development_JR110063) | Pune | 2026-11-04 |  |
+| Honeywell | [Software Engr I](https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Honeywell/job/164541) | Pune | 2026-12-24 |  |
+| Kaseya Careers | [Software Engineer I](https://www.kaseya.com/careers/jobs/id/6144274004/?gh_jid=6144274004) | Pune | 2026-08-14 |  |
+| TraceLink, Inc | [Cloud Engineer I](https://www.tracelink.com/about/culture-and-careers/jobs?gh_jid=5286608007) | Pune | 2026-12-11 |  |
+| Eaton | [Apprentice. IT. Infrastructure Admin Program](https://eaton.eightfold.ai/careers/job/687239705382) | Pune | 2026-12-03 |  |
+| Red Hat | [Apprentice - Associate Software Engineer](https://redhat.wd5.myworkdayjobs.com/jobs/job/Pune---Tower-6/Apprentice---Associate-Software-Engineer_R-061139) | Pune | 2026-12-15 |  |
+| ACI Worldwide | [DevOps Engineer](https://ebwg.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/19877) | Pune | 2026-09-23 |  |
+| Avaya | [Software Consulting Engineer](https://careers.avaya.com/job/Pune-Software-Consulting-Engineer/1455015633/) | Pune | not shown |  |
+| Barclays | [Full Stack Engineer](https://search.jobs.barclays/job/pune/full-stack-engineer/13015/99719469536) | Pune | 2026-12-21 |  |
+| Barclays | [Software Engineer](https://search.jobs.barclays/job/pune/software-engineer/13015/98706404816) | Pune | 2026-12-23 |  |
+| Barclays | [Software Engineer - AI](https://search.jobs.barclays/job/pune/software-engineer-ai/13015/104715844528) | Pune | 2026-12-23 |  |
+| Barclays | [Software Engineer – AI](https://search.jobs.barclays/job/pune/software-engineer-ai/13015/103987288368) | Pune | 2026-12-22 |  |
+| Capco | [Full Stack Engineer](https://job-boards.greenhouse.io/capco/jobs/8432528) | Pune | 2026-12-01 |  |
+| Genpact | [Full stack Engineer 4A](https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-1st-floor-Nyati-tech-park-Pune/Full-stack-Engineer-4A_JR10041816) | Pune | 2026-12-18 |  |
+| momentivesoftware | [Software Engineer](https://ats.rippling.com/momentivesoftware/jobs/d291a4db-6ca2-4742-a668-4e59e33bc216) | Pune | not shown |  |
+| qualys | [Software Engineer](https://qualys.wd5.myworkdayjobs.com/Careers/job/Pune/Software-Engineer_R0005497) | Pune | 2026-12-24 |  |
+| Rubrik Job Board | [Software Engineer - IAM](https://www.rubrik.com/company/careers/departments/job.7956918?gh_jid=7956918) | Pune | 2026-08-31 |  |
+| SLB | [Back End Software Engineer](https://apply.slb.com/careers/job/563499734951112) | Pune | 2026-12-22 |  |
+| SLB | [Full Stack Software Engineer](https://apply.slb.com/careers/job/563499734951084) | Pune | 2026-12-22 |  |
+| SonicWall | [Platform Engineer- GCP and Kubernetes experience is a must](https://job-boards.greenhouse.io/sonicwall/jobs/8282577) | Pune | 2026-10-14 |  |
+| secfix | [Backend Engineer – GTM Engineering (Fresh grad, India)](https://jobs.ashbyhq.com/secfix/583140f4-b26c-47b4-a9be-c7a88dc3c0f5) | Remote | 2026-11-06 |  |
+| luminegrp | [Software Engineer Intern](https://luminegrp.wd3.myworkdayjobs.com/TOMIA/job/Remote-Bengaluru-India/Software-Engineer-Intern_JR108244) | Remote | 2026-12-01 |  |
+| weekdayworks | [Software Engineer Intern](https://jobs.lever.co/weekdayworks/a86efff4-1c2e-43fc-8ecb-dc8f873db2f1) | Remote | 2026-08-19 |  |
+| bjakcareer | [Backend Developer](https://jobs.ashbyhq.com/bjakcareer/91d1eff2-5941-4842-be80-568701debc16) | Remote | 2026-12-21 |  |
+| bjakcareer | [Full Stack Engineer](https://jobs.ashbyhq.com/bjakcareer/38dec656-2a11-42c6-b904-5f353d2c84e2) | Remote | 2026-12-21 |  |
+| StarTree | [Software Engineer, Data](https://job-boards.greenhouse.io/startree/jobs/6182426004) | Remote | 2026-12-02 |  |
+| Canonical | [Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu](https://job-boards.greenhouse.io/canonical/jobs/8456286) | Remote worldwide | 2026-12-18 | named |
+| OpenSesame | [Software Engineering Internship - Summer 2027](https://boards.greenhouse.io/opensesame/jobs/8418272?gh_jid=8418272) | Remote worldwide | 2026-11-25 | named |
+| Canonical | [Software Engineer - Secure Container Images](https://job-boards.greenhouse.io/canonical/jobs/8130859) | Remote worldwide | 2026-08-14 |  |
+| brandstory | [Junior Associate - Web Developer](https://brandstory.keka.com/careers/jobdetails/88871) | India | 2026-09-17 |  |
+| Halliburton | [Associate Software Engineer](https://jobs.halliburton.com/job/Bengaluru-Associate-Software-Engineer-KA-560103/1399651300/) | India | not shown |  |
+| pentair | [Graduate Engineer Trainee](https://pentair.wd5.myworkdayjobs.com/pentair_careers/job/Goa/Graduate-Engineer-Trainee_R24400) | India | 2026-11-10 |  |
+| truemeds | [Frontend SDE 1](https://truemeds.keka.com/careers/jobdetails/86316) | India | 2026-08-27 |  |
+| Microsoft | [Software Engineer Apprenticeship](https://apply.careers.microsoft.com/careers/job/1970393557022190) | India | 2026-11-23 |  |
+| mnrtechnologies | [Fullstack + AI Intern](https://mnrtechnologies.zohorecruit.in/jobs/Careers/189745000001430002) | India | 2026-12-04 |  |
+| ExxonMobil | [Software Developer - High Performance Computing](https://jobs.exxonmobil.com/ExxonMobil/job/Bangalore-Software-Developer-High-Performance-Computing-KA-560066/1389051000/) | India | not shown |  |
+| Halliburton | [Backend Developer (K3S/K8S/Docker)](https://jobs.halliburton.com/job/Bengaluru-Backend-Developer-%28K3SK8SDocker%29-KA-560103/1397971800/) | India | not shown |  |
+| netwrix-corporation | [DevOps Engineer - Netwrix DevOps Group](https://ats.rippling.com/netwrix-corporation/jobs/5d128e4b-ec00-4962-bfd6-bf3e1abd1a55) | India | not shown |  |
+| Orion Innovation | [Full Stack Engineer](https://www.orioninc.com/careers/job/?gh_jid=4735106006) | India | 2026-12-11 |  |
+| Marvell University | [Software Engineer Intern - Master's Degree](https://marvell.wd1.myworkdayjobs.com/MarvellCareers2/job/Bangalore/Software-Engineer-Intern---Master-s-Degree_2603868) | Bengaluru | 2026-12-18 | named |
+| Rubrik Job Board | [Software Engineer (CPD) - Winter Intern](https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537) | Bengaluru | 2026-09-06 | named |
+| aiprise | [Software Engineer I (Bangalore, India)](https://jobs.ashbyhq.com/aiprise/3763c791-a387-4078-9ca4-00cbfbf9b1a6) | Bengaluru | 2026-08-24 |  |
+| aiprise | [Software Engineer I, Frontend (Bangalore, India)](https://jobs.ashbyhq.com/aiprise/4994f7fc-b974-420f-9823-32d6c493f5c2) | Bengaluru | 2026-11-11 |  |
+| Bayer | [Junior OT Infrastructure & Tools Engineer](https://bayer.wd103.myworkdayjobs.com/Bayer_External_Career_Site/job/Bangalore-India/Junior-OT-Infrastructure---Tools-Engineer_JR10003058) | Bengaluru | 2026-12-07 |  |
+| GE HealthCare | [Graduate Engineer Trainee](https://gehc.wd5.myworkdayjobs.com/GEHC_ExternalSite/job/Bengaluru/Graduate-Engineer-Trainee_R4050740-1) | Bengaluru | 2026-12-18 |  |
+| GE HealthCare | [Graduate Engineer Trainee](https://gehc.wd5.myworkdayjobs.com/GEHC_ExternalSite/job/IND19-01-Bengaluru-EPIP-122-Phase-II/Graduate-Engineer-Trainee_R4050762-1) | Bengaluru | 2026-12-16 |  |
+| GE HealthCare | [Graduate Engineer Trainee](https://gehc.wd5.myworkdayjobs.com/GEHC_ExternalSite/job/Bengaluru/Graduate-Engineer-Trainee_R4050957-1) | Bengaluru | not shown |  |
+| Goldman Sachs | [Asset & Wealth Management-AM Mosaic Technology-Bengaluru-Associate-Software Engineering](https://hdpc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LateralHiring/job/186504) | Bengaluru | 2026-10-30 |  |
+| Goldman Sachs | [GBM - Private Dept-Bengaluru-Associate-Software Engineering](https://hdpc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LateralHiring/job/191245) | Bengaluru | 2026-12-22 |  |
+| Goldman Sachs | [The Core Engineering - Associate-Software Engineering](https://hdpc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LateralHiring/job/179357) | Bengaluru | 2026-12-16 |  |
+| Goldman Sachs | [Wealth Management-Bengaluru-Associate-Software Engineering](https://hdpc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LateralHiring/job/189478) | Bengaluru | 2026-12-08 |  |
+| hevodata | [Associate SDE](https://jobs.lever.co/hevodata/4eccaf98-ba19-42ea-b040-e0976d4dadfe) | Bengaluru | 2026-11-18 |  |
+| hevodata | [SDE I](https://jobs.lever.co/hevodata/6cbbe304-e065-4711-bf3e-756795d2bc2a) | Bengaluru | 2026-07-27 |  |
+| Infineon | [Junior Software Developer (Contract)](https://jobs.infineon.com/careers/job/563808971932857) | Bengaluru | 2026-10-30 |  |
+| Magna | [Junior Power Platform Developer](https://magna.wd3.myworkdayjobs.com/Magna/job/Bangalore-IN/Junior-Power-Platform-Developer_R00247574) | Bengaluru | 2026-12-11 |  |
+| Enterpret | [[Backend, Onsite] Software Engineering Intern](https://job-boards.greenhouse.io/enterpret/jobs/7847134003) | Bengaluru | 2026-08-10 |  |
+| Honeywell | [Intern (Bachelor's)](https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Honeywell/job/163545) | Bengaluru | 2026-12-17 |  |
+| SambaNova | [Cloud Platform Engineer Intern (India)](https://sambanova.ai/sambanova-available-positions/?gh_jid=6271382004) | Bengaluru | 2026-12-04 |  |
+| shell | [Intern](https://shell.wd3.myworkdayjobs.com/proactive/job/Shell-Technology-Centre---Bangalore/Intern_R216858) | Bengaluru | 2026-12-21 |  |
+| thales | [Software Intern](https://thales.wd3.myworkdayjobs.com/careers/job/Bangalore/Software-Intern_R0347867) | Bengaluru | 2026-11-10 |  |
+| zebra | [Intern](https://zebra.wd501.myworkdayjobs.com/Zebra_careers/job/Bengaluru-India/Intern_JR104436) | Bengaluru | 2026-12-24 |  |
+| Bosch Group | [Full Stack Developer _DC_.NET + Angular_7 to 8 yrs](https://jobs.smartrecruiters.com/BoschGroup/744000167124319) | Bengaluru | 2026-12-15 |  |
+| nexthopai | [Software Engineer](https://nexthopai.bamboohr.com/careers/28) | Bengaluru | not shown |  |
+| nomni | [Full-Stack Engineer](https://ats.rippling.com/nomni/jobs/a672ab9d-dec4-4d5b-89bd-63ccbd2c3cc8) | Bengaluru | not shown |  |
+| Oracle Recruiting fa-ewgu-saasfaprod1 | [Software Engineer - DevSecOps](https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/37463) | Bengaluru | 2026-12-21 |  |
+| Paypal | [Software Engineer](https://paypal.eightfold.ai/careers/job/274924248126) | Bengaluru | 2026-12-23 |  |
+| riskcovry | [Software Engineer](https://riskcovry.zohorecruit.in/jobs/Careers/56723000008163047) | Bengaluru | not shown |  |
+| Genpact | [Technical Associate, Cloud & Platform 5A](https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Unitech-Tower-8-SEZ-Unit-I-Noida/Technical-Associate--Cloud---Platform-5A_JR10041371-2) | 1401-G-India: Unitech | 2026-12-16 | named |
+| lji | [Product Engineer (2027 Grads.)](https://lji.bamboohr.com/careers/183) | Hyderabad | not shown | named |
+| centific | [Associate Software Engineer](https://centific.wd1.myworkdayjobs.com/centific_global/job/India-Office---Hyderabad/Associate-Software-Engineer_JR108807-1) | India Office - Hyderabad | 2026-12-24 |  |
+| copeland | [Associate Developer – Oracle Transportation Management (OTM)](https://copeland.wd5.myworkdayjobs.com/Copeland_External_Careers_Page/job/Mohali-India/Associate-Developer---Oracle-Transportation-Management--OTM-_JR118532) | Mohali | 2026-10-29 |  |
+| Goldman Sachs | [Asset & Wealth Management-AM Mosaic Technology-Hyderabad-Associate-Software Engineering](https://hdpc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LateralHiring/job/186503) | Hyderabad | 2026-11-02 |  |
+| mykaarma | [Software Developer I](https://ats.rippling.com/mykaarma/jobs/854ee9f5-885b-4c76-8e6f-0330a11cdc54) | NOIDA | not shown |  |
+| Rockwell Automation | [Trainee](https://rockwellautomation.wd1.myworkdayjobs.com/External_Rockwell_Automation/job/Chennai-India/Trainee_R26-8630-1) | Chennai | 2026-11-30 |  |
+| kaleris | [CloudOps Intern](https://kaleris.wd501.myworkdayjobs.com/kaleris_careers/job/Chennai/CloudOps-Intern_R-100650) | Chennai | 2026-09-21 |  |
+| kaleris | [Engineering Intern – Transport Analytics](https://kaleris.wd501.myworkdayjobs.com/kaleris_careers/job/Chennai/Engineering-Intern---Transport-Analytics_R-100656) | Chennai | 2026-09-28 |  |
+| lummustechnology | [Technical Internship](https://lummustechnology.wd501.myworkdayjobs.com/LummusTechnology/job/Gurgaon---India/Technical-Internship_JR100313) | Gurgaon - India | 2026-11-20 |  |
+| revvity | [Intern - Software Developer](https://revvity.wd103.myworkdayjobs.com/external/job/Mumbai/Intern---Software-Developer_JR-045916) | Mumbai | 2026-11-05 |  |
+| Amazon | [Software Development Engineer - Contractor, RoW SC Tech](https://www.amazon.jobs/en/jobs/10616535/software-development-engineer-contractor-row-sc-tech) | Gurugram | 2026-11-30 |  |
+| CRUX | [Full Stack Developer](https://jobs.smartrecruiters.com/CRUX1/744000163388419) | Chennai | 2026-11-24 |  |
+| Deliveroo  | [Software Engineer- (Market Accelerator)](https://job-boards.greenhouse.io/deliveroo/jobs/8456045) | Hyderabad | 2026-12-07 |  |
+| Genpact | [Frontend Engineer 4A](https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Stellar-STPI-Noida/Frontend-Engineer-4A_JR10036520-1) | 1401-G-India: Stellar | 2026-12-16 |  |
+| Genpact | [Full stack Engineer 4A](https://genpact.wd108.myworkdayjobs.com/External_Careers/job/1401-G-India-Floor-1-to-12-Hafeezpet-Phoenix-Hyderabad/Full-stack-Engineer-4A_JR10041835) | 1401-G-India: Floor 1 to 12 | 2026-12-18 |  |
+| KLA | [Software Engineer](https://kla.wd1.myworkdayjobs.com/Search/job/Chennai-India/Software-Engineer--C----Linux----Associate--Software-Development_2636502) | Chennai | 2026-11-25 |  |
+| KLA | [Software Engineer (Object Oriented / Java, C++, C# / System Integration)](https://kla.wd1.myworkdayjobs.com/Search/job/Chennai-India/Software-Engineer--Object-Oriented---Java--C----C----System-Integration-_2637738) | Chennai | 2026-12-14 |  |
+| NielsenIQ | [Software Engineer (Core Python, PLSQL)](https://jobs.smartrecruiters.com/NielsenIQ/744000164863204) | Chennai | 2026-12-02 |  |
+| Paypal | [Software Engineer](https://paypal.eightfold.ai/careers/job/274923957890) | Chennai | 2026-12-22 |  |
+| Paypal | [Software Engineer, Fullstack](https://paypal.eightfold.ai/careers/job/274923957912) | Chennai | 2026-12-17 |  |
+| sleepycat | [Full Stack Developer](https://sleepycat.zohorecruit.in/jobs/Careers/47187000000178354) | Mumbai | not shown |  |
+| weblineindia | [DevOps Engineer](https://weblineindia.zohorecruit.in/jobs/Careers/32350000049155017) | Ahmedabad | not shown |  |
 <!-- /jobs -->
