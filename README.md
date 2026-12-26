@@ -1,6 +1,6 @@
 # career-radar
 
-Companies often post a job on their own career page and nowhere else. This repo reads those pages every day and keeps a short list of early-career software and DevOps jobs in Pune, Bengaluru and remote, including US startups that hire anywhere.
+Companies often post a job on their own career page and nowhere else. This repo reads those pages every day and keeps a short list of early-career software and DevOps jobs in Pune, remote, Bengaluru and other Indian cities, including US startups that hire anywhere.
 
 **How it works**
 

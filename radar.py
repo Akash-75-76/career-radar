@@ -351,7 +351,7 @@ def workday(c):
                 break
             rows = (page(offset=offset, facet=facet) or {}).get("jobPostings") or []
         if total > len(seen) and "30+" not in (rows[-1].get("postedOn") or "" if rows else ""):      # a long list: ask for the early-career jobs and Pune by name as well
-            for words in ("intern", "graduate", "software engineer Pune"):
+            for words in ("intern", "graduate", "software engineer Pune", "software engineer"):
                 page(words, facet=facet)
     else:
         for words in ("Pune", "intern india", "software engineer india"):
@@ -376,7 +376,7 @@ def workday(c):
 
 def eightfold(c):
     out, ok = {}, False
-    for words, city in (("software engineer", "Pune, India"), ("intern", "India"), ("graduate", "India")):
+    for words, city in (("software engineer", "Pune, India"), ("software engineer", "India"), ("intern", "India"), ("graduate", "India")):
         q = urllib.parse.urlencode(dict(domain=c["domain"], query=words, location=city, start=0, num=50, sort_by="timestamp"))
         d = get(f"https://{c['host']}/api/apply/v2/jobs?{q}")
         rows = (d or {}).get("positions")
@@ -393,7 +393,7 @@ def eightfold(c):
                 url = f"https://{c['host']}{url}"
             out[j["id"]] = job(j.get("name"), "; ".join(j.get("locations") or [j.get("location") or ""]), url,
                                dt.datetime.fromtimestamp(when, dt.timezone.utc).date().isoformat() if when else "",
-                               j.get("job_description"))
+                               j.get("job_description"), page=url)      # some lists come without the job text, then the job's own page is read
     return list(out.values()) if ok else None
 
 
@@ -473,7 +473,7 @@ def successfactors(c):
 
 def radancy(c):
     out, ok = {}, False
-    for words in ("Pune", "software engineer Pune", "intern India", "graduate India"):
+    for words in ("Pune", "software engineer Pune", "intern India", "graduate India", "software engineer India"):
         page = get(f"https://{c['host']}/search-jobs/{urllib.parse.quote(words)}", raw=True)
         if not page or "search-results" not in page:
             continue
@@ -491,7 +491,7 @@ def radancy(c):
 
 def phenom(c):
     out, ok = {}, False
-    for words in ("Pune", "software engineer Pune", "intern India", "graduate engineer India"):
+    for words in ("Pune", "software engineer Pune", "intern India", "graduate engineer India", "software engineer India"):
         for start in (0, 10):
             page = get(f"https://{c['host']}/{c['path']}/search-results?keywords={urllib.parse.quote(words)}&from={start}&s=1", raw=True)
             at = page.find("phApp.ddo = ") if page else -1
@@ -646,7 +646,7 @@ def maybe(j):
                 and not (OLD.search(t) and "2027" not in t))
 
 
-RULES = "2"        # change this after changing the filters, so that every job is read again
+RULES = "3"        # change this after changing the filters, so that every job is read again
 
 
 def mark(url):
@@ -696,9 +696,11 @@ def judge_fully(j):
     if level == "fresher" and need is not None and need >= 2 and not fresh:
         return None
     if level == "open level" and not (fresh or need == 0):
-        # Pune comes first for him: also keep jobs there that ask for 1 year or do not name any number
-        if not (where == "Pune" and (need is None or need <= 1)):
+        # an ordinary title: keep it when it asks for 1 year at most, or does not name any number
+        if where == "Remote worldwide" or (need is not None and need > 1):
             return None
+        if where != "Pune" and j["posted"] and j["posted"] < (TODAY - dt.timedelta(days=30)).isoformat():
+            return None                          # outside Pune only the newer ones
     if where == "Remote worldwide" and OTHER_COUNTRY.search(text):
         return None
     top = j.get("top")
@@ -887,8 +889,8 @@ def readme(jobs, pages, total):
     rows = ["| Company | Role | Place | Posted |", "|---|---|---|---|"]
     clean = lambda s: s.replace("|", "/")
     for j in jobs:
-        if j["area"] != "Other city":
-            rows.append(f"| {clean(j['company'])} | [{clean(j['title'])}]({j['url']}) | {j['area']} | {j['posted'] or 'not shown'} |")
+        area = j["place"].split(";")[0].split(",")[0] if j["area"] == "Other city" else j["area"]
+        rows.append(f"| {clean(j['company'])} | [{clean(j['title'])}]({j['url']}) | {clean(area)} | {j['posted'] or 'not shown'} |")
     block = f"<!-- jobs -->\n{TODAY.isoformat()}: {pages} career pages, {total:,} jobs read, {len(rows) - 2} worth a look.\n\n" + "\n".join(rows) + "\n<!-- /jobs -->"
     path.write_text(re.sub(r"<!-- jobs -->.*<!-- /jobs -->", lambda _: block, text, flags=re.S))
 
