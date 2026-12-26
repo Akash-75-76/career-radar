@@ -351,7 +351,7 @@ def workday(c):
                 break
             rows = (page(offset=offset, facet=facet) or {}).get("jobPostings") or []
         if total > len(seen) and "30+" not in (rows[-1].get("postedOn") or "" if rows else ""):      # a long list: ask for the early-career jobs and Pune by name as well
-            for words in ("intern", "graduate", "2027", "software engineer Pune", "software engineer"):
+            for words in ("intern", "graduate", "2027", "software engineer Pune", "software engineer", "full stack", "frontend", "backend"):
                 page(words, facet=facet)
     else:
         for words in ("Pune", "intern india", "software engineer india"):
@@ -376,7 +376,7 @@ def workday(c):
 
 def eightfold(c):
     out, ok = {}, False
-    for words, city in (("software engineer", "Pune, India"), ("software engineer", "India"), ("intern", "India"), ("graduate", "India")):
+    for words, city in (("software engineer", "Pune, India"), ("software engineer", "India"), ("full stack developer", "India"), ("frontend developer", "India"), ("backend developer", "India"), ("intern", "India"), ("graduate", "India")):
         q = urllib.parse.urlencode(dict(domain=c["domain"], query=words, location=city, start=0, num=50, sort_by="timestamp"))
         d = get(f"https://{c['host']}/api/apply/v2/jobs?{q}")
         rows = (d or {}).get("positions")
@@ -399,7 +399,7 @@ def eightfold(c):
 
 def oracle(c):
     out, ok = {}, False
-    for words in ("intern", "software engineer", "graduate", "software engineer Pune", "associate software engineer", "developer Pune", "2027"):
+    for words in ("intern", "software engineer", "graduate", "software engineer Pune", "associate software engineer", "developer Pune", "full stack", "frontend", "backend", "2027"):
         finder = f"findReqs;siteNumber={c['site']},keyword={urllib.parse.quote(words)},location=India,limit=50,sortBy=POSTING_DATES_DESC"
         d = get(f"https://{c['host']}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder={finder}", cookies=True)
         if not d or not d.get("items"):
@@ -431,7 +431,7 @@ def any_date(text, day_first=False):
     return text[:10] if re.match(r"20\d\d-\d\d-\d\d", text) else ""
 
 
-SEARCHES = (("", "Pune"), ("intern", "India"), ("graduate", "India"), ("software engineer", "India"))
+SEARCHES = (("", "Pune"), ("intern", "India"), ("graduate", "India"), ("software engineer", "India"), ("full stack", "India"), ("frontend", "India"), ("backend", "India"))
 
 
 def successfactors(c):
@@ -473,7 +473,7 @@ def successfactors(c):
 
 def radancy(c):
     out, ok = {}, False
-    for words in ("Pune", "software engineer Pune", "intern India", "graduate India", "software engineer India"):
+    for words in ("Pune", "software engineer Pune", "intern India", "graduate India", "software engineer India", "full stack developer India", "frontend developer India", "backend developer India"):
         page = get(f"https://{c['host']}/search-jobs/{urllib.parse.quote(words)}", raw=True)
         if not page or "search-results" not in page:
             continue
@@ -491,7 +491,7 @@ def radancy(c):
 
 def phenom(c):
     out, ok = {}, False
-    for words in ("Pune", "software engineer Pune", "intern India", "graduate engineer India", "software engineer India"):
+    for words in ("Pune", "software engineer Pune", "intern India", "graduate engineer India", "software engineer India", "full stack developer India", "frontend developer India", "backend developer India"):
         for start in (0, 10):
             page = get(f"https://{c['host']}/{c['path']}/search-results?keywords={urllib.parse.quote(words)}&from={start}&s=1", raw=True)
             at = page.find("phApp.ddo = ") if page else -1
