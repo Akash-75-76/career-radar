@@ -5,10 +5,10 @@
   "title": "Engineer I Software Development",
   "level": "fresher",
   "area": "Pune",
-  "place": "Pune, India Pune India, India",
-  "posted": "",
+  "place": "Pune, India; United States of America",
+  "posted": "2026-11-04",
   "pay": "",
-  "years": null,
+  "years": 4,
   "mentions_2027": false,
   "url": "https://copeland.wd5.myworkdayjobs.com/Copeland_External_Careers_Page/job/Pune-India/Engineer-I-Software-Development_JR110063",
   "first_seen": "2026-12-25"
@@ -238,20 +238,6 @@
   "first_seen": "2026-12-25"
  },
  {
-  "company": "sandvik",
-  "page": "sandvik (workday)",
-  "title": "Software Developer (CAD/CAM)",
-  "level": "open level",
-  "area": "Pune",
-  "place": "India, Pune India Pune, India",
-  "posted": "",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://sandvik.wd3.myworkdayjobs.com/sandvik-jobs/job/India-Pune/Software-Developer--CAD-CAM-_R0096154-1",
-  "first_seen": "2026-12-25"
- },
- {
   "company": "secfix",
   "page": "secfix (ashby)",
   "title": "Backend Engineer – GTM Engineering (Fresh grad, India)",
@@ -462,6 +448,20 @@
   "first_seen": "2026-12-24"
  },
  {
+  "company": "Bayer",
+  "page": "Bayer (workday)",
+  "title": "Junior OT Infrastructure & Tools Engineer",
+  "level": "fresher",
+  "area": "Bengaluru",
+  "place": "Bangalore, India; India",
+  "posted": "2026-12-07",
+  "pay": "",
+  "years": 0,
+  "mentions_2027": false,
+  "url": "https://bayer.wd103.myworkdayjobs.com/Bayer_External_Career_Site/job/Bangalore-India/Junior-OT-Infrastructure---Tools-Engineer_JR10003058",
+  "first_seen": "2026-12-26"
+ },
+ {
   "company": "GE HealthCare",
   "page": "GE HealthCare (workday)",
   "title": "Graduate Engineer Trainee",
@@ -481,13 +481,27 @@
   "title": "Graduate Engineer Trainee",
   "level": "fresher",
   "area": "Bengaluru",
-  "place": "IND19-01-Bengaluru-EPIP 122 (Phase II) IND19 01 Bengaluru EPIP 122 Phase II, India",
-  "posted": "",
+  "place": "IND19-01-Bengaluru-EPIP 122 (Phase II); India",
+  "posted": "2026-12-16",
   "pay": "",
   "years": null,
   "mentions_2027": false,
   "url": "https://gehc.wd5.myworkdayjobs.com/GEHC_ExternalSite/job/IND19-01-Bengaluru-EPIP-122-Phase-II/Graduate-Engineer-Trainee_R4050762-1",
   "first_seen": "2026-12-25"
+ },
+ {
+  "company": "GE HealthCare",
+  "page": "GE HealthCare (workday)",
+  "title": "Graduate Engineer Trainee",
+  "level": "fresher",
+  "area": "Bengaluru",
+  "place": "Bengaluru Bengaluru, India",
+  "posted": "",
+  "pay": "",
+  "years": null,
+  "mentions_2027": false,
+  "url": "https://gehc.wd5.myworkdayjobs.com/GEHC_ExternalSite/job/Bengaluru/Graduate-Engineer-Trainee_R4050957-1",
+  "first_seen": "2026-12-26"
  },
  {
   "company": "Goldman Sachs",
@@ -574,6 +588,20 @@
   "first_seen": "2026-12-24"
  },
  {
+  "company": "Magna",
+  "page": "Magna (workday)",
+  "title": "Junior Power Platform Developer",
+  "level": "fresher",
+  "area": "Bengaluru",
+  "place": "Bangalore, IN; India",
+  "posted": "2026-12-11",
+  "pay": "",
+  "years": null,
+  "mentions_2027": false,
+  "url": "https://magna.wd3.myworkdayjobs.com/Magna/job/Bangalore-IN/Junior-Power-Platform-Developer_R00247574",
+  "first_seen": "2026-12-26"
+ },
+ {
   "company": "Enterpret",
   "page": "enterpret (greenhouse)",
   "title": "[Backend, Onsite] Software Engineering Intern",
@@ -649,8 +677,8 @@
   "title": "Intern",
   "level": "internship",
   "area": "Bengaluru",
-  "place": "Shell Technology Centre - Bangalore Shell Technology Centre   Bangalore, India",
-  "posted": "",
+  "place": "Shell Technology Centre - Bangalore; India",
+  "posted": "2026-12-21",
   "pay": "",
   "years": null,
   "mentions_2027": false,
