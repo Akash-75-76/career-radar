@@ -2,7 +2,7 @@ name: Find new career pages
 
 on:
   schedule:
-    - cron: "37 19 * * 6"      # Sunday 1:07 AM in India, once a week
+    - cron: "37 19 * * *"      # 1:07 AM in India, every day
   workflow_dispatch:
 
 permissions:
@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v5
       - name: Find career pages
         env:
-          PARTS: "2"           # half of the long list each week
+          PARTS: "4"           # a quarter of the long list each day
           MINUTES: "110"
         run: python3 radar.py discover
       - name: Save the company list

@@ -1,7 +1,7 @@
 """Career Radar: reads company career pages every day and keeps only the
 early-career software and DevOps jobs that are worth a look.
 
-  python radar.py discover   find which hiring system each company in candidates.txt uses (once a week)
+  python radar.py discover   find which hiring system each company in candidates.txt uses (a quarter of the list each day)
   python radar.py scan       read every known career page and write data/
 """
 import concurrent.futures as cf
@@ -351,7 +351,7 @@ def workday(c):
                 break
             rows = (page(offset=offset, facet=facet) or {}).get("jobPostings") or []
         if total > len(seen) and "30+" not in (rows[-1].get("postedOn") or "" if rows else ""):      # a long list: ask for the early-career jobs and Pune by name as well
-            for words in ("intern", "graduate", "software engineer Pune", "software engineer"):
+            for words in ("intern", "graduate", "2027", "software engineer Pune", "software engineer"):
                 page(words, facet=facet)
     else:
         for words in ("Pune", "intern india", "software engineer india"):
@@ -399,7 +399,7 @@ def eightfold(c):
 
 def oracle(c):
     out, ok = {}, False
-    for words in ("intern", "software engineer", "graduate", "software engineer Pune"):
+    for words in ("intern", "software engineer", "graduate", "software engineer Pune", "associate software engineer", "developer Pune", "2027"):
         finder = f"findReqs;siteNumber={c['site']},keyword={urllib.parse.quote(words)},location=India,limit=50,sortBy=POSTING_DATES_DESC"
         d = get(f"https://{c['host']}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder={finder}", cookies=True)
         if not d or not d.get("items"):
@@ -580,12 +580,13 @@ REMOTE = re.compile(r"remote|work from home|anywhere", re.I)
 CITY = re.compile(r"mumbai|chennai|hyderabad|delhi|gurgaon|gurugram|noida|kolkata|ahmedabad|kochi|jaipur|coimbatore|indore|trivandrum|thiruvananthapuram|chandigarh|mohali|nagpur|vadodara", re.I)
 
 INTERN = re.compile(r"\bintern(ship|s)?\b|\bco-?op\b|\bapprentice", re.I)
-ENTRY = re.compile(r"\bfresher|new ?grad|\bgrads?\b|graduate|university|campus|early career|entry[ -]level|junior|\bjr\b|\btrainee|"
+ENTRY = re.compile(r"\b2027\b|off[- ]?campus|\bassoc\b[. ]+(software|developer|engineer|devops|cloud|full|back|front)|\bfresher|new ?grad|\bgrads?\b|graduate|university|campus|early career|entry[ -]level|junior|\bjr\b|\btrainee|"
                    r"\bsde[ -]*(1|i)\b|(engineer|engr|developer|programmer)[ ,-]*(1|i)\b|associate[ ,-]+(software|developer|engineer|devops|cloud|full|back|front|sde|member of technical)|"
                    r"software (engineer|developer)[ ,-]*associate|member of technical staff[ ,-]*(1|i)\b", re.I)
 SENIOR = re.compile(r"senior|\bsr\b|\blead\b|principal|\bstaff\b|manager|director|architect|head of|\bvp\b|(engineer|engr|developer|sde)[ ,-]*(2|3|4|ii|iii|iv)\b|experienced|specialist|\bL[2-9]\b", re.I)
 PLAIN = re.compile(r"^(software (development )?(engineer|engr)|software developer|sde|backend (engineer|developer)|back[- ]end engineer|frontend (engineer|developer)|front[- ]end engineer|"
                    r"full[- ]?stack (engineer|developer)|devops engineer|cloud engineer|web developer|member of technical staff)\b", re.I)
+WIDE = re.compile(r"\b(software|full[- ]?stack|back[- ]?end|front[- ]?end|web|java|python|react(js)?|node(\.?js)?|javascript|typescript|mern|application|product|platform|cloud|devops)\b[\w ./&()-]{0,25}\b(engineer|engr|developer|programmer)\b", re.I)
 ROLE = re.compile(r"software|developer|\bsde\b|\bswe\b|full[ -]?stack|back[ -]?end|front[ -]?end|\bweb\b|devops|cloud|site reliability|\bsre\b|platform engineer|"
                   r"infrastructure|programmer|engineering intern|intern[ ,-]*engineering|member of technical|\bmern\b|react|node|technology (intern|graduate|analyst)|tech(nical)? intern|"
                   r"^(engineer|engineering|it|technology)?[ -]*(intern(ship)?|graduate|trainee)( program(me)?)?( 2027)?$|product engineer|^intern \(bachelor|engineer(ing)? (intern|trainee|graduate)|intern[ ,(-]+(engineer|r&d)", re.I)
@@ -615,7 +616,7 @@ def title_level(j):
         return "internship"
     if ENTRY.search(t):
         return "fresher"
-    if PLAIN.search(t):
+    if PLAIN.search(t) or WIDE.search(t):        # WIDE: "Full Stack Software Engineer", "Java Developer", "Product Engineer"
         return "open level"
     return None
 
@@ -646,7 +647,7 @@ def maybe(j):
                 and not (OLD.search(t) and "2027" not in t))
 
 
-RULES = "3"        # change this after changing the filters, so that every job is read again
+RULES = "4"        # change this after changing the filters, so that every job is read again
 
 
 def mark(url):
@@ -693,7 +694,7 @@ def judge_fully(j):
     years = [int(y) for y in YEARS.findall(text) if int(y) < 20]
     need = j.get("need") if j.get("need") is not None else min(years) if years else None
     fresh = bool(FRESH.search(text))
-    if level == "fresher" and need is not None and need >= 2 and not fresh:
+    if level == "fresher" and need is not None and need >= 2 and not fresh and "2027" not in j["title"]:
         return None
     if level == "open level" and not (fresh or need == 0):
         # an ordinary title: keep it when it asks for 1 year at most, or does not name any number
@@ -701,6 +702,8 @@ def judge_fully(j):
             return None
         if where != "Pune" and j["posted"] and j["posted"] < (TODAY - dt.timedelta(days=30)).isoformat():
             return None                          # outside Pune only the newer ones
+        if need is None and not PLAIN.search(j["title"]) and where != "Pune":
+            return None                          # a wider title needs a clear sign that early-career people can apply
     if where == "Remote worldwide" and OTHER_COUNTRY.search(text):
         return None
     top = j.get("top")
@@ -750,9 +753,9 @@ def discover():
     for c in load("companies/big.json", []):
         if c["system"] == "workday":
             todo.add(("workday", "|".join([*c["host"].split(".")[:2], c["site"]])))
-    parts = int(os.environ.get("PARTS", 1))       # with 2 parts, half of the list is tried each week
-    week = TODAY.toordinal() // 7 % parts
-    todo = [t for t in todo if zlib.crc32("|".join(t).encode()) % parts == week]
+    parts = int(os.environ.get("PARTS", 1))       # with 4 parts, a quarter of the list is tried each day
+    turn = TODAY.toordinal() % parts
+    todo = [t for t in todo if zlib.crc32("|".join(t).encode()) % parts == turn]
     random.shuffle(todo)
     stop_at = time.monotonic() + 60 * float(os.environ.get("MINUTES", 25))
     skipped = []
@@ -813,7 +816,7 @@ def scan():
     begun = time.monotonic()
     found, unread, total = {}, [], 0
 
-    stop_at = time.monotonic() + 60 * float(os.environ.get("MINUTES", 100))
+    stop_at = time.monotonic() + 60 * float(os.environ.get("MINUTES", 200))
 
     def run(t):
         if time.monotonic() > stop_at:
@@ -869,7 +872,7 @@ def scan():
         seen_jobs.setdefault((re.sub(r"[^a-z]", "", j["company"].lower())[:8], j["title"].lower(), j["place"]), (u, j))
     found = dict(seen_jobs.values())
     order = {"Pune": 0, "Remote": 1, "Remote worldwide": 2, "India": 3, "Bengaluru": 4, "Other city": 5}
-    jobs = sorted(found.values(), key=lambda j: (order[j["area"]], j["level"], j["company"].lower(), j["title"]))
+    jobs = sorted(found.values(), key=lambda j: (order[j["area"]], not j["mentions_2027"], j["level"], j["company"].lower(), j["title"]))
     cut = (TODAY - dt.timedelta(days=2)).isoformat()
     new = [j for j in jobs if j["first_seen"] >= cut and (not first_run or not j["posted"] or j["posted"] >= (TODAY - dt.timedelta(days=30)).isoformat())]
     print("trouble:", sorted(trouble.items(), key=lambda x: -x[1])[:40])
@@ -886,11 +889,11 @@ def scan():
 def readme(jobs, pages, total):
     path = ROOT / "README.md"
     text = path.read_text()
-    rows = ["| Company | Role | Place | Posted |", "|---|---|---|---|"]
+    rows = ["| Company | Role | Place | Posted | 2027 batch |", "|---|---|---|---|---|"]
     clean = lambda s: s.replace("|", "/")
     for j in jobs:
         area = j["place"].split(";")[0].split(",")[0] if j["area"] == "Other city" else j["area"]
-        rows.append(f"| {clean(j['company'])} | [{clean(j['title'])}]({j['url']}) | {clean(area)} | {j['posted'] or 'not shown'} |")
+        rows.append(f"| {clean(j['company'])} | [{clean(j['title'])}]({j['url']}) | {clean(area)} | {j['posted'] or 'not shown'} | {'named' if j['mentions_2027'] else ''} |")
     block = f"<!-- jobs -->\n{TODAY.isoformat()}: {pages} career pages, {total:,} jobs read, {len(rows) - 2} worth a look.\n\n" + "\n".join(rows) + "\n<!-- /jobs -->"
     path.write_text(re.sub(r"<!-- jobs -->.*<!-- /jobs -->", lambda _: block, text, flags=re.S))
 

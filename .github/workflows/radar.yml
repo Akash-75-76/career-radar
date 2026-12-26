@@ -22,7 +22,7 @@ concurrency:
 jobs:
   read:
     runs-on: ubuntu-latest
-    timeout-minutes: 170
+    timeout-minutes: 280
     steps:
       - uses: actions/checkout@v5
         with:
