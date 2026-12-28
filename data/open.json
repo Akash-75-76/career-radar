@@ -14,6 +14,20 @@
   "first_seen": "2026-12-25"
  },
  {
+  "company": "mindtickle",
+  "page": "mindtickle (lever)",
+  "title": "Software Development Engineer -Intern",
+  "level": "internship",
+  "area": "Pune",
+  "place": "Pune, Maharashtra; India",
+  "posted": "2026-12-20",
+  "pay": "",
+  "years": null,
+  "mentions_2027": true,
+  "url": "https://jobs.lever.co/mindtickle/6a259094-d468-4a1c-8102-f62dba03adfb",
+  "first_seen": "2026-12-28"
+ },
+ {
   "company": "ACI Worldwide",
   "page": "ACI Worldwide (oracle)",
   "title": "Assoc Software Engineer",
@@ -156,20 +170,6 @@
  {
   "company": "Barclays",
   "page": "Barclays (radancy)",
-  "title": "Full Stack Engineer",
-  "level": "open level",
-  "area": "Pune",
-  "place": "Pune, India",
-  "posted": "2026-12-21",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://search.jobs.barclays/job/pune/full-stack-engineer/13015/99719469536",
-  "first_seen": "2026-12-25"
- },
- {
-  "company": "Barclays",
-  "page": "Barclays (radancy)",
   "title": "Software Engineer",
   "level": "open level",
   "area": "Pune",
@@ -192,8 +192,8 @@
   "pay": "",
   "years": null,
   "mentions_2027": false,
-  "url": "https://search.jobs.barclays/job/pune/software-engineer-ai/13015/104715844528",
-  "first_seen": "2026-12-25"
+  "url": "https://search.jobs.barclays/job/pune/software-engineer-ai/13015/104960928512",
+  "first_seen": "2026-12-28"
  },
  {
   "company": "Barclays",
@@ -266,15 +266,29 @@
   "first_seen": "2026-12-27"
  },
  {
+  "company": "pitneybowes",
+  "page": "pitneybowes (workday)",
+  "title": "Advisory Software Engineer",
+  "level": "open level",
+  "area": "Pune",
+  "place": "IN Pune IN Pune, India",
+  "posted": "",
+  "pay": "",
+  "years": null,
+  "mentions_2027": false,
+  "url": "https://pitneybowes.wd1.myworkdayjobs.com/PBCareers/job/IN-Pune/Advisory-Software-Engineer_R22857",
+  "first_seen": "2026-12-28"
+ },
+ {
   "company": "qualys",
   "page": "qualys (workday)",
   "title": "Software Engineer",
   "level": "open level",
   "area": "Pune",
-  "place": "Pune; India",
-  "posted": "2026-12-24",
+  "place": "Pune Pune, India",
+  "posted": "",
   "pay": "",
-  "years": 1,
+  "years": null,
   "mentions_2027": false,
   "url": "https://qualys.wd5.myworkdayjobs.com/Careers/job/Pune/Software-Engineer_R0005497",
   "first_seen": "2026-12-25"
@@ -334,34 +348,6 @@
   "mentions_2027": false,
   "url": "https://job-boards.greenhouse.io/sonicwall/jobs/8282577",
   "first_seen": "2026-12-26"
- },
- {
-  "company": "vanderlande",
-  "page": "vanderlande (workday)",
-  "title": "Software Engineer – OT Siemens Applications",
-  "level": "open level",
-  "area": "Pune",
-  "place": "Pune, India Pune India, India",
-  "posted": "",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://vanderlande.wd3.myworkdayjobs.com/careers/job/Pune-India/Software-Engineer---OT-Siemens-Applications_JR38872",
-  "first_seen": "2026-12-27"
- },
- {
-  "company": "wk",
-  "page": "wk (workday)",
-  "title": "Product Software Engineer",
-  "level": "open level",
-  "area": "Pune",
-  "place": "IND-Pune-Smartworks IND Pune Smartworks, India",
-  "posted": "",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://wk.wd3.myworkdayjobs.com/External/job/IND-Pune-Smartworks/Product-Software-Engineer_R0059121",
-  "first_seen": "2026-12-27"
  },
  {
   "company": "secfix",
@@ -474,6 +460,20 @@
   "mentions_2027": true,
   "url": "https://boards.greenhouse.io/opensesame/jobs/8418272?gh_jid=8418272",
   "first_seen": "2026-12-24"
+ },
+ {
+  "company": "consensys",
+  "page": "consensys (ashby)",
+  "title": "DevOps Grad",
+  "level": "fresher",
+  "area": "Remote worldwide",
+  "place": "APAC",
+  "posted": "2026-10-08",
+  "pay": "",
+  "years": null,
+  "mentions_2027": false,
+  "url": "https://jobs.ashbyhq.com/consensys/8277b0f7-ead4-4d51-82a8-135c21d336ae",
+  "first_seen": "2026-12-28"
  },
  {
   "company": "New Era Technology",
@@ -616,20 +616,6 @@
   "first_seen": "2026-12-25"
  },
  {
-  "company": "Halliburton",
-  "page": "Halliburton (successfactors)",
-  "title": "Full-Stack Developer - Agile Asset Management",
-  "level": "open level",
-  "area": "India",
-  "place": "India, India",
-  "posted": "",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://jobs.halliburton.com/job/Oslo-Full-Stack-Developer-Agile-Asset-Management-11-0167/1435232500/",
-  "first_seen": "2026-12-27"
- },
- {
   "company": "netwrix-corporation",
   "page": "netwrix-corporation (rippling)",
   "title": "DevOps Engineer - Netwrix DevOps Group",
@@ -733,13 +719,27 @@
   "title": "Junior OT Infrastructure & Tools Engineer",
   "level": "fresher",
   "area": "Bengaluru",
-  "place": "Bangalore, India Bangalore India, India",
-  "posted": "",
+  "place": "Bangalore, India; India",
+  "posted": "2026-12-07",
   "pay": "",
-  "years": null,
+  "years": 0,
   "mentions_2027": false,
   "url": "https://bayer.wd103.myworkdayjobs.com/Bayer_External_Career_Site/job/Bangalore-India/Junior-OT-Infrastructure---Tools-Engineer_JR10003058",
   "first_seen": "2026-12-26"
+ },
+ {
+  "company": "bolt",
+  "page": "bolt (keka)",
+  "title": "Graduate Engineer Trainee",
+  "level": "fresher",
+  "area": "Bengaluru",
+  "place": "Bengaluru, India",
+  "posted": "2026-12-27",
+  "pay": "",
+  "years": 0,
+  "mentions_2027": false,
+  "url": "https://bolt.keka.com/careers/jobdetails/175371",
+  "first_seen": "2026-12-28"
  },
  {
   "company": "GE HealthCare",
@@ -882,6 +882,20 @@
   "first_seen": "2026-12-26"
  },
  {
+  "company": "21kschool",
+  "page": "21kschool (keka)",
+  "title": "Software Developer Intern",
+  "level": "internship",
+  "area": "Bengaluru",
+  "place": "Bengaluru, India",
+  "posted": "2026-11-24",
+  "pay": "",
+  "years": 0,
+  "mentions_2027": false,
+  "url": "https://21kschool.keka.com/careers/jobdetails/96794",
+  "first_seen": "2026-12-28"
+ },
+ {
   "company": "curriculumassociates",
   "page": "curriculumassociates (workday)",
   "title": "Intern (Software Engineer)",
@@ -938,20 +952,6 @@
   "first_seen": "2026-12-24"
  },
  {
-  "company": "Oracle Recruiting hczw",
-  "page": "Oracle Recruiting hczw (oracle)",
-  "title": "Intern",
-  "level": "internship",
-  "area": "Bengaluru",
-  "place": "Bangalore, Karnataka, India",
-  "posted": "2026-12-26",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://hczw.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/17882",
-  "first_seen": "2026-12-27"
- },
- {
   "company": "sabre",
   "page": "sabre (workday)",
   "title": "Intern",
@@ -976,8 +976,8 @@
   "pay": "",
   "years": null,
   "mentions_2027": false,
-  "url": "https://sabre.wd1.myworkdayjobs.com/confidential/job/Bengaluru-Karnataka-India/Intern_JR109042",
-  "first_seen": "2026-12-27"
+  "url": "https://sabre.wd1.myworkdayjobs.com/confidential/job/Bengaluru-Karnataka-India/Intern_JR109044",
+  "first_seen": "2026-12-28"
  },
  {
   "company": "SambaNova",
@@ -1005,20 +1005,6 @@
   "years": null,
   "mentions_2027": false,
   "url": "https://shell.wd3.myworkdayjobs.com/proactive/job/Shell-Technology-Centre---Bangalore/Intern_R216858",
-  "first_seen": "2026-12-25"
- },
- {
-  "company": "thales",
-  "page": "thales (workday)",
-  "title": "Software Intern",
-  "level": "internship",
-  "area": "Bengaluru",
-  "place": "Bangalore; India",
-  "posted": "2026-11-10",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://thales.wd3.myworkdayjobs.com/careers/job/Bangalore/Software-Intern_R0347867",
   "first_seen": "2026-12-25"
  },
  {
@@ -1204,6 +1190,20 @@
   "first_seen": "2026-12-27"
  },
  {
+  "company": "fox",
+  "page": "fox (workday)",
+  "title": "Software Development Engineer, Backend ( Search )",
+  "level": "open level",
+  "area": "Bengaluru",
+  "place": "IND-KA-Bengaluru; India",
+  "posted": "2026-12-09",
+  "pay": "",
+  "years": 1,
+  "mentions_2027": false,
+  "url": "https://fox.wd1.myworkdayjobs.com/domestic/job/IND-KA-Bengaluru/Software-Development-Engineer--Backend---Golang--_R50034188",
+  "first_seen": "2026-12-28"
+ },
+ {
   "company": "fractal",
   "page": "fractal (workday)",
   "title": "Full Stack Developer",
@@ -1218,32 +1218,18 @@
   "first_seen": "2026-12-27"
  },
  {
-  "company": "GE Aerospace",
-  "page": "GE Aerospace (workday)",
-  "title": "Software Engineer",
+  "company": "JFrog",
+  "page": "jfrog (greenhouse)",
+  "title": "Software Engineer (Java/Go)",
   "level": "open level",
   "area": "Bengaluru",
-  "place": "Bengaluru Bengaluru, India",
-  "posted": "",
+  "place": "Bangalore",
+  "posted": "2026-12-27",
   "pay": "",
   "years": null,
   "mentions_2027": false,
-  "url": "https://geaerospace.wd5.myworkdayjobs.com/GE_ExternalSite/job/Bengaluru/Software-Engineer_R5044838",
-  "first_seen": "2026-12-27"
- },
- {
-  "company": "GE Vernova",
-  "page": "GE Vernova (workday)",
-  "title": "Software Engineer-Postgress DBA",
-  "level": "open level",
-  "area": "Bengaluru",
-  "place": "Bengaluru; India",
-  "posted": "2026-12-14",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://gevernova.wd5.myworkdayjobs.com/Vernova_ExternalSite/job/Bengaluru/Software-Engineer_R5061124-1",
-  "first_seen": "2026-12-27"
+  "url": "https://join.jfrog.com/job/?job=8512731&gh_jid=8512731",
+  "first_seen": "2026-12-28"
  },
  {
   "company": "nexthopai",
@@ -1461,8 +1447,8 @@
   "title": "Intern - Software Developer",
   "level": "internship",
   "area": "Other city",
-  "place": "Mumbai Mumbai, India",
-  "posted": "",
+  "place": "Mumbai; India",
+  "posted": "2026-11-05",
   "pay": "",
   "years": null,
   "mentions_2027": false,
@@ -1470,18 +1456,18 @@
   "first_seen": "2026-12-25"
  },
  {
-  "company": "amat",
-  "page": "amat (workday)",
-  "title": "Full Stack Developer",
+  "company": "accelleron",
+  "page": "accelleron (workday)",
+  "title": "Software Engineer Dev Ops",
   "level": "open level",
   "area": "Other city",
-  "place": "Chennai,IND ChennaiIND, India",
-  "posted": "",
+  "place": "IND Mohali; India",
+  "posted": "2026-12-03",
   "pay": "",
-  "years": null,
+  "years": 0,
   "mentions_2027": false,
-  "url": "https://amat.wd1.myworkdayjobs.com/external/job/ChennaiIND/Full-Stack-Developer_R2636092",
-  "first_seen": "2026-12-27"
+  "url": "https://accelleron.wd3.myworkdayjobs.com/accelleron/job/IND-Mohali/Software-Engineer-Dev-Ops_JR102483-1",
+  "first_seen": "2026-12-28"
  },
  {
   "company": "Amazon",
