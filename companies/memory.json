@@ -18,6 +18,12 @@
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
   ],
+  "abb|external_career_page": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "accelya|Careers": [
    "locationCountry",
    [
@@ -33,6 +39,12 @@
   "acronis|acronis_careers": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
+  ],
+  "adobe|external_experienced": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "aggreko|aggreko_careers_1": [
    "locationCountry",
@@ -52,9 +64,21 @@
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
   ],
+  "airproducts|ap0001": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "alation|externalsite": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
+  ],
+  "alcon|careers_alcon": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "alfalaval|alfa_laval_jobs": [
    "locationCountry",
@@ -63,6 +87,12 @@
    ]
   ],
   "allegion|careers": [
+   "Location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "allegromicro|allegrocareers": [
    "Location_Country",
    [
     "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -138,13 +168,31 @@
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
   ],
+  "applyboard|applyboardnh": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "aptiv|aptiv_careers": [
    "Country",
    [
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
   ],
+  "areteir|arete-careers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "aristocrat|aristocratexternalcareerssite": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "ascendperformancematerials|ascend": [
    "locationCountry",
    [
     "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -190,6 +238,12 @@
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
   ],
+  "aveva|rib_careers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "axis|external_career_site": [
    "locationCountry",
    [
@@ -220,6 +274,12 @@
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
   ],
+  "baxter|baxter": [
+   "Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "bayer|Bayer_External_Career_Site": [
    "country",
    [
@@ -228,6 +288,12 @@
   ],
   "bb|qnx": [
    "Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "biibhr|external": [
+   "locationCountry",
    [
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
@@ -258,6 +324,12 @@
   ],
   "brenntag|brenntag_jobs": [
    "Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "broadridge|Careers": [
+   "Location_Country",
    [
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
@@ -296,6 +368,12 @@
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
   ],
+  "carrier|jobs": [
+   "location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "cat|CaterpillarCareers": [
    "locationCountry",
    [
@@ -309,6 +387,12 @@
    ]
   ],
   "cc|chanelcareers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "cengage|cengageindiacareers": [
    "locationCountry",
    [
     "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -333,6 +417,12 @@
    ]
   ],
   "ciena|Careers": [
+   "Location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "cigna|cignacareers": [
    "Location_Country",
    [
     "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -366,6 +456,12 @@
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
   ],
+  "collaborative|allopenings": [
+   "Location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "collaborative|collaborative_solutions": [
    "Location_Country",
    [
@@ -381,6 +477,12 @@
   "corelab|clb": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
+  ],
+  "corpay|ext_001": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "corteva|corteva": [
    "locationCountry",
@@ -412,8 +514,26 @@
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
   ],
+  "cw|external": [
+   "Location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "danaher|danaherjobs": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "db|DBWebsite": [
    "Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "dedalus|external": [
+   "locationCountry",
    [
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
@@ -452,11 +572,35 @@
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
+  "elliottgroup|elliottcareers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "embecta|embectacareers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "empower|empower": [
    "Location_Country",
    "c4f78be1a8f14da0ab49ce1162348a5e"
   ],
   "endo|external": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "enovis|enovis": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "entrust|entrustcareers": [
    "locationCountry",
    [
     "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -484,6 +628,18 @@
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
   ],
+  "equinix|external": [
+   "Location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "erm|erm_careers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "erm|erm_earlycareers": [
    "locationCountry",
    [
@@ -491,6 +647,12 @@
    ]
   ],
   "essity|hms_job_opportunities": [
+   "Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "essity|job_opportunities": [
    "Country",
    [
     "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -536,7 +698,19 @@
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
   ],
+  "flender|flender_global": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "flexerasoftware|FlexeraSoftware": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "flexerasoftware|revenera": [
    "locationCountry",
    [
     "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -544,6 +718,12 @@
   ],
   "flextronics|Careers": [
    "Location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "flir|flircareers": [
+   "locationCountry",
    [
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
@@ -572,6 +752,12 @@
   ],
   "fox|domestic": [
    "Location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "freudenberg|freudenberg-group": [
+   "locationCountry",
    [
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
@@ -619,6 +805,12 @@
    ]
   ],
   "giorgiglobal|canpack": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "globalfoundries|external": [
    "locationCountry",
    [
     "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -684,13 +876,43 @@
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
   ],
+  "harriscomputer|gbs": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "healthcare|private": [
+   "Location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "heidrick|heidrickandstruggles": [
    "Country",
    [
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
   ],
+  "heinz|kraftheinz_careers": [
+   "Location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "hellmann|hellmannexternaljobs": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "hitachi|hitachi": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "hpinc|hpinc": [
    "locationCountry",
    [
     "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -708,6 +930,12 @@
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
   ],
+  "huntsman|huntsman": [
+   "Location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "huron|huroncareers": [
    "locationCountry",
    [
@@ -715,6 +943,18 @@
    ]
   ],
   "husqvarnagroup|external_career_site": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "icf|icfexternal_career_site": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "icon|broadbean_external": [
    "locationCountry",
    [
     "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -734,6 +974,12 @@
   ],
   "ingrammicro|ingrammicro": [
    "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "ingredion|ingredioncareers": [
+   "Country",
    [
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
@@ -762,6 +1008,12 @@
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
   ],
+  "jabil|jabil_careers": [
+   "Location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "jas|jascareers": [
    "locationCountry",
    [
@@ -776,6 +1028,24 @@
   ],
   "jll|jllcareers": [
    "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "johnsonelectric|career_je": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "kantar|kantar": [
+   "Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "kbi|kontoor": [
+   "Location_Country",
    [
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
@@ -810,8 +1080,20 @@
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
   ],
+  "kla|Search": [
+   "Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "ksb|ksb_externalcareersite": [
    "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "levistraussandco|external": [
+   "Location_Country",
    [
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
@@ -930,6 +1212,12 @@
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
   ],
+  "mmc|mmc": [
+   "Location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "monolithicpower|mps_careers": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -947,6 +1235,12 @@
    ]
   ],
   "mufgub|mufg-careers": [
+   "Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "mufgub|mufg-earlycareers": [
    "Country",
    [
     "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -970,6 +1264,12 @@
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
   ],
+  "ncratleos|ext_apacatleos": [
+   "Location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "ncr|ext_apac": [
    "Location_Country",
    [
@@ -977,6 +1277,12 @@
    ]
   ],
   "nexperia|careers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "nexperia|itec": [
    "locationCountry",
    [
     "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -992,12 +1298,6 @@
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
   ],
-  "novartis|internal_careers_for_acquired_entities": [
-   "locationCountry",
-   [
-    "c4f78be1a8f14da0ab49ce1162348a5e"
-   ]
-  ],
   "novonesis|novonesis_careers": [
    "Country",
    [
@@ -1006,6 +1306,12 @@
   ],
   "ntrs|northerntrust": [
    "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "nutreco|nutreco_external": [
+   "Country",
    [
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
@@ -1050,6 +1356,12 @@
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
   ],
+  "pernodricard|pernod-ricard": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "pfizer|PfizerCareers": [
    "Location_Country",
    [
@@ -1072,6 +1384,12 @@
    "locationHierarchy1",
    "6e1b2a934716103c2adde1d57e7700ea"
   ],
+  "phinia|phinia_careers": [
+   "Location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "piramalpharma|piramal_external_careers": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -1088,6 +1406,12 @@
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
   ],
+  "polaris|polarisjobs": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "porch|careers": [
    "locationCountry",
    [
@@ -1098,9 +1422,33 @@
    "locations",
    "9e662c32237d100208d79075b5170000"
   ],
+  "prysmiangroup|careers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "puma|Jobs_at_Puma": [
    "Location_Country",
    "c4f78be1a8f14da0ab49ce1162348a5e"
+  ],
+  "rakuten|rakutensymphony": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "razer|careers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "regalrexnord|careers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "rehlko|reh": [
    "locationCountry",
@@ -1161,6 +1509,12 @@
    ]
   ],
   "royalihc|external_career": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "rsm|rsmcareers": [
    "locationCountry",
    [
     "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -1284,6 +1638,12 @@
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
   ],
+  "skechers|one-career-site": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "slihrms|careers": [
    "Location_Country",
    [
@@ -1344,6 +1704,12 @@
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
   ],
+  "sphera|careers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "springernature|springernaturecareers": [
    "locationCountry",
    [
@@ -1356,9 +1722,21 @@
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
   ],
+  "ssctech|ssctechnologies": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "sulzer|sulzerjobs": [
    "locationcountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
+  ],
+  "sunlife|experienced": [
+   "Location_Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "sunlife|experienced-jobs": [
    "Location_Country",
@@ -1385,6 +1763,12 @@
   "syneoshealth|syneos_health_external_site": [
    "locationCountry",
    "c4f78be1a8f14da0ab49ce1162348a5e"
+  ],
+  "syniverse|syniversecareers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
   ],
   "tapestry|tapestry_careers": [
    "locationCountry",
@@ -1448,6 +1832,12 @@
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
   ],
+  "trafigura|puma_energy_careers": [
+   "Country",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "trafigura|trafiguracareersite": [
    "locationCountry",
    [
@@ -1502,6 +1892,12 @@
   ],
   "valeo|valeo_jobs": [
    "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
+  "valmet|external": [
+   "Country",
    [
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
@@ -1594,13 +1990,19 @@
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
   ],
+  "wiley|wiley_careers": [
+   "locationCountry",
+   [
+    "c4f78be1a8f14da0ab49ce1162348a5e"
+   ]
+  ],
   "wilhelmsen|wilhelmsen": [
    "locationCountry",
    [
     "c4f78be1a8f14da0ab49ce1162348a5e"
    ]
   ],
-  "wk|External": [
+  "wilsonhcg|wilson_careers": [
    "locationCountry",
    [
     "c4f78be1a8f14da0ab49ce1162348a5e"
@@ -1680,6 +2082,8 @@
   "covestro|cov_external": "2026-12-25",
   "etsy|Etsy_Careers": "2026-12-25",
   "evs|evsengineeringcareers": "2026-12-25",
+  "gadventures|gadventures": "2026-12-29",
+  "gategroup|gategroup_external_careers": "2026-12-29",
   "gohealthuc|external": "2026-12-25",
   "greystar|external": "2026-12-25",
   "guardianlife|Guardian-Life-Careers": "2026-12-25",
@@ -1728,6 +2132,7 @@
   "topbuild|truteam_external": "2026-12-25",
   "toppan|toppan-packaging": "2026-12-25",
   "townepark|ext": "2026-12-25",
+  "tricentis|tricentis_careers": "2026-12-29",
   "ufpi|ufpi": "2026-12-25",
   "usuro|urologyindiana_career": "2026-12-25",
   "warnerbros|global": "2026-12-25",
@@ -1786,11 +2191,13 @@
   "Hitachi (workday)",
   "Honeywell (oracle)",
   "Jade Global (workday)",
+  "Johnson & Johnson (workday)",
   "Johnson Controls (workday)",
   "KPMG (oracle)",
   "Knorr-Bremse (successfactors)",
   "Maersk (workday)",
   "Magna (workday)",
+  "Marsh McLennan (phenom)",
   "Medline (workday)",
   "NVIDIA (eightfold)",
   "NVIDIA (workday)",
@@ -1850,6 +2257,7 @@
   "appzen (lever)",
   "aspentech (workday)",
   "astreya (workday)",
+  "aveva (workday)",
   "axelera (ashby)",
   "axio (keka)",
   "bacardi (workday)",
@@ -1865,17 +2273,20 @@
   "capita (workday)",
   "cin7 (lever)",
   "cisco (workday)",
+  "citicclsa (workday)",
   "clearwater (greenhouse)",
   "cohesity (workday)",
   "communitybrands (workday)",
   "commvault (greenhouse)",
   "comprinno (keka)",
+  "connectwise (greenhouse)",
   "contentstack (greenhouse)",
   "convera (greenhouse)",
   "copeland (workday)",
   "cordance (greenhouse)",
   "coupa (lever)",
   "cw (workday)",
+  "danaher (workday)",
   "dentsuaegis (workday)",
   "digit88 (keka)",
   "doordashindia (greenhouse)",
@@ -1898,14 +2309,20 @@
   "fedex (workday)",
   "fictiv (greenhouse)",
   "fis (workday)",
+  "fiserv (workday)",
+  "flentas (keka)",
+  "flextronics (workday)",
+  "flir (workday)",
   "floqast (lever)",
   "formaaiinc (greenhouse)",
   "fractal (workday)",
+  "freudenberg (workday)",
   "fronius (workday)",
   "gea (workday)",
   "generac (workday)",
   "ginesysone (keka)",
   "giorgiglobal (workday)",
+  "globalfoundries (workday)",
   "godaddy (greenhouse)",
   "gruve (greenhouse)",
   "gtt (workday)",
@@ -1925,6 +2342,7 @@
   "interviewbit (smartrecruiters)",
   "ion (lever)",
   "ivalua (greenhouse)",
+  "jabil (workday)",
   "jadeglobal (workday)",
   "jbtm (workday)",
   "jda (workday)",
@@ -1944,6 +2362,8 @@
   "lyric (ashby)",
   "madhive (ashby)",
   "madisonlogicinc (greenhouse)",
+  "maersk (workday)",
+  "mars (workday)",
   "masco (workday)",
   "mastercard (workday)",
   "maxima-consulting (ashby)",
@@ -1954,8 +2374,10 @@
   "mihup (keka)",
   "mindtickle (lever)",
   "mindtickle (smartrecruiters)",
+  "mmc (workday)",
   "modulrfinance (greenhouse)",
   "momentivesoftware (rippling)",
+  "msd (workday)",
   "mufgub (workday)",
   "myhrabc (workday)",
   "nagarro1 (smartrecruiters)",
@@ -1967,9 +2389,11 @@
   "newrelic (greenhouse)",
   "nexus-cognitive (ashby)",
   "nice (greenhouse)",
+  "nielseniq (smartrecruiters)",
   "niyo (keka)",
   "northpointtechnology (greenhouse)",
   "noventiq (greenhouse)",
+  "nvidia (workday)",
   "onit (lever)",
   "ontic (ashby)",
   "opengov (ashby)",
@@ -2006,6 +2430,7 @@
   "rhe (workday)",
   "riveron (ashby)",
   "roboyo (greenhouse)",
+  "rocket (workday)",
   "rubrik (greenhouse)",
   "rws (lever)",
   "sailpoint (workday)",
@@ -2013,6 +2438,7 @@
   "sarvatra (keka)",
   "schreiberfoods (workday)",
   "scryai (keka)",
+  "securly13 (greenhouse)",
   "securonix (bamboohr)",
   "semtech (workday)",
   "showpad (greenhouse)",
@@ -2031,6 +2457,7 @@
   "spauldingridge (greenhouse)",
   "springct (zoho)",
   "springernature (workday)",
+  "ssctech (workday)",
   "stratainformationgroup (greenhouse)",
   "sulzer (workday)",
   "sutherland (smartrecruiters)",
@@ -2049,16 +2476,19 @@
   "travelhrportal (workday)",
   "triplelift (greenhouse)",
   "trumpf (workday)",
+  "tsys (workday)",
   "ttc (workday)",
   "tvarit (keka)",
   "udchalo (keka)",
   "ultraviolette (zoho)",
   "unboxrobotics (keka)",
   "valeo (workday)",
+  "valmet (workday)",
   "vanderlande (workday)",
   "vareximaging (workday)",
   "veeamsoftware (greenhouse)",
   "velsera (workday)",
+  "veralto (workday)",
   "verantos (greenhouse)",
   "verto (ashby)",
   "viavisolutions (workday)",
@@ -2079,12 +2509,14 @@
  ],
  "checked": {
   "101cf77d": "2026-12-26",
+  "109133c7": "2026-12-29",
   "10fb714a": "2026-12-26",
   "11580498": "2026-12-25",
   "11595fd7": "2026-12-26",
   "116ee019": "2026-12-25",
   "117c0587": "2026-12-26",
   "11adb91f": "2026-12-26",
+  "11bbac7a": "2026-12-29",
   "11fde236": "2026-12-25",
   "120d87ab": "2026-12-25",
   "12257c74": "2026-12-26",
@@ -2094,6 +2526,7 @@
   "1269f704": "2026-12-26",
   "127ea22d": "2026-12-25",
   "1283afa5": "2026-12-27",
+  "12c36a55": "2026-12-29",
   "12d56b9c": "2026-12-26",
   "12db9748": "2026-12-26",
   "1350f147": "2026-12-27",
@@ -2124,6 +2557,7 @@
   "1616c401": "2026-12-25",
   "1645ed96": "2026-12-25",
   "168617e7": "2026-12-26",
+  "1688ae8d": "2026-12-29",
   "16d2994": "2026-12-25",
   "178e062": "2026-12-27",
   "17dfa8aa": "2026-12-27",
@@ -2151,6 +2585,7 @@
   "1ca4f0c1": "2026-12-26",
   "1ca7066": "2026-12-26",
   "1caf1179": "2026-12-26",
+  "1cf17bb8": "2026-12-29",
   "1d35aacb": "2026-12-26",
   "1d4313df": "2026-12-27",
   "1d617128": "2026-12-27",
@@ -2173,6 +2608,7 @@
   "20015898": "2026-12-27",
   "20233a6f": "2026-12-27",
   "2051144e": "2026-12-26",
+  "20a62bf8": "2026-12-29",
   "20b79db8": "2026-12-25",
   "20c329e8": "2026-12-28",
   "20fd914c": "2026-12-26",
@@ -2210,6 +2646,7 @@
   "25645984": "2026-12-28",
   "25a5f0c5": "2026-12-26",
   "260802c5": "2026-12-26",
+  "2647fbac": "2026-12-29",
   "2688090": "2026-12-25",
   "26930b0": "2026-12-26",
   "26d6756b": "2026-12-26",
@@ -2248,6 +2685,7 @@
   "2cb53555": "2026-12-26",
   "2ccc740b": "2026-12-26",
   "2d39cdb5": "2026-12-26",
+  "2d435930": "2026-12-29",
   "2d8b7a80": "2026-12-25",
   "2de31bbb": "2026-12-25",
   "2df5c074": "2026-12-26",
@@ -2268,6 +2706,7 @@
   "30e4978a": "2026-12-25",
   "30f283c1": "2026-12-25",
   "311ea1b5": "2026-12-26",
+  "3124553b": "2026-12-29",
   "312ac954": "2026-12-27",
   "313925b2": "2026-12-26",
   "3157f389": "2026-12-25",
@@ -2295,10 +2734,12 @@
   "339099fc": "2026-12-25",
   "3397c666": "2026-12-25",
   "33d7b642": "2026-12-26",
+  "340fdf5": "2026-12-29",
   "344637d1": "2026-12-26",
   "34a36748": "2026-12-26",
   "3507a890": "2026-12-26",
   "3570defe": "2026-12-26",
+  "35744102": "2026-12-29",
   "357ceb9c": "2026-12-27",
   "35eff2ad": "2026-12-26",
   "366a4e0f": "2026-12-26",
@@ -2306,6 +2747,7 @@
   "36945ef4": "2026-12-25",
   "36a61050": "2026-12-27",
   "36c0b749": "2026-12-27",
+  "36eb5220": "2026-12-29",
   "37423385": "2026-12-26",
   "374ae876": "2026-12-26",
   "3777cfb2": "2026-12-25",
@@ -2374,11 +2816,14 @@
   "41d1cab0": "2026-12-25",
   "42008609": "2026-12-25",
   "4219e320": "2026-12-27",
+  "4284af46": "2026-12-29",
   "42ab39c6": "2026-12-26",
+  "42ade582": "2026-12-29",
   "42b91a73": "2026-12-26",
   "42ca6074": "2026-12-26",
   "42ca7d94": "2026-12-27",
   "42e81f63": "2026-12-27",
+  "43c60cb4": "2026-12-29",
   "43ea5c48": "2026-12-25",
   "445634b": "2026-12-25",
   "4485d592": "2026-12-25",
@@ -2412,6 +2857,7 @@
   "48face46": "2026-12-26",
   "4924fb23": "2026-12-26",
   "49389eb4": "2026-12-25",
+  "4958f1c1": "2026-12-29",
   "496e51ee": "2026-12-25",
   "49e7afa5": "2026-12-26",
   "4a485e43": "2026-12-25",
@@ -2431,6 +2877,7 @@
   "4d1a55a2": "2026-12-25",
   "4d530d6": "2026-12-26",
   "4da992ac": "2026-12-26",
+  "4ddeabfb": "2026-12-29",
   "4de47d8": "2026-12-26",
   "4e16950d": "2026-12-26",
   "4e1a3f7f": "2026-12-27",
@@ -2440,10 +2887,12 @@
   "4e8a13c3": "2026-12-25",
   "4ed7f6f8": "2026-12-26",
   "4f1cbd82": "2026-12-28",
+  "4fbb909": "2026-12-29",
   "4fbcb8fc": "2026-12-27",
   "4ff87d12": "2026-12-27",
   "4ffbc18b": "2026-12-25",
   "505db08d": "2026-12-27",
+  "506449ec": "2026-12-29",
   "507fd27a": "2026-12-27",
   "509b24fd": "2026-12-26",
   "50da4620": "2026-12-26",
@@ -2456,6 +2905,7 @@
   "51ad6951": "2026-12-25",
   "51bc9b9a": "2026-12-27",
   "51f370bb": "2026-12-26",
+  "521b5898": "2026-12-29",
   "522520ea": "2026-12-26",
   "52411696": "2026-12-26",
   "524afcd1": "2026-12-25",
@@ -2491,6 +2941,7 @@
   "57f30b7e": "2026-12-27",
   "58400d70": "2026-12-25",
   "58990549": "2026-12-25",
+  "58a8d33a": "2026-12-29",
   "58cae9e5": "2026-12-27",
   "58e11f4d": "2026-12-27",
   "591c0b3c": "2026-12-26",
@@ -2526,7 +2977,10 @@
   "5d79e698": "2026-12-27",
   "5d9d789f": "2026-12-26",
   "5daddb90": "2026-12-26",
+  "5df827e6": "2026-12-29",
   "5e14d913": "2026-12-26",
+  "5ecb53a9": "2026-12-29",
+  "5ee0a200": "2026-12-29",
   "5f0c51c8": "2026-12-26",
   "5f6f2dda": "2026-12-26",
   "5f7ea560": "2026-12-26",
@@ -2536,6 +2990,7 @@
   "60553af1": "2026-12-26",
   "607b8cc": "2026-12-26",
   "608c0558": "2026-12-26",
+  "60be21dd": "2026-12-29",
   "60c1b68e": "2026-12-26",
   "60f51272": "2026-12-26",
   "618dabb0": "2026-12-26",
@@ -2561,6 +3016,7 @@
   "65224ce2": "2026-12-26",
   "656d987e": "2026-12-26",
   "65929738": "2026-12-27",
+  "6594882c": "2026-12-29",
   "65ae2a48": "2026-12-26",
   "65d070c6": "2026-12-25",
   "667f2646": "2026-12-27",
@@ -2587,6 +3043,7 @@
   "6a3e7e4f": "2026-12-25",
   "6a761a7e": "2026-12-26",
   "6a9322ce": "2026-12-27",
+  "6ac4fefa": "2026-12-29",
   "6aca8f69": "2026-12-26",
   "6b61a449": "2026-12-26",
   "6b9e38ae": "2026-12-26",
@@ -2600,11 +3057,13 @@
   "6d2c442": "2026-12-25",
   "6d3d993d": "2026-12-27",
   "6d4378a1": "2026-12-27",
+  "6da67496": "2026-12-29",
   "6db3375d": "2026-12-25",
   "6dbd23d2": "2026-12-26",
   "6e75a546": "2026-12-27",
   "6e81c5e8": "2026-12-27",
   "6ea3a71f": "2026-12-27",
+  "6ea43b2a": "2026-12-29",
   "6ee13e7e": "2026-12-26",
   "6eeb4014": "2026-12-25",
   "6eee7a53": "2026-12-26",
@@ -2616,6 +3075,7 @@
   "701f06ef": "2026-12-26",
   "7021fe08": "2026-12-25",
   "706277ad": "2026-12-26",
+  "70875b2d": "2026-12-29",
   "70929df4": "2026-12-26",
   "70e99b08": "2026-12-25",
   "71179504": "2026-12-27",
@@ -2624,12 +3084,14 @@
   "71c14411": "2026-12-26",
   "71e9a539": "2026-12-26",
   "721e9392": "2026-12-27",
+  "72254f37": "2026-12-29",
   "7257ce30": "2026-12-25",
   "729854a2": "2026-12-27",
   "7298bfa0": "2026-12-27",
   "72dc914c": "2026-12-27",
   "73085e39": "2026-12-25",
   "735ca0ac": "2026-12-26",
+  "735e23e": "2026-12-29",
   "738e77e6": "2026-12-25",
   "73a6cabd": "2026-12-26",
   "73c51fba": "2026-12-25",
@@ -2653,6 +3115,7 @@
   "76bcd662": "2026-12-26",
   "76bfbb05": "2026-12-28",
   "76d7d3c9": "2026-12-26",
+  "76dbbd4d": "2026-12-29",
   "7707f189": "2026-12-26",
   "7727b100": "2026-12-26",
   "7738b063": "2026-12-25",
@@ -2668,6 +3131,7 @@
   "78880ca0": "2026-12-26",
   "78994eac": "2026-12-25",
   "78ccfed4": "2026-12-25",
+  "78de3a5f": "2026-12-29",
   "78fde960": "2026-12-25",
   "793c2aa2": "2026-12-25",
   "79508333": "2026-12-27",
@@ -2700,6 +3164,8 @@
   "7e8a0d2f": "2026-12-25",
   "7ea5719f": "2026-12-26",
   "7f19097f": "2026-12-27",
+  "7f398eb5": "2026-12-29",
+  "7f5de94f": "2026-12-29",
   "7f8836d3": "2026-12-27",
   "7f933b5f": "2026-12-27",
   "7faa5424": "2026-12-27",
@@ -2712,6 +3178,7 @@
   "80b64991": "2026-12-27",
   "80d9d507": "2026-12-25",
   "80ffdbd2": "2026-12-28",
+  "810f72db": "2026-12-29",
   "8169f1f3": "2026-12-26",
   "816eb4f4": "2026-12-26",
   "817bc0d9": "2026-12-26",
@@ -2731,6 +3198,7 @@
   "837f2b2": "2026-12-25",
   "83986e2c": "2026-12-25",
   "83dc171d": "2026-12-27",
+  "83e25a39": "2026-12-29",
   "840d782c": "2026-12-26",
   "84140bf7": "2026-12-27",
   "8418a0e6": "2026-12-26",
@@ -2757,6 +3225,7 @@
   "887c9cac": "2026-12-26",
   "8892730c": "2026-12-26",
   "889db18c": "2026-12-26",
+  "88c3856e": "2026-12-29",
   "890e2415": "2026-12-25",
   "8940ac68": "2026-12-27",
   "894b2b0b": "2026-12-26",
@@ -2777,6 +3246,7 @@
   "8b66444f": "2026-12-25",
   "8c46244d": "2026-12-26",
   "8c622633": "2026-12-25",
+  "8cab2679": "2026-12-29",
   "8cf5ed39": "2026-12-25",
   "8cf7bfb6": "2026-12-25",
   "8cf9aac3": "2026-12-25",
@@ -2789,6 +3259,7 @@
   "8df9a18b": "2026-12-26",
   "8e12ff5a": "2026-12-25",
   "8e1a7735": "2026-12-27",
+  "8e6c510c": "2026-12-29",
   "8e7cd02c": "2026-12-27",
   "8ea26c1a": "2026-12-26",
   "8ec5729b": "2026-12-25",
@@ -2800,6 +3271,7 @@
   "8f31d5b4": "2026-12-25",
   "8fdb72fd": "2026-12-26",
   "9000dabd": "2026-12-26",
+  "9012a83c": "2026-12-29",
   "904b2e03": "2026-12-26",
   "90cbed4d": "2026-12-26",
   "90ce8cd0": "2026-12-25",
@@ -2823,6 +3295,7 @@
   "9405589d": "2026-12-28",
   "9412e226": "2026-12-26",
   "945efce8": "2026-12-25",
+  "94a365bc": "2026-12-29",
   "94a7336d": "2026-12-26",
   "94e689cb": "2026-12-25",
   "94eac5b1": "2026-12-26",
@@ -2840,6 +3313,7 @@
   "9770de00": "2026-12-26",
   "977ac5b0": "2026-12-26",
   "9807973": "2026-12-26",
+  "982daf79": "2026-12-29",
   "9891a96e": "2026-12-26",
   "989f5d0a": "2026-12-27",
   "98b2b74e": "2026-12-26",
@@ -2863,6 +3337,7 @@
   "9c254d86": "2026-12-25",
   "9cafd8db": "2026-12-27",
   "9ccd14ad": "2026-12-26",
+  "9cda0a29": "2026-12-29",
   "9d063f15": "2026-12-25",
   "9d2603b5": "2026-12-26",
   "9d9308f5": "2026-12-26",
@@ -2883,6 +3358,7 @@
   "a06ea62f": "2026-12-25",
   "a0775f82": "2026-12-25",
   "a0c599db": "2026-12-25",
+  "a0ed4173": "2026-12-29",
   "a1179d22": "2026-12-26",
   "a1248940": "2026-12-25",
   "a127290f": "2026-12-26",
@@ -2903,7 +3379,9 @@
   "a47d779f": "2026-12-27",
   "a4b55782": "2026-12-26",
   "a4d71b65": "2026-12-25",
+  "a4db4520": "2026-12-29",
   "a50aecff": "2026-12-25",
+  "a53d7524": "2026-12-29",
   "a53f7b11": "2026-12-26",
   "a59a5f2b": "2026-12-25",
   "a5a99bb2": "2026-12-27",
@@ -2911,6 +3389,7 @@
   "a5ff74ba": "2026-12-27",
   "a643286f": "2026-12-27",
   "a643f98d": "2026-12-27",
+  "a6499330": "2026-12-29",
   "a64bcde9": "2026-12-26",
   "a6702ca1": "2026-12-26",
   "a6799032": "2026-12-25",
@@ -2999,6 +3478,7 @@
   "b66c070a": "2026-12-25",
   "b68f6043": "2026-12-26",
   "b6a95336": "2026-12-27",
+  "b6e2ce4a": "2026-12-29",
   "b6e66a6b": "2026-12-26",
   "b72c7c4d": "2026-12-27",
   "b730f99d": "2026-12-27",
@@ -3009,7 +3489,9 @@
   "b768b9a3": "2026-12-27",
   "b778cfa2": "2026-12-26",
   "b7ba311c": "2026-12-25",
+  "b7c9d4c7": "2026-12-29",
   "b80217b6": "2026-12-26",
+  "b88e64a9": "2026-12-29",
   "b89626b0": "2026-12-25",
   "b8df093": "2026-12-26",
   "b8e64d33": "2026-12-26",
@@ -3051,9 +3533,12 @@
   "c130c2f": "2026-12-25",
   "c1343c4e": "2026-12-26",
   "c141481e": "2026-12-25",
+  "c23d7cbc": "2026-12-29",
+  "c261562d": "2026-12-29",
   "c266a188": "2026-12-27",
   "c2c21527": "2026-12-26",
   "c2da0766": "2026-12-26",
+  "c2eb49b5": "2026-12-29",
   "c3401189": "2026-12-27",
   "c380598a": "2026-12-28",
   "c3b47127": "2026-12-27",
@@ -3067,7 +3552,9 @@
   "c4ae0e4": "2026-12-27",
   "c4ccc88d": "2026-12-27",
   "c52a659f": "2026-12-25",
+  "c5a210f": "2026-12-29",
   "c5ab6b89": "2026-12-25",
+  "c5b99924": "2026-12-29",
   "c5ba4b54": "2026-12-27",
   "c5e43d46": "2026-12-25",
   "c5eb1ef9": "2026-12-25",
@@ -3116,6 +3603,7 @@
   "cc84fae3": "2026-12-26",
   "ccba276a": "2026-12-27",
   "ccc5e4b5": "2026-12-26",
+  "ccd1bd55": "2026-12-29",
   "ccde850e": "2026-12-26",
   "cd0ed06c": "2026-12-25",
   "cd3932f0": "2026-12-25",
@@ -3132,6 +3620,7 @@
   "ce39c496": "2026-12-27",
   "ce5f7562": "2026-12-26",
   "ce7301ff": "2026-12-26",
+  "cea1e21e": "2026-12-29",
   "cea41031": "2026-12-26",
   "ceaedc6d": "2026-12-25",
   "cec2b44f": "2026-12-27",
@@ -3139,6 +3628,7 @@
   "cef645e9": "2026-12-26",
   "cf99acfc": "2026-12-26",
   "cfa42415": "2026-12-26",
+  "cff37ddf": "2026-12-29",
   "d00c626f": "2026-12-28",
   "d00db7f2": "2026-12-25",
   "d068330d": "2026-12-25",
@@ -3154,6 +3644,7 @@
   "d298269d": "2026-12-26",
   "d2cd3244": "2026-12-27",
   "d2f46ecf": "2026-12-26",
+  "d3203bc2": "2026-12-29",
   "d33865ef": "2026-12-26",
   "d35bd047": "2026-12-27",
   "d3654e8b": "2026-12-26",
@@ -3162,10 +3653,13 @@
   "d3eadb63": "2026-12-27",
   "d457db10": "2026-12-25",
   "d48beaf": "2026-12-26",
+  "d4d511dd": "2026-12-29",
+  "d4f09a5a": "2026-12-29",
   "d52df9ad": "2026-12-26",
   "d551bb86": "2026-12-26",
   "d581fe58": "2026-12-27",
   "d5a39caf": "2026-12-27",
+  "d5ab0f42": "2026-12-29",
   "d5f6691e": "2026-12-26",
   "d5fea216": "2026-12-26",
   "d61fc07a": "2026-12-27",
@@ -3196,6 +3690,7 @@
   "da92f095": "2026-12-26",
   "dab49d7f": "2026-12-26",
   "dac0d02f": "2026-12-26",
+  "db7e282d": "2026-12-29",
   "db97105": "2026-12-27",
   "db972c2b": "2026-12-26",
   "dba9fddb": "2026-12-25",
@@ -3207,6 +3702,7 @@
   "dc837b0f": "2026-12-27",
   "dc8436bb": "2026-12-25",
   "dca119f8": "2026-12-27",
+  "dcb635ea": "2026-12-29",
   "dccf38ec": "2026-12-26",
   "dcf498fe": "2026-12-27",
   "dd083859": "2026-12-27",
@@ -3224,6 +3720,7 @@
   "df1d452d": "2026-12-27",
   "df3f27da": "2026-12-27",
   "df455b9c": "2026-12-28",
+  "df61fb0b": "2026-12-29",
   "df936bfc": "2026-12-25",
   "dfa577ce": "2026-12-26",
   "dfb8d389": "2026-12-25",
@@ -3249,6 +3746,7 @@
   "e33980": "2026-12-26",
   "e360e573": "2026-12-26",
   "e366ce30": "2026-12-26",
+  "e36bf9b7": "2026-12-29",
   "e370c355": "2026-12-25",
   "e374ed6a": "2026-12-26",
   "e3b4587c": "2026-12-26",
@@ -3256,6 +3754,7 @@
   "e3f1053a": "2026-12-26",
   "e427d427": "2026-12-26",
   "e42fd1f1": "2026-12-25",
+  "e440ebee": "2026-12-29",
   "e46e5f1a": "2026-12-26",
   "e4e1d487": "2026-12-26",
   "e59da5ed": "2026-12-25",
@@ -3275,6 +3774,7 @@
   "e7d91e38": "2026-12-26",
   "e7e2f3df": "2026-12-26",
   "e7e3b798": "2026-12-25",
+  "e80b09b3": "2026-12-29",
   "e81bc78f": "2026-12-25",
   "e8282af3": "2026-12-25",
   "e8b6f853": "2026-12-26",
@@ -3290,11 +3790,13 @@
   "e99a7d68": "2026-12-25",
   "e9b2d225": "2026-12-26",
   "e9cd1be": "2026-12-25",
+  "e9d4643d": "2026-12-29",
   "e9ea67fe": "2026-12-25",
   "ea6c87fe": "2026-12-26",
   "ea9045d0": "2026-12-27",
   "ea9c5d5a": "2026-12-26",
   "eab2c275": "2026-12-25",
+  "eacd8e47": "2026-12-29",
   "eb5d8b3d": "2026-12-27",
   "eb5e9f8a": "2026-12-25",
   "eb673f0f": "2026-12-26",
@@ -3356,6 +3858,7 @@
   "f50959c0": "2026-12-27",
   "f5189457": "2026-12-26",
   "f554385e": "2026-12-25",
+  "f57b4752": "2026-12-29",
   "f590cfe7": "2026-12-25",
   "f5b64e62": "2026-12-26",
   "f5dd45a8": "2026-12-26",
@@ -3408,6 +3911,8 @@
   "fcf462d1": "2026-12-27",
   "fd4dec6": "2026-12-27",
   "fd51a0a0": "2026-12-26",
+  "fd749406": "2026-12-29",
+  "fd7fc01b": "2026-12-29",
   "fd9c64ec": "2026-12-27",
   "fdd8598c": "2026-12-26",
   "fde91599": "2026-12-25",
@@ -3419,10 +3924,12 @@
   "fed45897": "2026-12-27",
   "fedb383d": "2026-12-26",
   "fee3c601": "2026-12-25",
+  "fef1611a": "2026-12-29",
   "ff3534f5": "2026-12-25",
   "ff6bc31": "2026-12-27",
   "ff6eacfe": "2026-12-26",
   "ff8811cc": "2026-12-26",
+  "ffc148cb": "2026-12-29",
   "ffe931f5": "2026-12-26"
  }
 }
