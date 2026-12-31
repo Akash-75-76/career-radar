@@ -56,20 +56,6 @@
   "first_seen": "2026-12-30"
  },
  {
-  "company": "Honeywell",
-  "page": "Honeywell (oracle)",
-  "title": "Software Engr I",
-  "level": "fresher",
-  "area": "Pune",
-  "place": "Pune, Maharashtra, India",
-  "posted": "2026-12-24",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Honeywell/job/164541",
-  "first_seen": "2026-12-25"
- },
- {
   "company": "Kaseya Careers",
   "page": "kaseya (greenhouse)",
   "title": "Software Engineer I",
@@ -187,7 +173,7 @@
   "title": "Software Engineer (AI)",
   "level": "open level",
   "area": "Pune",
-  "place": "Pune (India)",
+  "place": "Pune, India",
   "posted": "2026-12-29",
   "pay": "",
   "years": null,
@@ -208,20 +194,6 @@
   "mentions_2027": false,
   "url": "https://search.jobs.barclays/job/pune/software-engineer-ai/13015/104960928512",
   "first_seen": "2026-12-28"
- },
- {
-  "company": "Barclays",
-  "page": "Barclays (radancy)",
-  "title": "Software Engineer AI",
-  "level": "open level",
-  "area": "Pune",
-  "place": "Pune, India",
-  "posted": "2026-12-29",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://search.jobs.barclays/job/pune/software-engineer-ai/13015/103767320992",
-  "first_seen": "2026-12-30"
  },
  {
   "company": "Capco",
@@ -314,12 +286,12 @@
   "level": "open level",
   "area": "Pune",
   "place": "Pune; India",
-  "posted": "2026-12-24",
+  "posted": "2026-12-30",
   "pay": "",
-  "years": 1,
+  "years": 0,
   "mentions_2027": false,
-  "url": "https://qualys.wd5.myworkdayjobs.com/Careers/job/Pune/Software-Engineer_R0005497",
-  "first_seen": "2026-12-25"
+  "url": "https://qualys.wd5.myworkdayjobs.com/Careers/job/Pune/Software-Engineer_R0004976",
+  "first_seen": "2026-12-31"
  },
  {
   "company": "reliaquest",
@@ -588,18 +560,18 @@
   "first_seen": "2026-12-25"
  },
  {
-  "company": "Halliburton",
-  "page": "Halliburton (successfactors)",
-  "title": "Brazil - Remote: Associate Developer",
+  "company": "Hitachi",
+  "page": "Hitachi (workday)",
+  "title": "Field Service Engineering trainee",
   "level": "fresher",
   "area": "India",
-  "place": "India, India",
+  "place": "Maneja, Gujarat, India Maneja Gujarat India, India",
   "posted": "",
   "pay": "",
-  "years": 0,
+  "years": null,
   "mentions_2027": false,
-  "url": "https://jobs.halliburton.com/job/Rio-de-Janeiro-Brazil-Remote-Associate-Developer-RJ-291941/1398078800/",
-  "first_seen": "2026-12-30"
+  "url": "https://hitachi.wd1.myworkdayjobs.com/hitachi/job/Maneja-Gujarat-India/Field-Service-Engineering-trainee_R0137082",
+  "first_seen": "2026-12-31"
  },
  {
   "company": "pentair",
@@ -705,27 +677,13 @@
   "title": "Software Engineer - C360 AWS Integration",
   "level": "open level",
   "area": "India",
-  "place": "India Office; India",
-  "posted": "2026-12-23",
+  "place": "India Office India Office, India",
+  "posted": "",
   "pay": "",
-  "years": 1,
+  "years": null,
   "mentions_2027": false,
   "url": "https://swa.wd1.myworkdayjobs.com/external/job/India-Office/Software-Engineer---C360-AWS-Integration_R-2026-75658",
   "first_seen": "2026-12-27"
- },
- {
-  "company": "Marvell University",
-  "page": "Marvell University (workday)",
-  "title": "Software Engineer Intern - Master's Degree",
-  "level": "internship",
-  "area": "Bengaluru",
-  "place": "Bangalore; India",
-  "posted": "2026-12-18",
-  "pay": "",
-  "years": null,
-  "mentions_2027": true,
-  "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers2/job/Bangalore/Software-Engineer-Intern---Master-s-Degree_2603868",
-  "first_seen": "2026-12-25"
  },
  {
   "company": "Rubrik Job Board",
@@ -775,10 +733,10 @@
   "title": "Junior OT Infrastructure & Tools Engineer",
   "level": "fresher",
   "area": "Bengaluru",
-  "place": "Bangalore, India; India",
-  "posted": "2026-12-07",
+  "place": "Bangalore, India Bangalore India, India",
+  "posted": "",
   "pay": "",
-  "years": 0,
+  "years": null,
   "mentions_2027": false,
   "url": "https://bayer.wd103.myworkdayjobs.com/Bayer_External_Career_Site/job/Bangalore-India/Junior-OT-Infrastructure---Tools-Engineer_JR10003058",
   "first_seen": "2026-12-26"
@@ -789,27 +747,13 @@
   "title": "Graduate Engineer Trainee",
   "level": "fresher",
   "area": "Bengaluru",
-  "place": "Bengaluru Bengaluru, India",
-  "posted": "",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://gehc.wd5.myworkdayjobs.com/GEHC_ExternalSite/job/Bengaluru/Graduate-Engineer-Trainee_R4050740-1",
-  "first_seen": "2026-12-25"
- },
- {
-  "company": "GE HealthCare",
-  "page": "GE HealthCare (workday)",
-  "title": "Graduate Engineer Trainee",
-  "level": "fresher",
-  "area": "Bengaluru",
   "place": "Bengaluru; India",
-  "posted": "2026-12-28",
+  "posted": "2026-12-18",
   "pay": "",
   "years": 1,
   "mentions_2027": false,
-  "url": "https://gehc.wd5.myworkdayjobs.com/GEHC_ExternalSite/job/Bengaluru/Graduate-Engineer-Trainee_R4051615-1",
-  "first_seen": "2026-12-30"
+  "url": "https://gehc.wd5.myworkdayjobs.com/GEHC_ExternalSite/job/Bengaluru/Graduate-Engineer-Trainee_R4050740-1",
+  "first_seen": "2026-12-25"
  },
  {
   "company": "Goldman Sachs",
@@ -896,6 +840,20 @@
   "first_seen": "2026-12-24"
  },
  {
+  "company": "Hitachi",
+  "page": "Hitachi (workday)",
+  "title": "Graduate Engineering Trainee",
+  "level": "fresher",
+  "area": "Bengaluru",
+  "place": "Bengaluru, Karnataka, India Bengaluru Karnataka India, India",
+  "posted": "",
+  "pay": "",
+  "years": null,
+  "mentions_2027": false,
+  "url": "https://hitachi.wd1.myworkdayjobs.com/hitachi/job/Bengaluru-Karnataka-India/Graduate-Engineering-Trainee_R0147831",
+  "first_seen": "2026-12-31"
+ },
+ {
   "company": "Infineon",
   "page": "Infineon (eightfold)",
   "title": "Junior Software Developer (Contract)",
@@ -934,8 +892,8 @@
   "pay": "",
   "years": null,
   "mentions_2027": false,
-  "url": "https://iqvia.wd1.myworkdayjobs.com/iqvia/job/Bangalore-India/Software-Development-Engineer-1_R1585118",
-  "first_seen": "2026-12-30"
+  "url": "https://iqvia.wd1.myworkdayjobs.com/iqvia/job/Bangalore-India/Software-Development-Engineer-1_R1585075",
+  "first_seen": "2026-12-31"
  },
  {
   "company": "Magna",
@@ -966,18 +924,18 @@
   "first_seen": "2026-12-29"
  },
  {
-  "company": "21kschool",
-  "page": "21kschool (keka)",
-  "title": "Software Developer Intern",
+  "company": "ACI Worldwide",
+  "page": "ACI Worldwide (oracle)",
+  "title": "Intern Software Engineering",
   "level": "internship",
   "area": "Bengaluru",
-  "place": "Bengaluru, India",
-  "posted": "2026-11-24",
+  "place": "Bangalore, Karnataka, India; India",
+  "posted": "2026-12-30",
   "pay": "",
-  "years": 0,
+  "years": null,
   "mentions_2027": false,
-  "url": "https://21kschool.keka.com/careers/jobdetails/96794",
-  "first_seen": "2026-12-28"
+  "url": "https://ebwg.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/20565",
+  "first_seen": "2026-12-31"
  },
  {
   "company": "curriculumassociates",
@@ -1041,8 +999,8 @@
   "title": "Intern",
   "level": "internship",
   "area": "Bengaluru",
-  "place": "Bengaluru, Karnātaka, India; India",
-  "posted": "2026-12-10",
+  "place": "Bengaluru, Karnātaka, India Bengaluru Karntaka India, India",
+  "posted": "",
   "pay": "",
   "years": null,
   "mentions_2027": false,
@@ -1055,13 +1013,41 @@
   "title": "Intern",
   "level": "internship",
   "area": "Bengaluru",
-  "place": "Bangalore, India; Noida, Uttar Pradesh, India; India",
-  "posted": "2026-12-29",
+  "place": "2 Locations Bangalore India, India",
+  "posted": "",
   "pay": "",
   "years": null,
   "mentions_2027": false,
   "url": "https://iqvia.wd1.myworkdayjobs.com/iqvia/job/Bangalore-India/Intern_R1585023",
   "first_seen": "2026-12-30"
+ },
+ {
+  "company": "iqvia",
+  "page": "iqvia (workday)",
+  "title": "Intern",
+  "level": "internship",
+  "area": "Bengaluru",
+  "place": "Bangalore, India Bangalore India, India",
+  "posted": "",
+  "pay": "",
+  "years": null,
+  "mentions_2027": false,
+  "url": "https://iqvia.wd1.myworkdayjobs.com/iqvia/job/Bangalore-India/Intern_R1588780",
+  "first_seen": "2026-12-31"
+ },
+ {
+  "company": "Marvell University",
+  "page": "Marvell University (workday)",
+  "title": "Software Engineer Intern - Master's Degree",
+  "level": "internship",
+  "area": "Bengaluru",
+  "place": "Bangalore Bangalore, India",
+  "posted": "",
+  "pay": "",
+  "years": null,
+  "mentions_2027": false,
+  "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers2/job/Bangalore/Software-Engineer-Intern---Master-s-Degree_2603868",
+  "first_seen": "2026-12-25"
  },
  {
   "company": "sabre",
@@ -1088,8 +1074,8 @@
   "pay": "",
   "years": null,
   "mentions_2027": false,
-  "url": "https://sabre.wd1.myworkdayjobs.com/confidential/job/Bengaluru-Karnataka-India/Intern_JR109045",
-  "first_seen": "2026-12-30"
+  "url": "https://sabre.wd1.myworkdayjobs.com/confidential/job/Bengaluru-Karnataka-India/Intern_JR109042",
+  "first_seen": "2026-12-31"
  },
  {
   "company": "SambaNova",
@@ -1120,15 +1106,29 @@
   "first_seen": "2026-12-26"
  },
  {
+  "company": "cai",
+  "page": "cai (workday)",
+  "title": "DevOps/MLOps Engineer",
+  "level": "open level",
+  "area": "Bengaluru",
+  "place": "India - Bengaluru; India",
+  "posted": "2026-12-14",
+  "pay": "",
+  "years": 1,
+  "mentions_2027": false,
+  "url": "https://cai.wd5.myworkdayjobs.com/computer_aid/job/India---Bengaluru/DevOps-MLOps-Engineer_R9129",
+  "first_seen": "2026-12-31"
+ },
+ {
   "company": "cisco",
   "page": "cisco (workday)",
   "title": "Cloud Engineer",
   "level": "open level",
   "area": "Bengaluru",
-  "place": "Bangalore, India; India",
-  "posted": "2026-12-10",
+  "place": "Bangalore, India Bangalore India, India",
+  "posted": "",
   "pay": "",
-  "years": 0,
+  "years": null,
   "mentions_2027": false,
   "url": "https://cisco.wd5.myworkdayjobs.com/cisco_careers/job/Bangalore-India/Cloud-Engineer_2032632-1",
   "first_seen": "2026-12-27"
@@ -1139,13 +1139,13 @@
   "title": "Cloud Engineer",
   "level": "open level",
   "area": "Bengaluru",
-  "place": "Bangalore, India; Hyderabad, India; India",
-  "posted": "2026-11-30",
+  "place": "Bangalore, India; India",
+  "posted": "2026-12-08",
   "pay": "",
-  "years": 1,
+  "years": null,
   "mentions_2027": false,
-  "url": "https://cisco.wd5.myworkdayjobs.com/cisco_careers/job/Bangalore-India/Cloud-Engineer_2032930-1",
-  "first_seen": "2026-12-27"
+  "url": "https://cisco.wd5.myworkdayjobs.com/cisco_careers/job/Bangalore-India/Cloud-Engineer_2033846-1",
+  "first_seen": "2026-12-31"
  },
  {
   "company": "cisco",
@@ -1164,16 +1164,58 @@
  {
   "company": "cisco",
   "page": "cisco (workday)",
+  "title": "Software Engineer",
+  "level": "open level",
+  "area": "Bengaluru",
+  "place": "Bangalore, India Bangalore India, India",
+  "posted": "",
+  "pay": "",
+  "years": null,
+  "mentions_2027": false,
+  "url": "https://cisco.wd5.myworkdayjobs.com/cisco_careers/job/Bangalore-India/Software-Engineer_2030983",
+  "first_seen": "2026-12-31"
+ },
+ {
+  "company": "cisco",
+  "page": "cisco (workday)",
   "title": "Software Engineer (004)",
   "level": "open level",
   "area": "Bengaluru",
-  "place": "Bangalore, India; India",
-  "posted": "2026-12-24",
+  "place": "Bangalore, India Bangalore India, India",
+  "posted": "",
   "pay": "",
   "years": null,
   "mentions_2027": false,
   "url": "https://cisco.wd5.myworkdayjobs.com/cisco_careers/job/Bangalore-India/Software-Engineer--004-_2034667-1",
   "first_seen": "2026-12-27"
+ },
+ {
+  "company": "cisco",
+  "page": "cisco (workday)",
+  "title": "Software Engineer – AI/ML",
+  "level": "open level",
+  "area": "Bengaluru",
+  "place": "Bangalore, India; India",
+  "posted": "2026-12-31",
+  "pay": "",
+  "years": null,
+  "mentions_2027": false,
+  "url": "https://cisco.wd5.myworkdayjobs.com/cisco_careers/job/Bangalore-India/Software-Engineer---AI-ML_2033877-1",
+  "first_seen": "2026-12-31"
+ },
+ {
+  "company": "cisco",
+  "page": "cisco (workday)",
+  "title": "Software Engineer – AI/ML",
+  "level": "open level",
+  "area": "Bengaluru",
+  "place": "Bangalore, India Bangalore India, India",
+  "posted": "",
+  "pay": "",
+  "years": null,
+  "mentions_2027": false,
+  "url": "https://cisco.wd5.myworkdayjobs.com/cisco_careers/job/Bangalore-India/Software-Engineer---AI-ML_2033880",
+  "first_seen": "2026-12-31"
  },
  {
   "company": "Everpure",
@@ -1232,20 +1274,6 @@
   "first_seen": "2026-12-29"
  },
  {
-  "company": "hpe",
-  "page": "hpe (workday)",
-  "title": "Software Developer",
-  "level": "open level",
-  "area": "Bengaluru",
-  "place": "Bengaluru, Karnātaka, India Bengaluru Karntaka India, India",
-  "posted": "",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://hpe.wd5.myworkdayjobs.com/jobsathpe/job/Bengaluru-Karntaka-India/Software-Developer_1220172-2",
-  "first_seen": "2026-12-30"
- },
- {
   "company": "LSEG",
   "page": "LSEG (workday)",
   "title": "Software Engineer",
@@ -1300,6 +1328,34 @@
   "mentions_2027": false,
   "url": "https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/37463",
   "first_seen": "2026-12-26"
+ },
+ {
+  "company": "Paypal",
+  "page": "Paypal (eightfold)",
+  "title": "Software Engineer",
+  "level": "open level",
+  "area": "Bengaluru",
+  "place": "Bangalore, Karnataka, India",
+  "posted": "2026-12-30",
+  "pay": "",
+  "years": 1,
+  "mentions_2027": false,
+  "url": "https://paypal.eightfold.ai/careers/job/274924240530",
+  "first_seen": "2026-12-31"
+ },
+ {
+  "company": "paypal",
+  "page": "paypal (workday)",
+  "title": "Software Engineer",
+  "level": "open level",
+  "area": "Bengaluru",
+  "place": "Bangalore, Karnataka, India Bangalore Karnataka India, India",
+  "posted": "",
+  "pay": "",
+  "years": null,
+  "mentions_2027": false,
+  "url": "https://paypal.wd1.myworkdayjobs.com/jobs/job/Bangalore-Karnataka-India/Software-Engineer_R0138466",
+  "first_seen": "2026-12-31"
  },
  {
   "company": "riskcovry",
@@ -1372,20 +1428,6 @@
   "first_seen": "2026-12-30"
  },
  {
-  "company": "Equifax",
-  "page": "Equifax (workday)",
-  "title": "Software Engineer I",
-  "level": "fresher",
-  "area": "Other city",
-  "place": "IND-Trivandrum-Equifax Analytics-PEC IND Trivandrum Equifax Analytics PEC, India",
-  "posted": "",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://equifax.wd5.myworkdayjobs.com/External/job/IND-Trivandrum-Equifax-Analytics-PEC/Software-Engineer-I_J00180778-1",
-  "first_seen": "2026-12-30"
- },
- {
   "company": "Goldman Sachs",
   "page": "Goldman Sachs (oracle)",
   "title": "Asset & Wealth Management-AM Mosaic Technology-Hyderabad-Associate-Software Engineering",
@@ -1414,18 +1456,18 @@
   "first_seen": "2026-12-24"
  },
  {
-  "company": "regalrexnord",
-  "page": "regalrexnord (workday)",
-  "title": "IT Software Engineer I",
+  "company": "Rockwell Automation",
+  "page": "Rockwell Automation (workday)",
+  "title": "Trainee",
   "level": "fresher",
   "area": "Other city",
-  "place": "Hyderabad, Telangana, India Hyderabad Telangana India, India",
-  "posted": "",
+  "place": "Chennai, India; Tamil Nadu, India; India",
+  "posted": "2026-11-30",
   "pay": "",
   "years": null,
   "mentions_2027": false,
-  "url": "https://regalrexnord.wd1.myworkdayjobs.com/careers/job/Hyderabad-Telangana-India/IT-Software-Engineer-I_R26_03803",
-  "first_seen": "2026-12-29"
+  "url": "https://rockwellautomation.wd1.myworkdayjobs.com/External_Rockwell_Automation/job/Chennai-India/Trainee_R26-8630-1",
+  "first_seen": "2026-12-31"
  },
  {
   "company": "sectona",
@@ -1440,20 +1482,6 @@
   "mentions_2027": false,
   "url": "https://sectona.zohorecruit.com/jobs/Careers/758457000007542002",
   "first_seen": "2026-12-27"
- },
- {
-  "company": "xylem",
-  "page": "xylem (workday)",
-  "title": "Mechancial Engineer_Graduate Engineering Trainee",
-  "level": "fresher",
-  "area": "Other city",
-  "place": "Chennai 10th Floor; India",
-  "posted": "2026-11-04",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://xylem.wd5.myworkdayjobs.com/xylem-careers/job/Chennai-10th-Floor/Mechancial-Engineer-Graduate-Engineering-Trainee_R51256-1",
-  "first_seen": "2026-12-30"
  },
  {
   "company": "‎ConnectWise",
@@ -1545,27 +1573,13 @@
   "title": "Software Engineer Dev Ops",
   "level": "open level",
   "area": "Other city",
-  "place": "IND Mohali IND Mohali, India",
-  "posted": "",
+  "place": "IND Mohali; India",
+  "posted": "2026-12-03",
   "pay": "",
-  "years": null,
+  "years": 0,
   "mentions_2027": false,
   "url": "https://accelleron.wd3.myworkdayjobs.com/accelleron/job/IND-Mohali/Software-Engineer-Dev-Ops_JR102483-1",
   "first_seen": "2026-12-28"
- },
- {
-  "company": "Amazon",
-  "page": "Amazon (amazon)",
-  "title": "Software Development Engineer - Contractor, RoW SC Tech",
-  "level": "open level",
-  "area": "Other city",
-  "place": "Gurugram, Haryana, IND",
-  "posted": "2026-11-30",
-  "pay": "",
-  "years": 1,
-  "mentions_2027": false,
-  "url": "https://www.amazon.jobs/en/jobs/10616535/software-development-engineer-contractor-row-sc-tech",
-  "first_seen": "2026-12-26"
  },
  {
   "company": "CRUX",
@@ -1594,20 +1608,6 @@
   "mentions_2027": false,
   "url": "https://job-boards.greenhouse.io/deliveroo/jobs/8456045",
   "first_seen": "2026-12-26"
- },
- {
-  "company": "disa",
-  "page": "disa (workday)",
-  "title": "Software Engineer",
-  "level": "open level",
-  "area": "Other city",
-  "place": "Thane, Mumbai; India",
-  "posted": "2026-12-29",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://disa.wd5.myworkdayjobs.com/disa_external_career_site/job/Thane-Mumbai/Sr-Software-Engineer_R-2150",
-  "first_seen": "2026-12-30"
  },
  {
   "company": "dow",
@@ -1682,16 +1682,30 @@
  {
   "company": "Paypal",
   "page": "Paypal (eightfold)",
-  "title": "Software Engineer, Fullstack",
+  "title": "Software Engineer - Fullstack",
   "level": "open level",
   "area": "Other city",
   "place": "Chennai, Tamil Nadu, India",
-  "posted": "2026-12-17",
+  "posted": "2026-12-30",
   "pay": "",
   "years": 1,
   "mentions_2027": false,
-  "url": "https://paypal.eightfold.ai/careers/job/274923957912",
-  "first_seen": "2026-12-26"
+  "url": "https://paypal.eightfold.ai/careers/job/274923957927",
+  "first_seen": "2026-12-31"
+ },
+ {
+  "company": "paypal",
+  "page": "paypal (workday)",
+  "title": "Software Engineer - Fullstack",
+  "level": "open level",
+  "area": "Other city",
+  "place": "Chennai, Tamil Nadu, India; India",
+  "posted": "2026-12-30",
+  "pay": "",
+  "years": 1,
+  "mentions_2027": false,
+  "url": "https://paypal.wd1.myworkdayjobs.com/jobs/job/Chennai-Tamil-Nadu-India/Software-Engineer---Fullstack_R0139728",
+  "first_seen": "2026-12-31"
  },
  {
   "company": "paypal",
@@ -1699,27 +1713,13 @@
   "title": "Software Engineer, Fullstack",
   "level": "open level",
   "area": "Other city",
-  "place": "Chennai, Tamil Nadu, India Chennai Tamil Nadu India, India",
-  "posted": "",
+  "place": "Chennai, Tamil Nadu, India; India",
+  "posted": "2026-12-17",
   "pay": "",
-  "years": null,
+  "years": 1,
   "mentions_2027": false,
   "url": "https://paypal.wd1.myworkdayjobs.com/jobs/job/Chennai-Tamil-Nadu-India/Software-Engineer--Fullstack_R0139730-1",
   "first_seen": "2026-12-29"
- },
- {
-  "company": "pitneybowes",
-  "page": "pitneybowes (workday)",
-  "title": "Software Engineer",
-  "level": "open level",
-  "area": "Other city",
-  "place": "2 Locations IN Sector 142 Noida, India",
-  "posted": "",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://pitneybowes.wd1.myworkdayjobs.com/PBCareers/job/IN-Sector-142-Noida/Software-Engineer_R22846",
-  "first_seen": "2026-12-30"
  },
  {
   "company": "sleepycat",
