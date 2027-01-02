@@ -182,6 +182,20 @@
   "first_seen": "2026-12-28"
  },
  {
+  "company": "Barclays",
+  "page": "Barclays (radancy)",
+  "title": "Software Engineer - AI",
+  "level": "open level",
+  "area": "Pune",
+  "place": "Pune (India)",
+  "posted": "2026-12-31",
+  "pay": "",
+  "years": null,
+  "mentions_2027": false,
+  "url": "https://search.jobs.barclays/job/pune/software-engineer-ai/13015/104673984224",
+  "first_seen": "2027-01-01"
+ },
+ {
   "company": "barclays",
   "page": "barclays (workday)",
   "title": "Software Engineer - AI",
@@ -207,20 +221,6 @@
   "years": null,
   "mentions_2027": false,
   "url": "https://barclays.wd3.myworkdayjobs.com/external_career_site_barclays/job/Pune-Gera-Commerzone-SEZ/Software-Engineer---AI_JR-0000145381-6",
-  "first_seen": "2027-01-01"
- },
- {
-  "company": "Barclays",
-  "page": "Barclays (radancy)",
-  "title": "Software Engineer - AI",
-  "level": "open level",
-  "area": "Pune",
-  "place": "Pune (India)",
-  "posted": "2026-12-31",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://search.jobs.barclays/job/pune/software-engineer-ai/13015/104673984224",
   "first_seen": "2027-01-01"
  },
  {
@@ -327,10 +327,10 @@
   "title": "Software Engineer",
   "level": "open level",
   "area": "Pune",
-  "place": "Pune India Office; India",
-  "posted": "2026-12-28",
+  "place": "Pune India Office Pune India Office, India",
+  "posted": "",
   "pay": "",
-  "years": 0,
+  "years": null,
   "mentions_2027": false,
   "url": "https://reliaquest.wd5.myworkdayjobs.com/reliaquest_careers/job/Pune-India-Office/Associate-Software-Engineer_R15032",
   "first_seen": "2026-12-27"
@@ -448,20 +448,6 @@
   "first_seen": "2026-12-26"
  },
  {
-  "company": "StarTree",
-  "page": "startree (greenhouse)",
-  "title": "Software Engineer, Data",
-  "level": "open level",
-  "area": "Remote",
-  "place": "India (Remote)",
-  "posted": "2026-12-02",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://job-boards.greenhouse.io/startree/jobs/6182426004",
-  "first_seen": "2026-12-26"
- },
- {
   "company": "Canonical",
   "page": "canonical (greenhouse)",
   "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
@@ -565,8 +551,8 @@
   "title": "Engineer Trainee, Process Engineering",
   "level": "fresher",
   "area": "India",
-  "place": "Morinda; India",
-  "posted": "2026-12-21",
+  "place": "Morinda Morinda, India",
+  "posted": "",
   "pay": "",
   "years": null,
   "mentions_2027": false,
@@ -712,6 +698,20 @@
   "mentions_2027": false,
   "url": "https://swa.wd1.myworkdayjobs.com/external/job/India-Office/Software-Engineer---C360-AWS-Integration_R-2026-75658",
   "first_seen": "2026-12-27"
+ },
+ {
+  "company": "Marvell University",
+  "page": "Marvell University (workday)",
+  "title": "Software Engineer Intern - Master's Degree",
+  "level": "internship",
+  "area": "Bengaluru",
+  "place": "Bangalore; India",
+  "posted": "2026-12-18",
+  "pay": "",
+  "years": null,
+  "mentions_2027": true,
+  "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers2/job/Bangalore/Software-Engineer-Intern---Master-s-Degree_2603868",
+  "first_seen": "2026-12-25"
  },
  {
   "company": "Rubrik Job Board",
@@ -980,20 +980,6 @@
   "first_seen": "2026-12-24"
  },
  {
-  "company": "GE Vernova",
-  "page": "GE Vernova (workday)",
-  "title": "Intern",
-  "level": "internship",
-  "area": "Bengaluru",
-  "place": "Bengaluru; India",
-  "posted": "2026-12-26",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://gevernova.wd5.myworkdayjobs.com/Vernova_ExternalSite/job/Bengaluru/Intern_R5050740",
-  "first_seen": "2026-12-27"
- },
- {
   "company": "Honeywell",
   "page": "Honeywell (oracle)",
   "title": "Intern (Bachelor's)",
@@ -1022,20 +1008,6 @@
   "first_seen": "2026-12-30"
  },
  {
-  "company": "Marvell University",
-  "page": "Marvell University (workday)",
-  "title": "Software Engineer Intern - Master's Degree",
-  "level": "internship",
-  "area": "Bengaluru",
-  "place": "Bangalore Bangalore, India",
-  "posted": "",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers2/job/Bangalore/Software-Engineer-Intern---Master-s-Degree_2603868",
-  "first_seen": "2026-12-25"
- },
- {
   "company": "sabre",
   "page": "sabre (workday)",
   "title": "Intern",
@@ -1048,6 +1020,20 @@
   "mentions_2027": false,
   "url": "https://sabre.wd1.myworkdayjobs.com/confidential/job/Bengaluru-Karnataka-India/Intern_JR109041",
   "first_seen": "2026-12-27"
+ },
+ {
+  "company": "sabre",
+  "page": "sabre (workday)",
+  "title": "Intern",
+  "level": "internship",
+  "area": "Bengaluru",
+  "place": "Bengaluru, Karnataka, India Bengaluru Karnataka India, India",
+  "posted": "",
+  "pay": "",
+  "years": null,
+  "mentions_2027": false,
+  "url": "https://sabre.wd1.myworkdayjobs.com/confidential/job/Bengaluru-Karnataka-India/Intern_JR109045",
+  "first_seen": "2027-01-02"
  },
  {
   "company": "SambaNova",
@@ -1195,8 +1181,8 @@
   "title": "Full Stack Developer",
   "level": "open level",
   "area": "Bengaluru",
-  "place": "Bengaluru; India",
-  "posted": "2026-12-16",
+  "place": "Bengaluru Bengaluru, India",
+  "posted": "",
   "pay": "",
   "years": null,
   "mentions_2027": false,
@@ -1274,6 +1260,20 @@
   "first_seen": "2026-12-26"
  },
  {
+  "company": "paypal",
+  "page": "paypal (workday)",
+  "title": "Software Engineer",
+  "level": "open level",
+  "area": "Bengaluru",
+  "place": "Bangalore, Karnataka, India Bangalore Karnataka India, India",
+  "posted": "",
+  "pay": "",
+  "years": null,
+  "mentions_2027": false,
+  "url": "https://paypal.wd1.myworkdayjobs.com/jobs/job/Bangalore-Karnataka-India/Software-Engineer_R0138466",
+  "first_seen": "2026-12-31"
+ },
+ {
   "company": "Paypal",
   "page": "Paypal (eightfold)",
   "title": "Software Engineer",
@@ -1285,20 +1285,6 @@
   "years": 1,
   "mentions_2027": false,
   "url": "https://paypal.eightfold.ai/careers/job/274924240530",
-  "first_seen": "2026-12-31"
- },
- {
-  "company": "paypal",
-  "page": "paypal (workday)",
-  "title": "Software Engineer",
-  "level": "open level",
-  "area": "Bengaluru",
-  "place": "Bangalore, Karnataka, India; India",
-  "posted": "2026-12-30",
-  "pay": "",
-  "years": 1,
-  "mentions_2027": false,
-  "url": "https://paypal.wd1.myworkdayjobs.com/jobs/job/Bangalore-Karnataka-India/Software-Engineer_R0138466",
   "first_seen": "2026-12-31"
  },
  {
@@ -1363,8 +1349,8 @@
   "title": "Software Engineer I",
   "level": "fresher",
   "area": "Other city",
-  "place": "IND-Trivandrum-Equifax Analytics-PEC; India",
-  "posted": "2026-12-29",
+  "place": "IND-Trivandrum-Equifax Analytics-PEC IND Trivandrum Equifax Analytics PEC, India",
+  "posted": "",
   "pay": "",
   "years": null,
   "mentions_2027": false,
@@ -1442,6 +1428,20 @@
   "first_seen": "2026-12-27"
  },
  {
+  "company": "xylem",
+  "page": "xylem (workday)",
+  "title": "Mechancial Engineer_Graduate Engineering Trainee",
+  "level": "fresher",
+  "area": "Other city",
+  "place": "Chennai 10th Floor; India",
+  "posted": "2026-11-04",
+  "pay": "",
+  "years": null,
+  "mentions_2027": false,
+  "url": "https://xylem.wd5.myworkdayjobs.com/xylem-careers/job/Chennai-10th-Floor/Mechancial-Engineer-Graduate-Engineering-Trainee_R51256-1",
+  "first_seen": "2027-01-02"
+ },
+ {
   "company": "‎ConnectWise",
   "page": "connectwise (greenhouse)",
   "title": "Software Engineer I",
@@ -1496,34 +1496,6 @@
   "mentions_2027": false,
   "url": "https://kaleris.wd501.myworkdayjobs.com/kaleris_careers/job/Chennai/Engineering-Intern---Transport-Analytics_R-100656",
   "first_seen": "2026-12-25"
- },
- {
-  "company": "lummustechnology",
-  "page": "lummustechnology (workday)",
-  "title": "Technical Internship",
-  "level": "internship",
-  "area": "Other city",
-  "place": "Gurgaon - India; India",
-  "posted": "2026-11-20",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://lummustechnology.wd501.myworkdayjobs.com/LummusTechnology/job/Gurgaon---India/Technical-Internship_JR100313",
-  "first_seen": "2026-12-25"
- },
- {
-  "company": "philips",
-  "page": "philips (workday)",
-  "title": "Intern -  Software developer",
-  "level": "internship",
-  "area": "Other city",
-  "place": "Chennai (ex Madras); India",
-  "posted": "2026-12-31",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://philips.wd3.myworkdayjobs.com/jobs-and-careers/job/Chennai-ex-Madras/Intern----Software-developer_594774",
-  "first_seen": "2027-01-01"
  },
  {
   "company": "revvity",
@@ -1583,7 +1555,7 @@
  },
  {
   "company": "Deliveroo ",
-  "page": "deliveroo (greenhouse)",
+  "page": "Deliveroo (greenhouse)",
   "title": "Software Engineer- (Market Accelerator)",
   "level": "open level",
   "area": "Other city",
@@ -1652,20 +1624,6 @@
   "first_seen": "2026-12-25"
  },
  {
-  "company": "Paypal",
-  "page": "Paypal (eightfold)",
-  "title": "Software Engineer - Fullstack",
-  "level": "open level",
-  "area": "Other city",
-  "place": "Chennai, Tamil Nadu, India",
-  "posted": "2026-12-30",
-  "pay": "",
-  "years": 1,
-  "mentions_2027": false,
-  "url": "https://paypal.eightfold.ai/careers/job/274923957927",
-  "first_seen": "2026-12-31"
- },
- {
   "company": "paypal",
   "page": "paypal (workday)",
   "title": "Software Engineer - Fullstack",
@@ -1677,6 +1635,20 @@
   "years": 1,
   "mentions_2027": false,
   "url": "https://paypal.wd1.myworkdayjobs.com/jobs/job/Chennai-Tamil-Nadu-India/Software-Engineer---Fullstack_R0139728",
+  "first_seen": "2026-12-31"
+ },
+ {
+  "company": "Paypal",
+  "page": "Paypal (eightfold)",
+  "title": "Software Engineer - Fullstack",
+  "level": "open level",
+  "area": "Other city",
+  "place": "Chennai, Tamil Nadu, India",
+  "posted": "2026-12-30",
+  "pay": "",
+  "years": 1,
+  "mentions_2027": false,
+  "url": "https://paypal.eightfold.ai/careers/job/274923957927",
   "first_seen": "2026-12-31"
  },
  {

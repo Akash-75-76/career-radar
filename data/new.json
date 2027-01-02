@@ -1,47 +1,5 @@
 [
  {
-  "company": "flextrade",
-  "page": "flextrade (recruitee)",
-  "title": "Associate Software Engineer",
-  "level": "fresher",
-  "area": "Pune",
-  "place": "Pune, Mahārāshtra, India, India",
-  "posted": "2026-12-23",
-  "pay": "",
-  "years": 0,
-  "mentions_2027": false,
-  "url": "https://careers.flextrade.com/o/associate-software-engineer-2",
-  "first_seen": "2026-12-30"
- },
- {
-  "company": "coditude",
-  "page": "coditude (keka)",
-  "title": "Intern- AI Software Developer",
-  "level": "internship",
-  "area": "Pune",
-  "place": "Pune, India",
-  "posted": "2026-10-23",
-  "pay": "",
-  "years": 0,
-  "mentions_2027": false,
-  "url": "https://coditude.keka.com/careers/jobdetails/167673",
-  "first_seen": "2026-12-30"
- },
- {
-  "company": "coditude",
-  "page": "coditude (keka)",
-  "title": "Intern- DevOps Developer",
-  "level": "internship",
-  "area": "Pune",
-  "place": "Pune, India",
-  "posted": "2026-12-07",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://coditude.keka.com/careers/jobdetails/173065",
-  "first_seen": "2026-12-30"
- },
- {
   "company": "Emerson",
   "page": "Emerson (oracle)",
   "title": "Intern",
@@ -53,6 +11,20 @@
   "years": null,
   "mentions_2027": false,
   "url": "https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26014729",
+  "first_seen": "2027-01-01"
+ },
+ {
+  "company": "Barclays",
+  "page": "Barclays (radancy)",
+  "title": "Software Engineer - AI",
+  "level": "open level",
+  "area": "Pune",
+  "place": "Pune (India)",
+  "posted": "2026-12-31",
+  "pay": "",
+  "years": null,
+  "mentions_2027": false,
+  "url": "https://search.jobs.barclays/job/pune/software-engineer-ai/13015/104673984224",
   "first_seen": "2027-01-01"
  },
  {
@@ -84,48 +56,6 @@
   "first_seen": "2027-01-01"
  },
  {
-  "company": "Barclays",
-  "page": "Barclays (radancy)",
-  "title": "Software Engineer - AI",
-  "level": "open level",
-  "area": "Pune",
-  "place": "Pune (India)",
-  "posted": "2026-12-31",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://search.jobs.barclays/job/pune/software-engineer-ai/13015/104673984224",
-  "first_seen": "2027-01-01"
- },
- {
-  "company": "DeepIntent",
-  "page": "deepintent (greenhouse)",
-  "title": "Software Engineer",
-  "level": "open level",
-  "area": "Pune",
-  "place": "Pune, India ",
-  "posted": "2026-12-22",
-  "pay": "",
-  "years": 1,
-  "mentions_2027": false,
-  "url": "https://job-boards.greenhouse.io/deepintent/jobs/6241731004",
-  "first_seen": "2026-12-30"
- },
- {
-  "company": "flextrade",
-  "page": "flextrade (recruitee)",
-  "title": "Software Engineer, Onboarding",
-  "level": "open level",
-  "area": "Pune",
-  "place": "Pune, Mahārāshtra, India, India",
-  "posted": "2026-12-18",
-  "pay": "",
-  "years": 1,
-  "mentions_2027": false,
-  "url": "https://careers.flextrade.com/o/software-engineer-onboarding-4",
-  "first_seen": "2026-12-30"
- },
- {
   "company": "qualys",
   "page": "qualys (workday)",
   "title": "Software Engineer",
@@ -138,20 +68,6 @@
   "mentions_2027": false,
   "url": "https://qualys.wd5.myworkdayjobs.com/Careers/job/Pune/Software-Engineer_R0004976",
   "first_seen": "2026-12-31"
- },
- {
-  "company": "Glydways",
-  "page": "glydways (greenhouse)",
-  "title": "Autonomy Software Engineering Intern",
-  "level": "internship",
-  "area": "Remote worldwide",
-  "place": "Remote",
-  "posted": "2026-12-29",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://job-boards.greenhouse.io/glydways/jobs/5340331007",
-  "first_seen": "2026-12-30"
  },
  {
   "company": "Hitachi",
@@ -201,20 +117,6 @@
   "title": "Software Development Engineer 1",
   "level": "fresher",
   "area": "Bengaluru",
-  "place": "Bangalore, India; India",
-  "posted": "2026-12-29",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://iqvia.wd1.myworkdayjobs.com/iqvia/job/Bangalore-India/Software-Development-Engineer-1_R1585078",
-  "first_seen": "2026-12-30"
- },
- {
-  "company": "iqvia",
-  "page": "iqvia (workday)",
-  "title": "Software Development Engineer 1",
-  "level": "fresher",
-  "area": "Bengaluru",
   "place": "Bangalore, India Bangalore India, India",
   "posted": "",
   "pay": "",
@@ -252,18 +154,18 @@
   "first_seen": "2027-01-01"
  },
  {
-  "company": "hpe",
-  "page": "hpe (workday)",
+  "company": "sabre",
+  "page": "sabre (workday)",
   "title": "Intern",
   "level": "internship",
   "area": "Bengaluru",
-  "place": "Bengaluru, Karnātaka, India; India",
-  "posted": "2026-12-10",
+  "place": "Bengaluru, Karnataka, India Bengaluru Karnataka India, India",
+  "posted": "",
   "pay": "",
   "years": null,
   "mentions_2027": false,
-  "url": "https://hpe.wd5.myworkdayjobs.com/jobsathpe/job/Bengaluru-Karntaka-India/Intern_1211844",
-  "first_seen": "2026-12-30"
+  "url": "https://sabre.wd1.myworkdayjobs.com/confidential/job/Bengaluru-Karnataka-India/Intern_JR109045",
+  "first_seen": "2027-01-02"
  },
  {
   "company": "avisbudget",
@@ -322,18 +224,18 @@
   "first_seen": "2026-12-31"
  },
  {
-  "company": "Everpure",
-  "page": "purestorage (greenhouse)",
-  "title": "Devops Engineer",
+  "company": "paypal",
+  "page": "paypal (workday)",
+  "title": "Software Engineer",
   "level": "open level",
   "area": "Bengaluru",
-  "place": "Bangalore, India",
-  "posted": "2026-12-16",
+  "place": "Bangalore, Karnataka, India Bangalore Karnataka India, India",
+  "posted": "",
   "pay": "",
   "years": null,
   "mentions_2027": false,
-  "url": "https://job-boards.greenhouse.io/purestorage/jobs/8476128",
-  "first_seen": "2026-12-30"
+  "url": "https://paypal.wd1.myworkdayjobs.com/jobs/job/Bangalore-Karnataka-India/Software-Engineer_R0138466",
+  "first_seen": "2026-12-31"
  },
  {
   "company": "Paypal",
@@ -348,34 +250,6 @@
   "mentions_2027": false,
   "url": "https://paypal.eightfold.ai/careers/job/274924240530",
   "first_seen": "2026-12-31"
- },
- {
-  "company": "paypal",
-  "page": "paypal (workday)",
-  "title": "Software Engineer",
-  "level": "open level",
-  "area": "Bengaluru",
-  "place": "Bangalore, Karnataka, India; India",
-  "posted": "2026-12-30",
-  "pay": "",
-  "years": 1,
-  "mentions_2027": false,
-  "url": "https://paypal.wd1.myworkdayjobs.com/jobs/job/Bangalore-Karnataka-India/Software-Engineer_R0138466",
-  "first_seen": "2026-12-31"
- },
- {
-  "company": "Equifax",
-  "page": "Equifax (workday)",
-  "title": "Software Engineer I",
-  "level": "fresher",
-  "area": "Other city",
-  "place": "IND-Trivandrum-Equifax Analytics-PEC; India",
-  "posted": "2026-12-29",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://equifax.wd5.myworkdayjobs.com/External/job/IND-Trivandrum-Equifax-Analytics-PEC/Software-Engineer-I_J00180782-1",
-  "first_seen": "2026-12-30"
  },
  {
   "company": "Rockwell Automation",
@@ -406,32 +280,18 @@
   "first_seen": "2027-01-01"
  },
  {
-  "company": "djeholdings",
-  "page": "djeholdings (workday)",
-  "title": "Intern",
-  "level": "internship",
+  "company": "xylem",
+  "page": "xylem (workday)",
+  "title": "Mechancial Engineer_Graduate Engineering Trainee",
+  "level": "fresher",
   "area": "Other city",
-  "place": "Gurgaon, India; India",
-  "posted": "2026-11-13",
+  "place": "Chennai 10th Floor; India",
+  "posted": "2026-11-04",
   "pay": "",
   "years": null,
   "mentions_2027": false,
-  "url": "https://djeholdings.wd5.myworkdayjobs.com/edelman-careers-e200/job/Gurgaon-India/Intern_JR103824",
-  "first_seen": "2026-12-30"
- },
- {
-  "company": "philips",
-  "page": "philips (workday)",
-  "title": "Intern -  Software developer",
-  "level": "internship",
-  "area": "Other city",
-  "place": "Chennai (ex Madras); India",
-  "posted": "2026-12-31",
-  "pay": "",
-  "years": null,
-  "mentions_2027": false,
-  "url": "https://philips.wd3.myworkdayjobs.com/jobs-and-careers/job/Chennai-ex-Madras/Intern----Software-developer_594774",
-  "first_seen": "2027-01-01"
+  "url": "https://xylem.wd5.myworkdayjobs.com/xylem-careers/job/Chennai-10th-Floor/Mechancial-Engineer-Graduate-Engineering-Trainee_R51256-1",
+  "first_seen": "2027-01-02"
  },
  {
   "company": "corpay",
@@ -448,20 +308,6 @@
   "first_seen": "2027-01-01"
  },
  {
-  "company": "Paypal",
-  "page": "Paypal (eightfold)",
-  "title": "Software Engineer - Fullstack",
-  "level": "open level",
-  "area": "Other city",
-  "place": "Chennai, Tamil Nadu, India",
-  "posted": "2026-12-30",
-  "pay": "",
-  "years": 1,
-  "mentions_2027": false,
-  "url": "https://paypal.eightfold.ai/careers/job/274923957927",
-  "first_seen": "2026-12-31"
- },
- {
   "company": "paypal",
   "page": "paypal (workday)",
   "title": "Software Engineer - Fullstack",
@@ -473,6 +319,20 @@
   "years": 1,
   "mentions_2027": false,
   "url": "https://paypal.wd1.myworkdayjobs.com/jobs/job/Chennai-Tamil-Nadu-India/Software-Engineer---Fullstack_R0139728",
+  "first_seen": "2026-12-31"
+ },
+ {
+  "company": "Paypal",
+  "page": "Paypal (eightfold)",
+  "title": "Software Engineer - Fullstack",
+  "level": "open level",
+  "area": "Other city",
+  "place": "Chennai, Tamil Nadu, India",
+  "posted": "2026-12-30",
+  "pay": "",
+  "years": 1,
+  "mentions_2027": false,
+  "url": "https://paypal.eightfold.ai/careers/job/274923957927",
   "first_seen": "2026-12-31"
  }
 ]
